@@ -346,7 +346,7 @@ function getSelectedRanges() {
 	for (let indexRange = 0; indexRange < selection.rangeCount; indexRange++) {
 		selectedRanges.push(selection.getRangeAt(indexRange));
 	}
-	if (selectedRanges.length == 1 && selectedRanges[0].collapsed && selection.getComposedRanges) {
+	if (selectedRanges.length == 1 && selection.getComposedRanges) {
 		const composedRange = getComposedRange(selection);
 		if (composedRange) {
 			selectedRanges[0] = composedRange;
@@ -374,12 +374,41 @@ function getComposedRange(selection) {
 			});
 		}
 	} while (shadowRootFound);
-	if (staticRange && !staticRange.collapsed && staticRange.startContainer.getRootNode() == staticRange.endContainer.getRootNode() && !isTextFieldRange(staticRange)) {
+	const boundaries = staticRange && !staticRange.collapsed && getSameTreeBoundaries(staticRange);
+	if (boundaries && !isTextFieldRange(boundaries)) {
 		const range = document.createRange();
-		range.setStart(staticRange.startContainer, staticRange.startOffset);
-		range.setEnd(staticRange.endContainer, staticRange.endOffset);
+		range.setStart(boundaries.startContainer, boundaries.startOffset);
+		range.setEnd(boundaries.endContainer, boundaries.endOffset);
 		return range;
 	}
+}
+
+function getSameTreeBoundaries({ startContainer, startOffset, endContainer, endOffset }) {
+	const endRootNodes = getRootNodes(endContainer);
+	const rootNode = getRootNodes(startContainer).find(startRootNode => endRootNodes.includes(startRootNode));
+	if (rootNode) {
+		while (startContainer.getRootNode() != rootNode) {
+			const hostElement = startContainer.getRootNode().host;
+			startContainer = hostElement.parentNode;
+			startOffset = Array.from(startContainer.childNodes).indexOf(hostElement);
+		}
+		while (endContainer.getRootNode() != rootNode) {
+			const hostElement = endContainer.getRootNode().host;
+			endContainer = hostElement.parentNode;
+			endOffset = Array.from(endContainer.childNodes).indexOf(hostElement) + 1;
+		}
+		return { startContainer, startOffset, endContainer, endOffset };
+	}
+}
+
+function getRootNodes(node) {
+	const rootNodes = [];
+	let rootNode = node.getRootNode();
+	while (rootNode) {
+		rootNodes.push(rootNode);
+		rootNode = rootNode.host && rootNode.host.getRootNode();
+	}
+	return rootNodes;
 }
 
 function isTextFieldRange(range) {
