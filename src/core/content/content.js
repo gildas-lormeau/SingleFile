@@ -475,7 +475,7 @@ async function processPage(options) {
 	let page;
 	if (!processor.cancelled) {
 		if (options.confirmInfobarContent) {
-			options.infobarContent = ui.prompt("Infobar content", options.infobarContent) || "";
+			options.infobarContent = await ui.promptInfobarContent(options.infobarContent) || "";
 		}
 		page = await processor.getPageData();
 		if (options.selected || options.optionallySelected) {

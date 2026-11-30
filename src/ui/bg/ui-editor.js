@@ -54,6 +54,11 @@ const addGreenNoteButton = document.querySelector(".add-note-green-button");
 const editPageButton = document.querySelector(".edit-page-button");
 const formatPageButton = document.querySelector(".format-page-button");
 const editInfobarButton = document.querySelector(".edit-infobar-button");
+const infobarDialog = document.querySelector(".infobar-dialog");
+const infobarDialogLabel = document.querySelector(".infobar-dialog-label");
+const infobarDialogInput = document.querySelector(".infobar-dialog-input");
+const infobarDialogCancelButton = document.querySelector(".infobar-dialog-cancel-button");
+const infobarDialogOKButton = document.querySelector(".infobar-dialog-ok-button");
 const cutInnerPageButton = document.querySelector(".cut-inner-page-button");
 const cutOuterPageButton = document.querySelector(".cut-outer-page-button");
 const undoCutPageButton = document.querySelector(".undo-cut-page-button");
@@ -87,6 +92,9 @@ removeHighlightButton.title = browser.i18n.getMessage("editorRemoveHighlight");
 editPageButton.title = browser.i18n.getMessage("editorEditPage");
 formatPageButton.title = browser.i18n.getMessage("editorFormatPage");
 editInfobarButton.title = browser.i18n.getMessage("editorEditInfobar");
+infobarDialogLabel.textContent = browser.i18n.getMessage("editorEditInfobar");
+infobarDialogCancelButton.textContent = browser.i18n.getMessage("maskCancelButton");
+infobarDialogOKButton.textContent = browser.i18n.getMessage("buttonOKBadge");
 cutInnerPageButton.title = browser.i18n.getMessage("editorCutInnerPage");
 cutOuterPageButton.title = browser.i18n.getMessage("editorCutOuterPage");
 undoCutPageButton.title = browser.i18n.getMessage("editorUndoCutPage");
@@ -216,6 +224,14 @@ cutOuterPageButton.onmouseup = () => {
 };
 editInfobarButton.onmouseup = () => {
 	editorElement.contentWindow.postMessage(JSON.stringify({ method: "getInfobarContent" }), "*");
+};
+infobarDialogCancelButton.onclick = () => infobarDialog.close();
+infobarDialogOKButton.onclick = () => confirmInfobarDialog();
+infobarDialogInput.onkeydown = event => {
+	if (event.key == "Enter" && (event.ctrlKey || event.metaKey)) {
+		event.preventDefault();
+		confirmInfobarDialog();
+	}
 };
 undoCutPageButton.onmouseup = () => {
 	editorElement.contentWindow.postMessage(JSON.stringify({ method: "undoCutPage" }), "*");
@@ -841,14 +857,30 @@ function displayInfobar() {
 }
 
 function editInfobarContent(content) {
-	const infobarContent = prompt(browser.i18n.getMessage("editorEditInfobar"), content.replace(/\n/g, "\\n"));
-	if (infobarContent != null) {
-		editorElement.contentWindow.postMessage(JSON.stringify({ method: "setInfobarContent", content: infobarContent.replace(/\\n/g, "\n") }), "*");
-		const infobarElement = document.querySelector(".editor-container " + INFOBAR_TAGNAME);
-		if (infobarElement) {
-			infobarElement.remove();
-			displayInfobar();
+	if (infobarDialog.showModal && !matchMedia("(pointer: coarse)").matches) {
+		infobarDialogInput.value = content;
+		infobarDialog.showModal();
+		infobarDialogInput.focus();
+		infobarDialogInput.setSelectionRange(content.length, content.length);
+	} else {
+		const infobarContent = prompt(browser.i18n.getMessage("editorEditInfobar"), content.replace(/\n/g, "\\n"));
+		if (infobarContent != null) {
+			setInfobarContent(infobarContent.replace(/\\n/g, "\n"));
 		}
+	}
+}
+
+function confirmInfobarDialog() {
+	infobarDialog.close();
+	setInfobarContent(infobarDialogInput.value);
+}
+
+function setInfobarContent(content) {
+	editorElement.contentWindow.postMessage(JSON.stringify({ method: "setInfobarContent", content }), "*");
+	const infobarElement = document.querySelector(".editor-container " + INFOBAR_TAGNAME);
+	if (infobarElement) {
+		infobarElement.remove();
+		displayInfobar();
 	}
 }
 

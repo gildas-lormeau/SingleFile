@@ -21,7 +21,7 @@
  *   Source.
  */
 
-/* global browser, document, prompt, getComputedStyle, addEventListener, removeEventListener, requestAnimationFrame, setTimeout, getSelection, Node, NodeFilter, URL */
+/* global browser, document, prompt, getComputedStyle, addEventListener, removeEventListener, requestAnimationFrame, setTimeout, getSelection, Node, NodeFilter, URL, matchMedia */
 
 const singlefile = globalThis.singlefile;
 
@@ -35,6 +35,7 @@ const PROGRESSBAR_CLASSNAME = "singlefile-progress-bar";
 const PROGRESSBAR_CONTENT_CLASSNAME = "singlefile-progress-bar-content";
 const SELECTION_ZONE_TAGNAME = "single-file-selection-zone";
 const LOGS_WINDOW_TAGNAME = "singlefile-logs-window";
+const PROMPT_TAGNAME = "singlefile-prompt";
 const LOGS_CLASSNAME = "singlefile-logs";
 const LOGS_LINE_CLASSNAME = "singlefile-logs-line";
 const LOGS_LINE_TEXT_ELEMENT_CLASSNAME = "singlefile-logs-line-text";
@@ -51,6 +52,9 @@ const LOG_PANEL_FRAME_CONTENTS_MESSAGE = getMessage("logPanelFrameContents", "Fr
 const LOG_PANEL_EMBEDDED_IMAGE_MESSAGE = getMessage("logPanelEmbeddedImage", "Embedded image");
 const LOG_PANEL_STEP_MESSAGE = getMessage("logPanelStep", "Step");
 const MASK_CANCEL_BUTTON_MESSAGE = getMessage("maskCancelButton", "Cancel (Esc)");
+const PROMPT_OK_BUTTON_MESSAGE = getMessage("buttonOKBadge", "OK");
+const INFOBAR_PROMPT_MESSAGE = getMessage("editorEditInfobar", "Edit the infobar message");
+const COARSE_POINTER_MEDIA_QUERY = "(pointer: coarse)";
 
 function getMessage(messageName, defaultMessage) {
 	try {
@@ -72,6 +76,7 @@ export {
 	markSelection,
 	unmarkSelection,
 	promptMessage as prompt,
+	promptInfobarContent,
 	setVisible,
 	onStartPage,
 	onEndPage,
@@ -90,6 +95,135 @@ export {
 
 function promptMessage(message, defaultValue) {
 	return prompt(message, defaultValue);
+}
+
+async function promptInfobarContent(defaultValue = "") {
+	const promptElements = openPromptDialog(INFOBAR_PROMPT_MESSAGE, defaultValue.replace(/\\n/g, "\n"));
+	if (promptElements) {
+		const bootstrap = globalThis.singlefileBootstrap;
+		const cancelSave = bootstrap && bootstrap.cancelSave;
+		setCancelSaveShortcut(null);
+		try {
+			return await getPromptResult(promptElements);
+		} finally {
+			promptElements.hostElement.remove();
+			setCancelSaveShortcut(cancelSave);
+		}
+	} else {
+		return prompt(INFOBAR_PROMPT_MESSAGE, defaultValue);
+	}
+}
+
+function openPromptDialog(message, defaultValue) {
+	const dialogElement = document.createElement("dialog");
+	if (dialogElement.showModal && !matchMedia(COARSE_POINTER_MEDIA_QUERY).matches) {
+		const hostElement = createElement(PROMPT_TAGNAME, document.documentElement);
+		try {
+			const shadowRoot = hostElement.attachShadow({ mode: "closed" });
+			const styleElement = document.createElement("style");
+			styleElement.textContent = `
+				dialog {
+					box-sizing: border-box;
+					width: 480px;
+					max-width: 90vw;
+					margin: auto;
+					padding: 16px;
+					border: 1px solid rgba(0, 0, 0, .3);
+					border-radius: 4px;
+					background-color: white;
+					color: black;
+					font-family: arial, sans-serif;
+					font-size: 13px;
+					line-height: normal;
+					text-align: start;
+				}
+				dialog::backdrop {
+					background-color: rgba(0, 0, 0, .15);
+				}
+				label {
+					display: block;
+				}
+				textarea {
+					display: block;
+					box-sizing: border-box;
+					width: 100%;
+					height: 160px;
+					margin: 8px 0 0;
+					padding: 6px;
+					border: 1px solid rgba(0, 0, 0, .3);
+					border-radius: 4px;
+					background-color: white;
+					color: black;
+					font: inherit;
+					resize: vertical;
+				}
+				div {
+					display: flex;
+					justify-content: flex-end;
+					gap: 8px;
+					margin-top: 12px;
+				}
+				button {
+					margin: 0;
+					padding: 6px 12px;
+					border: 1px solid rgba(0, 0, 0, .3);
+					border-radius: 4px;
+					background-color: white;
+					color: black;
+					font: inherit;
+					cursor: pointer;
+				}
+				@media (prefers-color-scheme: dark) {
+					dialog, textarea, button {
+						border-color: rgba(238, 238, 238, .3);
+						background-color: #1c1b22;
+						color: #eeeeee;
+					}
+				}
+			`;
+			const labelElement = document.createElement("label");
+			const textareaElement = document.createElement("textarea");
+			const buttonsElement = document.createElement("div");
+			const cancelButtonElement = document.createElement("button");
+			const okButtonElement = document.createElement("button");
+			labelElement.textContent = message;
+			textareaElement.value = defaultValue;
+			cancelButtonElement.type = okButtonElement.type = "button";
+			cancelButtonElement.textContent = MASK_CANCEL_BUTTON_MESSAGE;
+			okButtonElement.textContent = PROMPT_OK_BUTTON_MESSAGE;
+			labelElement.appendChild(textareaElement);
+			buttonsElement.appendChild(cancelButtonElement);
+			buttonsElement.appendChild(okButtonElement);
+			dialogElement.appendChild(labelElement);
+			dialogElement.appendChild(buttonsElement);
+			shadowRoot.appendChild(styleElement);
+			shadowRoot.appendChild(dialogElement);
+			dialogElement.showModal();
+			textareaElement.focus();
+			textareaElement.setSelectionRange(defaultValue.length, defaultValue.length);
+			return { hostElement, dialogElement, textareaElement, cancelButtonElement, okButtonElement };
+			// eslint-disable-next-line no-unused-vars
+		} catch (error) {
+			hostElement.remove();
+		}
+	}
+}
+
+function getPromptResult({ dialogElement, textareaElement, cancelButtonElement, okButtonElement }) {
+	return new Promise(resolve => {
+		okButtonElement.onclick = () => resolve(textareaElement.value);
+		cancelButtonElement.onclick = () => resolve(null);
+		dialogElement.oncancel = () => resolve(null);
+		dialogElement.onfocus = () => textareaElement.focus();
+		dialogElement.onkeypress = dialogElement.onkeyup = event => event.stopPropagation();
+		dialogElement.onkeydown = event => {
+			event.stopPropagation();
+			if (event.key == "Enter" && (event.ctrlKey || event.metaKey)) {
+				event.preventDefault();
+				resolve(textareaElement.value);
+			}
+		};
+	});
 }
 
 function setVisible(visible) {

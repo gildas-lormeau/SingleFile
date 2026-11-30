@@ -155,6 +155,59 @@ img[type=button].remove-highlight-disabled {
     }
 }
 
+.infobar-dialog {
+    box-sizing: border-box;
+    width: 480px;
+    max-width: 90vw;
+    padding: 16px;
+    border: 1px solid rgba(0, 0, 0, .3);
+    border-radius: 4px;
+    background-color: white;
+    color: black;
+    font-family: arial, sans-serif;
+    font-size: 13px;
+}
+
+.infobar-dialog::backdrop {
+    background-color: rgba(0, 0, 0, .3);
+}
+
+.infobar-dialog-label {
+    display: block;
+    margin-bottom: 8px;
+}
+
+.infobar-dialog-input {
+    display: block;
+    box-sizing: border-box;
+    width: 100%;
+    height: 160px;
+    padding: 6px;
+    border: 1px solid rgba(0, 0, 0, .3);
+    border-radius: 4px;
+    background-color: white;
+    color: black;
+    font: inherit;
+    resize: vertical;
+}
+
+.infobar-dialog-buttons {
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+    margin-top: 12px;
+}
+
+.infobar-dialog-buttons button {
+    padding: 6px 12px;
+    border: 1px solid rgba(0, 0, 0, .3);
+    border-radius: 4px;
+    background-color: white;
+    color: black;
+    font: inherit;
+    cursor: pointer;
+}
+
 @media (prefers-color-scheme: dark) {
     body {
         background-color: #3a3a3a;
@@ -178,5 +231,13 @@ img[type=button].remove-highlight-disabled {
 
     .separator {
         background-color: #b3b3b3;
+    }
+
+    .infobar-dialog,
+    .infobar-dialog-input,
+    .infobar-dialog-buttons button {
+        border-color: rgba(238, 238, 238, .3);
+        background-color: #1c1b22;
+        color: #eeeeee;
     }
 }
