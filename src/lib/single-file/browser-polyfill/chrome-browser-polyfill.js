@@ -631,6 +631,15 @@ if (typeof globalThis == "undefined") {
 						}
 					});
 				}),
+				reload: tabId => new Promise((resolve, reject) => {
+					nativeAPI.tabs.reload(tabId, () => {
+						if (nativeAPI.runtime.lastError) {
+							reject(nativeAPI.runtime.lastError);
+						} else {
+							resolve();
+						}
+					});
+				}),
 				remove: tabId => new Promise((resolve, reject) => {
 					nativeAPI.tabs.remove(tabId, () => {
 						if (nativeAPI.runtime.lastError) {

@@ -44,6 +44,7 @@ const AUTOSAVE_METHOD = "content.autosave";
 const ARCHIVE_PASSWORD_ERROR = "Saving tabs in one archive is not supported with a password yet.";
 const NO_TAB_GROUP_ERROR = "The tab is not in a tab group.";
 const NO_GROUP_ID = -1;
+const TAB_UNLOADED_STATUS = "unloaded";
 const PDF_CONTENT_TYPE = "application/pdf";
 const ARCHIVE_PRIVATE_TAB_ERROR = "The tabs of a private window cannot be added to the archive in progress.";
 const ARCHIVE_POSITION_FACTOR = 1000;
@@ -376,9 +377,15 @@ async function saveTabs(tabs, options = {}, archive) {
 				}
 			} else {
 				ui.onStart(tabId, INJECT_SCRIPTS_STEP);
+				if (tab.status == TAB_UNLOADED_STATUS) {
+					await loadTabAndWaitUntilComplete(async () => {
+						await browser.tabs.reload(tabId);
+						return tab;
+					});
+				}
 				let scriptsInjected = await injectTabScripts(tabId, tabOptions, archive);
 				if (!scriptsInjected && tab.discarded) {
-					const duplicatedTab = await duplicateTabAndWaitUntilComplete(tabId);
+					const duplicatedTab = await loadTabAndWaitUntilComplete(() => browser.tabs.duplicate(tabId, { active: false }));
 					if (duplicatedTab) {
 						ui.onCancelled(tab);
 						tabId = tabData.id = tabOptions.tabId = duplicatedTab.id;
@@ -776,15 +783,15 @@ async function injectTabScripts(tabId, tabOptions, archive) {
 	}
 }
 
-async function duplicateTabAndWaitUntilComplete(tabId) {
+async function loadTabAndWaitUntilComplete(loadTab) {
 	const completeTabIds = new Set();
-	let duplicatedTabId, resolveTabLoad;
+	let loadedTabId, resolveTabLoad;
 	const tabLoad = new Promise(resolve => resolveTabLoad = resolve);
 	browser.tabs.onUpdated.addListener(onTabUpdated);
 	browser.tabs.onRemoved.addListener(onTabRemoved);
 	try {
-		const tab = await browser.tabs.duplicate(tabId, { active: false });
-		duplicatedTabId = tab.id;
+		const tab = await loadTab();
+		loadedTabId = tab.id;
 		if (completeTabIds.has(tab.id) || await tabLoad) {
 			return tab;
 		}
@@ -799,14 +806,14 @@ async function duplicateTabAndWaitUntilComplete(tabId) {
 	function onTabUpdated(updatedTabId, changeInfo) {
 		if (changeInfo.status == "complete") {
 			completeTabIds.add(updatedTabId);
-			if (updatedTabId == duplicatedTabId) {
+			if (updatedTabId == loadedTabId) {
 				resolveTabLoad(true);
 			}
 		}
 	}
 
 	function onTabRemoved(removedTabId) {
-		if (removedTabId == duplicatedTabId) {
+		if (removedTabId == loadedTabId) {
 			resolveTabLoad(false);
 		}
 	}
