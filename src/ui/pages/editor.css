@@ -155,7 +155,8 @@ img[type=button].remove-highlight-disabled {
     }
 }
 
-.infobar-dialog {
+.infobar-dialog,
+.password-dialog {
     box-sizing: border-box;
     width: 480px;
     max-width: 90vw;
@@ -168,13 +169,27 @@ img[type=button].remove-highlight-disabled {
     font-size: 13px;
 }
 
-.infobar-dialog::backdrop {
+.infobar-dialog::backdrop,
+.password-dialog::backdrop {
     background-color: rgba(0, 0, 0, .3);
 }
 
-.infobar-dialog-label {
+.infobar-dialog-label,
+.password-dialog-label {
     display: block;
     margin-bottom: 8px;
+}
+
+.password-dialog-input {
+    display: block;
+    box-sizing: border-box;
+    width: 100%;
+    padding: 6px;
+    border: 1px solid rgba(0, 0, 0, .3);
+    border-radius: 4px;
+    background-color: white;
+    color: black;
+    font: inherit;
 }
 
 .infobar-dialog-input {
@@ -191,14 +206,16 @@ img[type=button].remove-highlight-disabled {
     resize: vertical;
 }
 
-.infobar-dialog-buttons {
+.infobar-dialog-buttons,
+.password-dialog-buttons {
     display: flex;
     justify-content: flex-end;
     gap: 8px;
     margin-top: 12px;
 }
 
-.infobar-dialog-buttons button {
+.infobar-dialog-buttons button,
+.password-dialog-buttons button {
     padding: 6px 12px;
     border: 1px solid rgba(0, 0, 0, .3);
     border-radius: 4px;
@@ -235,7 +252,10 @@ img[type=button].remove-highlight-disabled {
 
     .infobar-dialog,
     .infobar-dialog-input,
-    .infobar-dialog-buttons button {
+    .infobar-dialog-buttons button,
+    .password-dialog,
+    .password-dialog-input,
+    .password-dialog-buttons button {
         border-color: rgba(238, 238, 238, .3);
         background-color: #1c1b22;
         color: #eeeeee;

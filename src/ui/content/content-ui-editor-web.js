@@ -53,7 +53,7 @@ import { convert } from "../../lib/mhtml-to-html/mod.js";
 	let NOTES_SCRIPT, notes;
 	let highlightSelectionMode, removeHighlightMode, highlightColor, cuttingOuterMode, cuttingMode, cuttingTouchTarget, cuttingPath, cuttingPathIndex, previousContent;
 	let removedElements = [], removedElementIndex = 0, pageResources, pageUrl, pageCompressContent, includeInfobar, openInfobar, animateInfobar, infobarPositionAbsolute, infobarPositionTop, infobarPositionBottom, infobarPositionLeft, infobarPositionRight;
-	let pageArchiveContent, archivePages, archiveManifest, archivePassword, archiveUrlToPath, archiveTocContent, archiveTocPresent, stashedArchivePages, modifiedArchivePagePaths, currentArchivePagePath, archiveTocDisplayed, droppedArchiveContent;
+	let pageArchiveContent, archivePages, archiveManifest, archivePassword, typedPassword, archiveUrlToPath, archiveTocContent, archiveTocPresent, stashedArchivePages, modifiedArchivePagePaths, currentArchivePagePath, archiveTocDisplayed, droppedArchiveContent;
 
 	globalThis.zip = singlefile.helper.zip;
 	initEventListeners();
@@ -326,9 +326,8 @@ import { convert } from "../../lib/mhtml-to-html/mod.js";
 					return;
 				}
 			}
-			const { docContent, origDocContent, resources, url } = await singlefile.helper.extract(content, {
+			const { docContent, origDocContent, resources, url } = await extractContent(content, {
 				password,
-				prompt,
 				zipOptions,
 				pagePath,
 				excludedPaths: archivePages && !pagePath ? [PAGES_PREFIX, RESERVED_FILES_PREFIX] : undefined,
@@ -417,8 +416,21 @@ import { convert } from "../../lib/mhtml-to-html/mod.js";
 		}
 	}
 
+	async function extractContent(content, options) {
+		let promptedPassword;
+		const result = await singlefile.helper.extract(content, Object.assign({}, options, {
+			password: options.password || typedPassword,
+			prompt: message => promptedPassword = prompt(message)
+		}));
+		if (promptedPassword) {
+			typedPassword = promptedPassword;
+			window.parent.postMessage(JSON.stringify({ method: "onPassword", password: promptedPassword }), "*");
+		}
+		return result;
+	}
+
 	async function initArchive(content, password, zipOptions, filename) {
-		const { resources } = await singlefile.helper.extract(content, { password, prompt, zipOptions, pagePath: RESERVED_FILES_PREFIX });
+		const { resources } = await extractContent(content, { password, zipOptions, pagePath: RESERVED_FILES_PREFIX });
 		const pagesResource = resources.find(resource => RESERVED_FILES_PREFIX + resource.filename == PAGES_FILENAME);
 		if (!pagesResource) {
 			return false;
@@ -451,6 +463,10 @@ import { convert } from "../../lib/mhtml-to-html/mod.js";
 	}
 
 	function resetArchive() {
+		if (typedPassword !== undefined) {
+			typedPassword = undefined;
+			window.parent.postMessage(JSON.stringify({ method: "onPassword" }), "*");
+		}
 		pageArchiveContent = archivePages = archiveManifest = archivePassword = archiveUrlToPath = archiveTocContent = stashedArchivePages = modifiedArchivePagePaths = currentArchivePagePath = undefined;
 		archiveTocDisplayed = archiveTocPresent = false;
 	}
