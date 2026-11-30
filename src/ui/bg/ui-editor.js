@@ -903,7 +903,7 @@ async function getContentPageData(zipContent, page, options) {
 	await Promise.all(entries.map(async entry => {
 		let data;
 		if (!options.password && entry.bitFlag.encrypted) {
-			options.password = prompt("Please enter the password to view the page");
+			options.password = prompt(browser.i18n.getMessage("editorPasswordPrompt"));
 		}
 		if (entry.filename.match(/^([0-9_]+\/)?index.html$/)) {
 			data = page;

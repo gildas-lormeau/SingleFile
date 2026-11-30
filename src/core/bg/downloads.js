@@ -765,7 +765,7 @@ async function fileExists(filename) {
 }
 
 function promptFilename(tabId, filename) {
-	return sendMessage(tabId, { method: "content.prompt", message: "Filename conflict, please enter a new filename", value: filename });
+	return sendMessage(tabId, { method: "content.prompt", message: browser.i18n.getMessage("promptFilenameConflict"), value: filename });
 }
 
 async function promptConflictingFilename(tabId, filename) {

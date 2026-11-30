@@ -21,7 +21,7 @@
  *   Source.
  */
 
-/* global browser, document, prompt, getComputedStyle, addEventListener, removeEventListener, requestAnimationFrame, setTimeout, getSelection, Node, NodeFilter, URL, matchMedia */
+/* global browser, document, prompt, getComputedStyle, addEventListener, removeEventListener, requestAnimationFrame, setTimeout, getSelection, Node, NodeFilter, URL */
 
 const singlefile = globalThis.singlefile;
 
@@ -54,7 +54,6 @@ const LOG_PANEL_STEP_MESSAGE = getMessage("logPanelStep", "Step");
 const MASK_CANCEL_BUTTON_MESSAGE = getMessage("maskCancelButton", "Cancel (Esc)");
 const PROMPT_OK_BUTTON_MESSAGE = getMessage("buttonOKBadge", "OK");
 const INFOBAR_PROMPT_MESSAGE = getMessage("editorEditInfobar", "Edit the infobar message");
-const COARSE_POINTER_MEDIA_QUERY = "(pointer: coarse)";
 
 function getMessage(messageName, defaultMessage) {
 	try {
@@ -68,7 +67,7 @@ function getMessage(messageName, defaultMessage) {
 const markedElements = new Set();
 const selectedTextNodes = new Set();
 
-let selectedAreaElement, logsWindowElement, backdropStyleElement;
+let selectedAreaElement, logsWindowElement, backdropStyleElement, progressBarWidthRatio = 1;
 createLogsWindowElement();
 
 export {
@@ -114,18 +113,48 @@ async function promptInfobarContent(defaultValue = "") {
 	}
 }
 
+function getViewportInfo() {
+	const viewport = globalThis.visualViewport;
+	if (viewport && viewport.scale > 0) {
+		const probeElement = createElement("div", document.documentElement);
+		["position:fixed", "top:0", "left:0", "width:100%", "height:100%", "visibility:hidden", "pointer-events:none"].forEach(declaration => {
+			const [property, value] = declaration.split(":");
+			probeElement.style.setProperty(property, value, "important");
+		});
+		const { width, height } = probeElement.getBoundingClientRect();
+		probeElement.remove();
+		const zoom = viewport.scale < 1 ? 1 / viewport.scale : 1;
+		return {
+			zoom,
+			top: viewport.offsetTop / zoom,
+			left: viewport.offsetLeft / zoom,
+			bottom: Math.max(0, height - viewport.offsetTop - viewport.height) / zoom,
+			right: Math.max(0, width - viewport.offsetLeft - viewport.width) / zoom,
+			maxWidth: (viewport.width * .9 / zoom) + "px",
+			maxHeight: (viewport.height * .9 / zoom) + "px",
+			widthRatio: Math.min(1, viewport.width / width) || 1
+		};
+	} else {
+		return { zoom: 1, top: 0, left: 0, bottom: 0, right: 0, maxWidth: "90vw", maxHeight: "90vh", widthRatio: 1 };
+	}
+}
+
 function openPromptDialog(message, defaultValue) {
 	const dialogElement = document.createElement("dialog");
-	if (dialogElement.showModal && !matchMedia(COARSE_POINTER_MEDIA_QUERY).matches) {
+	if (dialogElement.showModal) {
 		const hostElement = createElement(PROMPT_TAGNAME, document.documentElement);
 		try {
 			const shadowRoot = hostElement.attachShadow({ mode: "closed" });
 			const styleElement = document.createElement("style");
+			const viewportInfo = getViewportInfo();
 			styleElement.textContent = `
 				dialog {
+					zoom: ${viewportInfo.zoom};
 					box-sizing: border-box;
+					inset: ${viewportInfo.top}px ${viewportInfo.right}px ${viewportInfo.bottom}px ${viewportInfo.left}px;
 					width: 480px;
-					max-width: 90vw;
+					max-width: ${viewportInfo.maxWidth};
+					max-height: ${viewportInfo.maxHeight};
 					margin: auto;
 					padding: 16px;
 					border: 1px solid rgba(0, 0, 0, .3);
@@ -249,6 +278,7 @@ function onStartPage(options, cancelSave) {
 			}
 		}
 		if (options.logsEnabled) {
+			createLogsWindowElement();
 			document.documentElement.appendChild(logsWindowElement);
 			showInTopLayer(logsWindowElement);
 		}
@@ -766,6 +796,9 @@ function createMaskElement() {
 			showInTopLayer(maskElement);
 			const shadowRoot = maskElement.attachShadow({ mode: "open" });
 			const styleElement = document.createElement("style");
+			const viewportInfo = getViewportInfo();
+			const cancelButtonInlinePosition = UI_DIRECTION == "rtl" ? `left: ${viewportInfo.left + 8}px` : `right: ${viewportInfo.right + 8}px`;
+			progressBarWidthRatio = viewportInfo.widthRatio;
 			styleElement.textContent = `
 				@keyframes single-file-progress { 
 					0% { 
@@ -776,9 +809,10 @@ function createMaskElement() {
 					}
 				}
 				.${PROGRESSBAR_CLASSNAME} {
+					zoom: ${viewportInfo.zoom};
 					position: fixed;
-					top: 0;
-					left: 0;
+					top: ${viewportInfo.top}px;
+					left: ${viewportInfo.left}px;
 					width: 0;
 					height: 8px;
 					z-index: 2147483646;
@@ -814,9 +848,11 @@ function createMaskElement() {
 					transition: opacity 250ms;
 				}
 				.${CANCEL_BUTTON_CLASSNAME} {
+					zoom: ${viewportInfo.zoom};
 					position: fixed;
-					bottom: 24px;
-					inset-inline-end: 8px;
+					bottom: ${viewportInfo.bottom + 24}px;
+					${cancelButtonInlinePosition};
+					width: max-content;
 					z-index: 2147483647;
 					margin: 0;
 					padding: 6px 12px;
@@ -900,6 +936,7 @@ function createLogsWindowElement() {
 			logsWindowElement = createElement(LOGS_WINDOW_TAGNAME);
 			const shadowRoot = logsWindowElement.attachShadow({ mode: "open" });
 			const styleElement = document.createElement("style");
+			const viewportInfo = getViewportInfo();
 			styleElement.textContent = `
 				@keyframes single-file-pulse { 
 					0% { 
@@ -910,9 +947,10 @@ function createLogsWindowElement() {
 					} 
 				}
 				.${LOGS_CLASSNAME} {
+					zoom: ${viewportInfo.zoom};
 					position: fixed;
-					bottom: 24px;
-					left: 8px;
+					bottom: ${viewportInfo.bottom + 24}px;
+					left: ${viewportInfo.left + 8}px;
 					z-index: 2147483647;
 					opacity: 0.9;
 					padding: 4px;
@@ -1020,7 +1058,7 @@ function updateProgressBar(index, maxIndex) {
 		if (maskElement) {
 			const progressBarElement = maskElement.shadowRoot.querySelector("." + PROGRESSBAR_CLASSNAME);
 			if (progressBarElement && maxIndex) {
-				const width = Math.floor((index / maxIndex) * 100) + "%";
+				const width = Math.floor((index / maxIndex) * 100 * progressBarWidthRatio) + "%";
 				if (progressBarElement.style.getPropertyValue("width") != width) {
 					progressBarElement.style.setProperty("width", width);
 					progressBarElement.offsetWidth;
