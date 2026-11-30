@@ -186,6 +186,11 @@ function openPromptDialog(message, defaultValue) {
 					font: inherit;
 					resize: vertical;
 				}
+				@media (pointer: coarse) {
+					textarea {
+						font-size: 16px;
+					}
+				}
 				div {
 					display: flex;
 					justify-content: flex-end;

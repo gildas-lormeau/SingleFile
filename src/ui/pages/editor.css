@@ -225,6 +225,14 @@ img[type=button].remove-highlight-disabled {
     cursor: pointer;
 }
 
+@media (pointer: coarse) {
+
+    .infobar-dialog-input,
+    .password-dialog-input {
+        font-size: 16px;
+    }
+}
+
 @media (prefers-color-scheme: dark) {
     body {
         background-color: #3a3a3a;
