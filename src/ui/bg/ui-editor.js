@@ -831,6 +831,8 @@ function savePage() {
 		infobarPositionLeft: tabData.options.infobarPositionLeft,
 		infobarPositionRight: tabData.options.infobarPositionRight,
 		backgroundSave: tabData.options.backgroundSave,
+		applicationName: browser.runtime.getManifest().name,
+		applicationVersion: browser.runtime.getManifest().version,
 		filename: tabData.filename,
 		foregroundSave: FOREGROUND_SAVE && !saveWithDestination,
 		sharePage: tabData.options.sharePage,

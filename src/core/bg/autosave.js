@@ -173,6 +173,9 @@ async function saveContent(message, tab) {
 					enableReferrerOnError();
 				}
 				options.tabId = tabId;
+				const manifest = browser.runtime.getManifest();
+				options.applicationName = manifest.name;
+				options.applicationVersion = manifest.version;
 				pageData = await getPageData(options, { fetch }, null, null);
 				let skipped;
 				if (!options.saveToGDrive && !options.saveWithWebDAV && !options.saveWithMCP && !options.saveToGitHub && !options.saveToDropbox && !options.saveWithCompanion && !options.saveToRestFormApi && !options.saveToS3) {

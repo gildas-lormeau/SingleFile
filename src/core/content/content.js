@@ -320,6 +320,9 @@ async function processPage(options) {
 	singlefile.helper.initDoc(document);
 	ui.onStartPage(options, cancelSave);
 	lastStep = undefined;
+	const manifest = browser.runtime.getManifest();
+	options.applicationName = manifest.name;
+	options.applicationVersion = manifest.version;
 	processor = new singlefile.SingleFile(options);
 	const preInitializationPromises = [];
 	let index = 0, maxIndex = 0, initializing;

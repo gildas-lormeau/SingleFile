@@ -181,6 +181,8 @@ import { convert } from "../../lib/mhtml-to-html/mod.js";
 				const pageOptions = loadOptionsFromPage(document);
 				if (pageOptions) {
 					pageOptions.backgroundSave = message.backgroundSave;
+					pageOptions.applicationName = message.applicationName;
+					pageOptions.applicationVersion = message.applicationVersion;
 					pageOptions.saveDate = new Date(pageOptions.saveDate);
 					pageOptions.visitDate = new Date(pageOptions.visitDate);
 					filename = await singlefile.helper.formatFilename(content, document, pageOptions);
