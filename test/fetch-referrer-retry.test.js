@@ -50,12 +50,15 @@ class FakeXMLHttpRequest {
 
 globalThis.XMLHttpRequest = FakeXMLHttpRequest;
 
-const { fetchResource, referrers, REQUEST_ID_HEADER_NAME } = await import("../src/lib/single-file/fetch/bg/fetch.js");
+const { fetchResource, referrers, setReferrerInjectionEnabled, REQUEST_ID_HEADER_NAME } = await import("../src/lib/single-file/fetch/bg/fetch.js");
 
-function reset(responseStatus) {
+// the listener is registered unless a test says otherwise: requests.js tells this module when it
+// adds and removes it, and it does not add it without the optional webRequest permission
+function reset(responseStatus, { listenerRegistered = true } = {}) {
 	attempts = [];
 	status = responseStatus;
 	referrers.clear();
+	setReferrerInjectionEnabled(listenerRegistered);
 }
 
 test("a 404 with no referrer is fetched once", async () => {
@@ -97,6 +100,18 @@ test("401 and 403 retry on the same terms as 404", async () => {
 		reset(responseStatus);
 		await fetchResource("https://example.com/denied.png", { referrer: "https://example.com/", headers: {} });
 		assert.equal(attempts.length, 2, "a referrer is worth a retry on " + responseStatus);
+	}
+});
+
+test("a referrer is not worth a retry while no listener can add the Referer", async () => {
+	for (const responseStatus of [401, 403, 404]) {
+		reset(responseStatus, { listenerRegistered: false });
+		await fetchResource("https://example.com/denied.png", { referrer: "https://example.com/", headers: {} });
+		// the retry would leave with the request id, which only the listener removes: the site would
+		// receive the header of the extension and no Referer, and the entry would stay in the map
+		assert.equal(attempts.length, 1, "status " + responseStatus + " was retried");
+		assert.equal(attempts[0].requestHeaders[REQUEST_ID_HEADER_NAME], undefined);
+		assert.equal(referrers.size, 0);
 	}
 });
 

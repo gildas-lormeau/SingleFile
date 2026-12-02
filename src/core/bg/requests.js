@@ -25,7 +25,8 @@
 
 import {
 	REQUEST_ID_HEADER_NAME,
-	referrers
+	referrers,
+	setReferrerInjectionEnabled
 } from "../../lib/single-file/fetch/bg/fetch.js";
 
 let referrerOnErrorEnabled = false;
@@ -73,6 +74,7 @@ function enableReferrerOnError() {
 			browser.webRequest.onBeforeSendHeaders.addListener(injectRefererHeader, { urls: ["<all_urls>"] }, ["blocking", "requestHeaders"]);
 		}
 		referrerOnErrorEnabled = true;
+		setReferrerInjectionEnabled(true);
 	}
 }
 
@@ -84,4 +86,5 @@ function disableReferrerOnError() {
 		// ignored
 	}
 	referrerOnErrorEnabled = false;
+	setReferrerInjectionEnabled(false);
 }

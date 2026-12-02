@@ -24,12 +24,14 @@
 /* global browser, XMLHttpRequest */
 
 const referrers = new Map();
+let referrerInjectionEnabled = false;
 const REQUEST_ID_HEADER_NAME = "x-single-file-request-id";
 const MAX_CONTENT_SIZE = 8 * (1024 * 1024);
 
 export {
 	REQUEST_ID_HEADER_NAME,
 	referrers,
+	setReferrerInjectionEnabled,
 	fetchResource,
 	parseHeaders
 };
@@ -87,7 +89,7 @@ function fetchResource(url, options = {}, includeRequestId) {
 		xhrRequest.onreadystatechange = () => {
 			if (xhrRequest.readyState == XMLHttpRequest.DONE) {
 				if (xhrRequest.status || xhrRequest.response.byteLength) {
-					if (options.referrer && (xhrRequest.status == 401 || xhrRequest.status == 403 || xhrRequest.status == 404) && !includeRequestId) {
+					if (options.referrer && referrerInjectionEnabled && (xhrRequest.status == 401 || xhrRequest.status == 403 || xhrRequest.status == 404) && !includeRequestId) {
 						fetchResource(url, options, true)
 							.then(resolve)
 							.catch(reject);
@@ -124,6 +126,10 @@ function parseHeaders(rawHeaders) {
 		const separatorIndex = line.indexOf(":");
 		return [line.substring(0, separatorIndex).trim(), line.substring(separatorIndex + 1).trim()];
 	}).filter(([name]) => name);
+}
+
+function setReferrerInjectionEnabled(enabled) {
+	referrerInjectionEnabled = enabled;
 }
 
 function setReferrer(requestId, referrer) {
