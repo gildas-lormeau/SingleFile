@@ -759,6 +759,8 @@ fileFormatSelectInput.addEventListener("change", () => {
 	if (fileFormatSelectInput.value == "html") {
 		insertEmbeddedScreenshotImageInput.checked = false;
 		insertEmbeddedCustomImageInput.checked = false;
+	} else if (saveToClipboardInput.checked) {
+		saveToFilesystemInput.checked = true;
 	}
 }, false);
 replacementCharactersInput.addEventListener("input", () => {
@@ -1276,7 +1278,8 @@ async function refresh(profileName) {
 	saveRawPageInput.checked = profileOptions.saveRawPage;
 	insertMetaCSPInput.checked = profileOptions.insertMetaCSP;
 	insertCanonicalLinkInput.checked = profileOptions.insertCanonicalLink;
-	saveToClipboardInput.checked = profileOptions.saveToClipboard;
+	saveToClipboardInput.checked = profileOptions.saveToClipboard && !profileOptions.compressContent;
+	saveToClipboardInput.disabled = profileOptions.compressContent;
 	addProofInput.checked = profileOptions.addProof;
 	woleetKeyInput.value = profileOptions.woleetKey;
 	woleetKeyInput.disabled = !profileOptions.addProof;
@@ -1325,7 +1328,7 @@ async function refresh(profileName) {
 	S3SecretKeyInput.value = profileOptions.S3SecretKey;
 	S3SecretKeyInput.disabled = !profileOptions.saveToS3;
 	sharePageInput.checked = profileOptions.sharePage;
-	saveToFilesystemInput.checked = !profileOptions.saveToGDrive && !profileOptions.saveToGitHub && !profileOptions.saveToS3 && !profileOptions.saveWithCompanion && !profileOptions.saveToClipboard && !profileOptions.saveWithWebDAV && !profileOptions.saveWithMCP && !profileOptions.saveToDropbox && !profileOptions.saveToRestFormApi && !profileOptions.sharePage;
+	saveToFilesystemInput.checked = !profileOptions.saveToGDrive && !profileOptions.saveToGitHub && !profileOptions.saveToS3 && !profileOptions.saveWithCompanion && (!profileOptions.saveToClipboard || profileOptions.compressContent) && !profileOptions.saveWithWebDAV && !profileOptions.saveWithMCP && !profileOptions.saveToDropbox && !profileOptions.saveToRestFormApi && !profileOptions.sharePage;
 	compressHTMLInput.checked = profileOptions.compressHTML;
 	groupDuplicateStylesheetsInput.checked = profileOptions.groupDuplicateStylesheets;
 	moveStylesInHeadInput.checked = profileOptions.moveStylesInHead;
