@@ -1130,7 +1130,7 @@
 		"description": "Text of the prompt asking to confirm the file name before a page is saved"
 	},
 	"promptFilenameConflict": {
-		"message": "Filename conflict, please enter a new filename",
+		"message": "文件名冲突，请输入新的文件名",
 		"description": "Text of the prompt asking for a new file name when a file with the same name exists"
 	},
 	"topPanelError": {
@@ -1242,7 +1242,7 @@
 		"description": "Title of the button 'Edit the infobar message' in the editor, also the text of the prompt asking for the message"
 	},
 	"editorPasswordPrompt": {
-		"message": "Please enter the password to view the page",
+		"message": "请输入密码以查看页面",
 		"description": "Text of the prompt asking for the password of a protected page opened in the editor"
 	},
 	"editorCutInnerPage": {
