@@ -69,6 +69,8 @@ these instructions:
   - the selected tabs,
   - the unpinned tabs,
   - all the tabs.
+- You can also save these tabs in one archive, or add tabs to an archive in
+  progress and save it later.
 - Select "Annotate and save the page..." in the context menu to:
   - highlight text,
   - add notes,
@@ -125,6 +127,7 @@ https://github.com/gildas-lormeau/SingleFile/wiki/How-to-execute-a-user-script-b
 |   	                                                                          |        HTML        | Self-extracting ZIP | MHTML | Webarchive (Safari) | HTML+folder |
 | ---                                	                                          |       :---:        |        :---:        | :---: |         :---:       |    :---:    |
 | Pages are saved as a single file                                              | ✓ 	               | ✓ 	                 | ✓     | ✓                   |             |
+| Several pages can be saved in one file                                        |                    | ✓ 	                 |       |                     |             |
 | HTML and styles are minified                                                  | ✓                  | ✓ 	                 |       |    	               |             |
 | Unused HTML and styles are removed from files                                 | ✓                  | ✓ 	                 |       |                     |   	         |
 | Binary resources are not encoded in base 64                                   |                    | ✓ 	                 |       | ✓                   | ✓ 	         |
