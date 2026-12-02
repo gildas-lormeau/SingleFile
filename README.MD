@@ -103,7 +103,7 @@ See https://github.com/gildas-lormeau/SingleFile/blob/main/faq.md
 
 ## Release notes
 
-See https://addons.mozilla.org/firefox/addon/single-file/versions/
+See https://github.com/gildas-lormeau/SingleFile/releases
 
 ## Known Issues and Troubleshooting
 
