@@ -35,6 +35,7 @@ let EMBEDDED_IMAGE_BUTTON_MESSAGE, SHARE_PAGE_BUTTON_MESSAGE, SHARE_SELECTION_BU
 
 const CSS_PROPERTIES = new Set(Array.from(getComputedStyle(document.documentElement)));
 let UI_DIRECTION = "ltr";
+let backdropStyleElement;
 try {
 	UI_DIRECTION = browser.i18n.getMessage("@@bidi_dir");
 	// eslint-disable-next-line no-unused-vars
@@ -331,10 +332,37 @@ function displayBar(tagName, message, { link, details, buttonLabel, buttonOnclic
 				}
 			};
 			document.documentElement.appendChild(barElement);
+			showInTopLayer(barElement);
 		}
 		// eslint-disable-next-line no-unused-vars
 	} catch (error) {
 		// iignored
+	}
+}
+
+function showInTopLayer(element) {
+	if (element.showPopover) {
+		try {
+			if (!backdropStyleElement) {
+				backdropStyleElement = document.createElement("style");
+				backdropStyleElement.className = SINGLE_FILE_UI_ELEMENT_CLASS;
+				backdropStyleElement.textContent = `
+					.${SINGLE_FILE_UI_ELEMENT_CLASS}::backdrop { background: transparent !important; backdrop-filter: none !important; }
+					.${SINGLE_FILE_UI_ELEMENT_CLASS}::before, .${SINGLE_FILE_UI_ELEMENT_CLASS}::after { content: none !important; }
+				`;
+			}
+			if (!backdropStyleElement.isConnected) {
+				document.documentElement.appendChild(backdropStyleElement);
+			}
+			element.setAttribute("popover", "manual");
+			element.style.setProperty("position", "fixed", "important");
+			element.style.setProperty("top", "0", "important");
+			element.style.setProperty("left", "0", "important");
+			element.showPopover();
+			// eslint-disable-next-line no-unused-vars
+		} catch (error) {
+			element.removeAttribute("popover");
+		}
 	}
 }
 
