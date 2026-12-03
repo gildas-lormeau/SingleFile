@@ -149,8 +149,7 @@
 		"downloads",
 		"storage",
 		"tabs",
-		"<all_urls>",
-		"contextualIdentities"
+		"<all_urls>"
 	],
 	"optional_permissions": [
 		"clipboardWrite",

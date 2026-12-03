@@ -28,6 +28,7 @@ import { refreshAutoSaveTabs } from "./autosave-util.js";
 import * as button from "./../../ui/bg/ui-button.js";
 
 const TAB_GROUPS_PERMISSION = "tabGroups";
+const CONTAINER_ID_PREFIX = "firefox-container-";
 
 let groupListenerAdded;
 
@@ -60,7 +61,12 @@ async function onTabGroupChanged() {
 async function getInfo() {
 	const [autoSaveTabs, tabs] = await Promise.all([config.getAutoSaveTabs(), browser.tabs.query({})]);
 	const groups = { supported: tabs.some(tab => tab.groupId !== undefined), granted: false, names: [], selected: autoSaveTabs.groups };
-	const containers = { supported: false, items: [], selected: autoSaveTabs.containers };
+	const containerIds = [...new Set(tabs.map(tab => tab.cookieStoreId).filter(id => id && id.startsWith(CONTAINER_ID_PREFIX)))].sort();
+	const containers = {
+		supported: tabs.some(tab => tab.cookieStoreId !== undefined),
+		items: containerIds.map(id => ({ id, name: id })),
+		selected: autoSaveTabs.containers
+	};
 	if (groups.supported) {
 		try {
 			groups.granted = await browser.permissions.contains({ permissions: [TAB_GROUPS_PERMISSION] });
@@ -73,16 +79,6 @@ async function getInfo() {
 		try {
 			const tabGroups = await browser.tabGroups.query({});
 			groups.names = [...new Set(tabGroups.map(group => group.title).filter(title => title))];
-			// eslint-disable-next-line no-unused-vars
-		} catch (error) {
-			// ignored
-		}
-	}
-	if (browser.contextualIdentities) {
-		try {
-			const identities = await browser.contextualIdentities.query({});
-			containers.items = identities.map(identity => ({ id: identity.cookieStoreId, name: identity.name }));
-			containers.supported = true;
 			// eslint-disable-next-line no-unused-vars
 		} catch (error) {
 			// ignored
