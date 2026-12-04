@@ -843,7 +843,7 @@
                     <li><code>{url-pathname-flat}</code>: 替换斜杠后的 URL 路径名（例如 "category_index.html"）</li>
                     <li><code>{url-last-segment}</code>: 路径名的最后一部分（没有扩展名）或主机（如果没有找到）（例如 "index"）</li>
                     <li><code>{url-filename}</code>: URL 的文件名（例如 "index.html"）</li>
-                    <li><code>{url-protocol}</code>: URL 的协议（例如 "https"）</li>
+                    <li><code>{url-protocol}</code>: URL 的协议，包含冒号（例如 "https:"）</li>
                     <li><code>{url-host}</code>: URL 的主机名 + 端口（例如 "example.com_8080"）</li>
                     <li><code>{url-hostname}</code>: URL 的主机名（例如 "example.com"）</li>
                     <li><code>{url-hostname-suffix}</code>: URL 主机名的后缀（例如 "com"）</li>
@@ -967,7 +967,7 @@
                         获取第一个搜索参数的值）。</li>
                     <li><code>%url-search-named-value&lt;name&gt;</code>: 指定名称的搜索参数的值（例如
                         "%url-search-named-value&lt;id&gt;" 获取名为 "id" 的搜索参数的值）。</li>
-                    <li><code>%url-segment&lt;index&gt;</code>: 指定索引处的路径名段（例如 "%url-segment&lt;0&gt;" 获取路径名的第一个段）。</li>
+                    <li><code>%url-segment&lt;index&gt;</code>: 指定索引处的路径名段，索引从 1 开始；最后一个段不含扩展名（例如 "%url-segment&lt;1&gt;" 获取路径名的第一个段）。</li>
                     <li><code>%url-hostname-subdomain&lt;index&gt;</code>: 指定索引处的主机名子域（例如
                         "%url-hostname-subdomain&lt;0&gt;" 获取主机名的第一个子域）。</li>
                     <li><code>%stringify&lt;value&gt;</code>: 指定值的字符串表示（例如 "%stringify&lt;{page-title}&gt;"
