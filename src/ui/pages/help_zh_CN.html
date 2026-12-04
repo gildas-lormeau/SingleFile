@@ -115,7 +115,7 @@
                         <p>该模板允许您自定义已保存页面的文件名。您可以使用任何有效字符和“/”创建子文件夹（启用“在后台保存页面”选项）。您还可以使用以下任何变量<a
                                 href="#template-variables">这个列表</a>功能来自<a href="#template-functions">这个列表</a>模板中的任何位置。
                         </p>
-                        <p>无效字符会自动转换并折叠为下划线。文件名不能超过192个字符，如果更长，则会被截断。无效字符包括：<code>[</code><code>~</code><code>+</code><code>\</code><code>?</code><code>%</code><code>*</code><code>:</code><code>|</code><code>"</code><code>&lt;</code><code>&gt;</code>以及ASCII表中0到31的控制字符。当您想自定义信息栏时，可以在特殊字符前添加前缀<code>%</code>,<code>&lt;</code>,<code>&gt;</code>,<code>{</code>,<code>}</code>和<code>|</code>具有<code>\</code>（例如。<code>\&gt;</code>)将它们保存在信息栏内容中。
+                        <p>无效字符会自动转换并折叠为下划线。文件名不能超过192个字符，如果更长，则会被截断。无效字符包括：<code>[</code><code>~</code><code>+</code><code>\</code><code>?</code><code>%</code><code>*</code><code>:</code><code>|</code><code>"</code><code>&lt;</code><code>&gt;</code>以及ASCII表中0到31的控制字符。当您想自定义信息栏时，可以在特殊字符前添加前缀<code>%</code>,<code>&lt;</code>,<code>&gt;</code>,<code>{</code>,<code>}</code>,<code>|</code>,<code>[</code>和<code>]</code>具有<code>\</code>（例如。<code>\&gt;</code>)将它们保存在信息栏内容中。
                         </p>
                         <p>模板示例：</p>
                         <ul>
@@ -784,7 +784,7 @@
             </li>
             <li><a id="template-variables">模板变量</a>
                 <p>模板变量用于自定义信息栏内容或已保存页面的文件名。它们有助于插入动态值，如保存日期或页面标题。</p>
-                <p>您可以通过添加以下内容来限制动态值的长度<code>[<em>maxByteSize</em>]</code>或<code>[<em>maxCharSize</em>ch]</code>就在变量名之后。这个<code>maxByteSize</code>value是该值的最大长度（以字节为单位）（例如“{page-title}[20]”将标题限制为20个字节）。这个<code>maxCharSize</code>value是以字符为单位的最大长度（例如`{page-title}[10ch]`将标题限制为10个字符）。
+                <p>您可以通过添加以下内容来限制动态值的长度<code>[<em>maxByteSize</em>]</code>或<code>[<em>maxCharSize</em>ch]</code>就在变量名之后。这个<code>maxByteSize</code>value是该值的最大长度（以字节为单位）（例如“{page-title}[20]”将标题限制为20个字节）。这个<code>maxCharSize</code>value是以字符为单位的最大长度（例如`{page-title}[10ch]`将标题限制为10个字符）。如果要在变量之后紧接着写入方括号中的数字而不限制其长度，请在方括号前加上<code>\</code>（例如`{page-title}\[2024]`）。
                 </p>
                 <ul>
                     <li><code>{navigator-language}</code>: 浏览器的语言</li>

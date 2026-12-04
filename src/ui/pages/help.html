@@ -169,8 +169,9 @@
 							<code>*</code> <code>:</code> <code>|</code> <code>"</code> <code>&lt;</code>
 							<code>&gt;</code> and control characters from 0 to 31 in the ASCII table. When you want
 							to customize the infobar, you can prefix the special characters <code>%</code>,
-							<code>&lt;</code>, <code>&gt;</code>, <code>{</code>, <code>}</code> and <code>|</code> with
-							<code>\</code> (e.g. <code>\&gt;</code>) to keep them in the infobar content.
+							<code>&lt;</code>, <code>&gt;</code>, <code>{</code>, <code>}</code>, <code>|</code>,
+							<code>[</code> and <code>]</code> with <code>\</code> (e.g. <code>\&gt;</code>) to keep them in
+							the infobar content.
 						</p>
 						<p>Template examples:</p>
 						<ul>
@@ -1235,7 +1236,9 @@
 					<code>[<em>maxCharSize</em>ch]</code> just after the variable name. The <code>maxByteSize</code>
 					value is the maximum length of the value in bytes (e.g. `{page-title}[20]` to limit the title to 20
 					bytes). The <code>maxCharSize</code> value is the maximum length in characters (e.g.
-					`{page-title}[10ch]` to limit the title to 10 characters).
+					`{page-title}[10ch]` to limit the title to 10 characters). To write a number in brackets just after a
+					variable without limiting its length, prefix the bracket with <code>\</code> (e.g.
+					`{page-title}\[2024]`).
 				</p>
 				<ul>
 					<li><code>{navigator-language}</code>: the language of the browser</li>
