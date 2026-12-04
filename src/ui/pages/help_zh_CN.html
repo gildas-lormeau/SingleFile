@@ -889,10 +889,10 @@
                 <ul>
                     <li><code>%if-empty&lt;value|default&gt;</code>: 如果 <code>value</code> 为空，则返回 <code>default</code>
                         值（例如 "%if-empty&lt;{page-title}|Untitled&gt;" 当页面标题为空时返回 "Untitled"）。您还可以传递多个用管道字符分隔的值（例如
-                        "%if-empty&lt;{page-title}|{page-heading}|Untitled&gt;" 当页面标题不为空时返回页面标题，如果不为空则返回页面标题，如果两个都为空则返回
+                        "%if-empty&lt;{page-title}|{page-heading}|Untitled&gt;" 当页面标题不为空时返回页面标题，页面标题为空而 H1 标题不为空时返回 H1 标题，如果两个都为空则返回
                         "Untitled"）。</li>
                     <li><code>%if-not-empty&lt;value|default&gt;</code>: 如果 <code>value</code> 不为空，则返回
-                        <code>default</code> 值（例如 "%if-not-empty&lt;{page-title}({page-title})&gt;"
+                        <code>default</code> 值（例如 "%if-not-empty&lt;{page-title}|({page-title})&gt;"
                         当页面标题不为空时返回带括号的页面标题）。您也可以传递多个用管道字符分隔的值，就像使用 <code>%if-empty</code> 函数一样。
                     </li>
                     <li><code>%if-equals&lt;value|expected|trueValue|falseValue&gt;</code>: 如果 <code>value</code> 等于
@@ -990,15 +990,15 @@
                         "%page-element-text&lt;h1&gt;" 获取第一个 H1 元素的文本内容）。</li>
                     <li><code>%page-element-attribute&lt;selector|attribute&gt;</code>: 获取第一个匹配指定选择器的元素的指定属性值（例如
                         "%page-element-attribute&lt;h1|class&gt;" 获取第一个 H1 元素的 class 属性值）。</li>
-                    <li><code>%date-locale&lt;locales&gt;</code>: 日期和时间的本地化值（例如 "%date-locale&lt;en-US&gt;"
-                        表示美国英语格式的日期和时间）。</li>
+                    <li><code>%date-locale&lt;locales&gt;</code>: 日期的本地化值（例如 "%date-locale&lt;en-US&gt;"
+                        表示美国英语格式的日期）。</li>
                     <li><code>%time-locale&lt;locales&gt;</code>: 时间的本地化值（例如 "%time-locale&lt;en-US&gt;" 表示美国英语格式的时间）。
                     </li>
                     <li><code>%datetime-locale&lt;locales&gt;</code>: 日期和时间的本地化值（例如 "%datetime-locale&lt;en-US&gt;"
                         表示美国英语格式的日期和时间）。</li>
-                    <li><code>%datetime-custom&lt;locale|year|month|day|weekday|hour|minute|second|hour12|time-zone|fractional-seconds-digits|time-zone-name|era|locale-matcher&gt;</code>:
+                    <li><code>%datetime-custom&lt;locale|year|month|day|weekday|hour|minute|second|hour12|time-zone|fractional-seconds-digits|time-zone-name|day-period|era|locale-matcher&gt;</code>:
                         根据指定的区域和选项格式化的日期和时间。请参见下面的选项列表。您可以将
-                        <code> </code>（空格字符）作为值传递，以使用选项的默认值。您还可以省略列表末尾的选项。例如，要以美国英语格式格式化日期和时间，并包含年份、日期和星期几，可以使用
+                        <code> </code>（空格字符）作为值传递，以使用选项的默认值。您还可以省略列表末尾的选项。例如，要以美国英语格式格式化日期和时间，并包含年份、日期和小时，可以使用
                         "%datetime-custom&lt;en-US|numeric| |numeric| |numeric&gt;"。
                         <ul>
                             <li><code>locale</code>: 作为 BCP 47 语言标签使用的区域（例如 "en-US"）。</li>
