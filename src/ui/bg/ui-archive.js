@@ -31,6 +31,8 @@ const REFRESH_DELAY = 1000;
 const SIZE_UNITS = ["B", "KB", "MB", "GB"];
 const SIZE_UNIT_FACTOR = 1024;
 
+document.documentElement.dir = browser.i18n.getMessage("@@bidi_dir");
+
 const pagesTable = document.getElementById("pagesTable");
 const totalSizeLabel = document.getElementById("totalSizeLabel");
 const removeAllButton = document.getElementById("removeAllButton");
@@ -195,10 +197,12 @@ function getRow(page, indexPage) {
 	buttonRemove.title = removeText;
 	buttonRemove.onclick = () => remove(page.id);
 	inputTitle.type = "text";
+	inputTitle.dir = "auto";
 	inputTitle.value = page.title || "";
 	inputTitle.dataset.pageId = page.id;
 	inputTitle.onchange = () => setTitle(page.id, inputTitle.value);
 	labelURL.textContent = labelURL.title = page.url;
+	labelURL.dir = "ltr";
 	if (page.failed) {
 		row.classList.add("page-failed");
 		inputTitle.readOnly = true;

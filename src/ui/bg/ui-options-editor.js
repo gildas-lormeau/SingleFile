@@ -23,6 +23,8 @@
 
 /* global browser, document, alert */
 
+document.documentElement.dir = browser.i18n.getMessage("@@bidi_dir");
+
 const titleLabel = document.getElementById("titleLabel");
 
 const optionsInput = document.getElementById("optionsInput");

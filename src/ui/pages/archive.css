@@ -5,8 +5,8 @@ html {
 
 body {
     margin: 0;
-    margin-left: 5px;
-    margin-right: 5px;
+    margin-inline-start: 5px;
+    margin-inline-end: 5px;
 }
 
 body>main,
@@ -15,8 +15,8 @@ body>footer {
     font-size: 12px;
     font-family: sans-serif;
     margin: 0;
-    margin-left: auto;
-    margin-right: auto;
+    margin-inline-start: auto;
+    margin-inline-end: auto;
     max-width: 1024px;
 }
 
@@ -61,9 +61,9 @@ body>footer button {
     margin-top: 5px;
     margin-bottom: 5px;
     padding: 5px;
-    padding-left: 10px;
-    padding-right: 10px;
-    margin-left: 8px;
+    padding-inline-start: 10px;
+    padding-inline-end: 10px;
+    margin-inline-start: 8px;
 }
 
 .page-row {
@@ -80,14 +80,14 @@ body>footer button {
 
 .page-head {
     background-color: #ececec;
-    padding-left: 15px;
-    padding-right: 15px;
+    padding-inline-start: 15px;
+    padding-inline-end: 15px;
 }
 
 .page-move {
     display: flex;
     flex-direction: column;
-    margin-right: 8px;
+    margin-inline-end: 8px;
 }
 
 .page-move button,
@@ -109,6 +109,7 @@ body>footer button {
 
 .page-url {
     color: #666;
+    text-align: match-parent;
     padding: 4px;
     overflow: hidden;
     text-overflow: ellipsis;
@@ -117,9 +118,9 @@ body>footer button {
 
 .page-size {
     min-width: 80px;
-    text-align: right;
-    padding-left: 10px;
-    padding-right: 10px;
+    text-align: end;
+    padding-inline-start: 10px;
+    padding-inline-end: 10px;
 }
 
 .page-failed .page-title input,
@@ -142,7 +143,7 @@ body>footer button {
 .footer-fields label {
     display: flex;
     align-items: center;
-    margin-left: 8px;
+    margin-inline-start: 8px;
     margin-top: 5px;
     margin-bottom: 5px;
 }
@@ -150,11 +151,11 @@ body>footer button {
 .footer-fields label:first-child {
     flex: 1;
     min-width: 200px;
-    margin-left: 0;
+    margin-inline-start: 0;
 }
 
 .footer-fields label span {
-    margin-right: 6px;
+    margin-inline-end: 6px;
     white-space: nowrap;
 }
 
@@ -172,7 +173,7 @@ body>footer button {
 .error {
     color: #c00;
     padding-top: 8px;
-    text-align: right;
+    text-align: end;
 }
 
 html.side-panel body {
@@ -189,20 +190,20 @@ html.side-panel,
 .side-panel body>main,
 .side-panel body>footer {
     border: 0;
-    margin-left: 8px;
-    margin-right: 12px;
+    margin-inline-start: 8px;
+    margin-inline-end: 12px;
 }
 
 .side-panel .page-head {
     border-bottom: dashed 1px rgb(191, 191, 191);
     min-height: 0;
-    padding-left: 0;
-    padding-right: 0;
+    padding-inline-start: 0;
+    padding-inline-end: 0;
 }
 
 .side-panel .page-row {
-    padding-left: 0;
-    padding-right: 0;
+    padding-inline-start: 0;
+    padding-inline-end: 0;
 }
 
 .side-panel .page-size {
@@ -218,7 +219,7 @@ html.side-panel,
 .side-panel .footer-fields label:first-child {
     flex: none;
     min-width: 0;
-    margin-left: 0;
+    margin-inline-start: 0;
 }
 
 .side-panel .footer-fields select {

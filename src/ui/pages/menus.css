@@ -50,8 +50,8 @@
 }
 
 .menus-editor h3 {
-    padding-left: 0;
-    margin-right: 0;
+    padding-inline-start: 0;
+    margin-inline-end: 0;
 }
 
 .menus-subtitle,
@@ -73,7 +73,7 @@
 }
 
 .menus-editor input {
-    margin-left: 0;
+    margin-inline-start: 0;
 }
 
 .menus-editor input[type="text"] {
@@ -213,7 +213,8 @@
     display: flex;
     align-items: center;
     gap: 6px;
-    padding: 4px 8px 4px 26px;
+    padding: 4px 8px;
+    padding-inline-start: 26px;
     min-height: 24px;
     cursor: grab;
     position: relative;
@@ -222,7 +223,7 @@
 
 .menus-item .menus-grip {
     position: absolute;
-    left: 0;
+    inset-inline-start: 0;
     top: 0;
     bottom: 0;
     width: 24px;
@@ -277,7 +278,7 @@ body.menus-dragging * {
 
 .menus-item .menus-radio {
     position: absolute;
-    left: 10px;
+    inset-inline-start: 10px;
     width: 9px;
     height: 9px;
     border-radius: 50%;
@@ -333,7 +334,8 @@ body.menus-dragging * {
 
 .menus-item.separator>.menus-row {
     min-height: 9px;
-    padding: 4px 8px 4px 26px;
+    padding: 4px 8px;
+    padding-inline-start: 26px;
 }
 
 .menus-item.separator>.menus-row::before {
@@ -357,15 +359,16 @@ body.menus-dragging * {
 }
 
 .menus-editor .menus-submenu {
-    margin: 2px 6px 4px 22px;
-    border-left: 2px solid var(--menus-border-soft);
-    padding-left: 4px;
+    margin: 2px 6px 4px;
+    margin-inline-start: 22px;
+    border-inline-start: 2px solid var(--menus-border-soft);
+    padding-inline-start: 4px;
 }
 
 .menus-editor .menus-submenu.inline-group {
-    margin-left: 0;
-    border-left: 0;
-    padding-left: 0;
+    margin-inline-start: 0;
+    border-inline-start: 0;
+    padding-inline-start: 0;
 }
 
 .menus-item.inline-parent>.menus-row {
@@ -457,7 +460,7 @@ body.menus-dragging * {
     display: flex;
     gap: 6px;
     justify-content: flex-end;
-    margin-left: auto;
+    margin-inline-start: auto;
 }
 
 .menus-json .menus-buttons {

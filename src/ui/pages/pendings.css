@@ -5,8 +5,8 @@ html {
 
 body {
     margin: 0;
-    margin-left: 5px;
-    margin-right: 5px;
+    margin-inline-start: 5px;
+    margin-inline-end: 5px;
 }
 
 main,
@@ -24,8 +24,8 @@ body>header {
     font-size: 12px;
     font-family: sans-serif;
     margin: 0;
-    margin-left: auto;
-    margin-right: auto;
+    margin-inline-start: auto;
+    margin-inline-end: auto;
     max-width: 1024px;
 }
 
@@ -59,9 +59,9 @@ body>header button {
     margin-bottom: 5px;
     align-self: flex-end;
     padding: 5px;
-    padding-left: 10px;
-    padding-right: 10px;
-    margin-left: 8px;
+    padding-inline-start: 10px;
+    padding-inline-end: 10px;
+    margin-inline-start: 8px;
 }
 
 .result-row {
@@ -94,12 +94,13 @@ body>header button {
 }
 
 .result-row.result-head .result-head-separator {
-    padding-left: 2px;
-    padding-right: 2px;
+    padding-inline-start: 2px;
+    padding-inline-end: 2px;
 }
 
 .result-url-title {
     flex: 1;
+    text-align: match-parent;
     overflow: hidden;
     text-overflow: ellipsis;
     display: inline-block;
@@ -117,7 +118,7 @@ body>header button {
 }
 
 .result-cancel {
-    text-align: right;
+    text-align: end;
     width: 19px;
 }
 
@@ -143,7 +144,7 @@ html.side-panel,
 
 .side-panel .header-buttons {
     position: absolute;
-    right: 12px;
+    inset-inline-end: 12px;
     display: flex;
 }
 
@@ -154,8 +155,8 @@ html.side-panel #addUrlsButton {
 
 .side-panel body>main {
     border: 0;
-    margin-left: 8px;
-    margin-right: 12px;
+    margin-inline-start: 8px;
+    margin-inline-end: 12px;
 }
 
 .side-panel .result-status {
@@ -268,5 +269,5 @@ html.side-panel #addUrlsButton {
 }
 
 #progressLabel {
-    margin-left: 8px;
+    margin-inline-start: 8px;
 }

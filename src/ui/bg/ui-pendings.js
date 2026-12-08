@@ -23,6 +23,8 @@
 
 /* global browser, window, document, setInterval, location */
 
+document.documentElement.dir = browser.i18n.getMessage("@@bidi_dir");
+
 const URLLabel = document.getElementById("URLLabel");
 const titleLabel = document.getElementById("titleLabel");
 const resultsTable = document.getElementById("resultsTable");
@@ -86,8 +88,10 @@ function updateTable(results) {
 			row.className = "result-row";
 			if (URLDisplayed) {
 				cellURL.textContent = taskInfo.url;
+				cellURL.dir = "ltr";
 			} else {
 				cellURL.textContent = taskInfo.title;
+				cellURL.dir = "auto";
 			}
 			cellURL.className = "result-url-title";
 			cellURL.onclick = () => selectTab(taskInfo.tabId);

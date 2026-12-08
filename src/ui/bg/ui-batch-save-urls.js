@@ -23,6 +23,8 @@
 
 /* global browser, window, document, location, localStorage */
 
+document.documentElement.dir = browser.i18n.getMessage("@@bidi_dir");
+
 const URLLabel = document.getElementById("URLLabel");
 const addUrlsLabel = document.getElementById("addUrlsLabel");
 const filterButton = document.getElementById("filterButton");
@@ -190,6 +192,7 @@ function updateTable(urls) {
 			const buttonCancel = document.createElement("button");
 			row.className = "urls-row";
 			cellURL.textContent = url;
+			cellURL.dir = "ltr";
 			cellURL.className = "result-url-title";
 			cellProfile.className = "result-profile";
 			displayProfile(url, cellProfile);
