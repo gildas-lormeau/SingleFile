@@ -484,7 +484,7 @@
 		"description": "Options page label, entry of 'page transitions in multi-page archives': 'fade'"
 	},
 	"optionArchivePageTransitionsNone": {
-		"message": "بلا",
+		"message": "لا شيء",
 		"description": "Options page label, entry of 'page transitions in multi-page archives': 'none'"
 	},
 	"optionDisableCompression": {
@@ -648,7 +648,7 @@
 		"description": "Options page label: 'images'"
 	},
 	"optionLinkBlockedImages": {
-		"message": "تحميل الصور المحجوبة من الموقع الأصلي (الصفحة المحفوظة لن تكون مكتتفية بذاتها)",
+		"message": "تحميل الصور المحجوبة من الموقع الأصلي (الصفحة المحفوظة لن تكون مكتفية بذاتها)",
 		"description": "Options page label: 'load the blocked images from the original site (the saved page is not self-contained)'"
 	},
 	"optionsDestinationSubTitle": {
@@ -700,7 +700,7 @@
 		"description": "Options page label: title of the list of containers (Firefox) whose tabs are auto-saved"
 	},
 	"optionAutoSaveNoContainer": {
-		"message": "علامات التبويب التي بلا حاوية",
+		"message": "علامات التبويب التي بدون حاوية",
 		"description": "Options page option: auto-save the tabs that are not in a container (Firefox)"
 	},
 	"optionsDeleteDisplayedRulesConfirm": {
@@ -1618,7 +1618,7 @@
 		"description": "Menu editor field: 'Submenu'"
 	},
 	"menusSubmenuHelp": {
-		"message": "عدد العناصر: $1. أفلت عناصر على هذا الصف لإضافتها.",
+		"message": "عدد العناصر: $1. أفلِت عناصر على هذا الصف لإضافتها.",
 		"description": "Menu editor help of the 'Submenu' field"
 	},
 	"menusRemoveButton": {
@@ -1658,7 +1658,7 @@
 		"description": "Menu editor note for an entry bound to a deleted profile"
 	},
 	"menusEmptySubmenuHelp": {
-		"message": "لا تُعرض هذه القائمة الفرعية لأنه لا تحتوي على عناصر ظاهرة.",
+		"message": "لا تُعرض هذه القائمة الفرعية لأنها لا تحتوي على عناصر ظاهرة.",
 		"description": "Menu editor note for a submenu whose entries are all skipped"
 	},
 	"menusResetButton": {
@@ -1682,7 +1682,7 @@
 		"description": "Menu editor badge of the entries that only appear when more than one profile exists"
 	},
 	"menusProfilesHelp": {
-		"message": "يُعرض هذا العنصر فقط عندما يكون لديك أكثر من ملف تعريف واحد.",
+		"message": "يُعرض هذا العنصر فقط عندما يكون لديك أكثر من ملف تعريف.",
 		"description": "Menu editor note for the entries that only appear when more than one profile exists"
 	},
 	"menusContextHelp": {
