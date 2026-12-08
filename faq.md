@@ -36,6 +36,14 @@ The permissions requested by SingleFile are defined in the [manifest.json](https
  - `clipboardWrite`: allows SingleFile to copy the content of a page into the clipboard instead of saving it.
  - `nativeMessaging`: allows you to use [SingleFile Companion](https://github.com/gildas-lormeau/single-file-companion) to save pages.
 
+## How to save pages in another folder than the download folder?
+By default, pages are saved in the download folder configured in the settings of your browser. Browsers do not allow extensions to save files outside this folder without asking you. Below are the available options.
+ - To save pages in a sub-folder of the download folder, add its name followed by `/` at the beginning of the option File name > template, e.g. `SingleFile/{page-title} ({date-locale} {time-locale}).html`. The option Misc. > save pages in background must be enabled.
+ - To choose the folder each time you save a page, enable the option File name > open the "Save as" dialog to confirm the file name.
+ - To save pages in any folder without confirmation, install [SingleFile Companion Lite](https://github.com/gildas-lormeau/single-file-companion-lite) and enable the option Destination > save with SingleFile Companion.
+ - You can also run a WebDAV server on your machine and enable the option Destination > upload to a WebDAV server.
+ - Alternatively, you can create in the download folder a symbolic link to the folder of your choice and use its name as a sub-folder in the option File name > template.
+
 ## SingleFile is slow on my computer/tablet/phone, can it run faster?
 The default configuration of SingleFile is optimized to produce small pages. This can sometimes slow down the save process considerably. Below are the options you can disable to save time and CPU.
  - HTML content > remove hidden elements
