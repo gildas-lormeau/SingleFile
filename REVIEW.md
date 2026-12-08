@@ -31,7 +31,7 @@ checks a workflow already enforces, the others rely on the reviewer.
 ## Labels and options
 
 - **A key is added to `_locales/en/messages.json`.** The same key, with the English text, goes into
-  the 17 other locales, next to the same neighbour key, in both repositories. The translators work
+  the 18 other locales, next to the same neighbour key, in both repositories. The translators work
   from these placeholders, a key present only in `en` is invisible to them.
 - **A new option.** It needs its default in `src/core/bg/config.js`, its entry in the list of
   `src/core/bg/external-messages.js`, its control in `src/ui/pages/options.html` and
