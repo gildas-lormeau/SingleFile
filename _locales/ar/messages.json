@@ -1,0 +1,1736 @@
+{
+	"extensionDescription": {
+		"message": "احفظ صفحة كاملة في ملف HTML واحد",
+		"description": "Description of the extension."
+	},
+	"commandSaveSelectedTabs": {
+		"message": "حفظ علامات التبويب المحددة أو أجزائها المحددة",
+		"description": "Command (Ctrl+Shift+Y): 'Save the selected tabs or their selected contents'"
+	},
+	"commandSaveAllTabs": {
+		"message": "حفظ كل علامات التبويب",
+		"description": "Command (Ctrl+Shift+U): 'Save all tabs'"
+	},
+	"commandSaveEntireTabs": {
+		"message": "حفظ علامات التبويب المحددة (الصفحات كاملة)",
+		"description": "Command (no default shortcut): 'Save the selected tabs (entire pages)'"
+	},
+	"commandCustomShortcut": {
+		"message": "اختصار مخصص",
+		"description": "Command label: 'Custom shortcut'"
+	},
+	"commandCustomShortcut0": {
+		"message": "اختصار مخصص #1",
+		"description": "Command label: 'Custom shortcut #1'"
+	},
+	"commandCustomShortcut1": {
+		"message": "اختصار مخصص #2",
+		"description": "Command label: 'Custom shortcut #2'"
+	},
+	"commandCustomShortcut2": {
+		"message": "اختصار مخصص #3",
+		"description": "Command label: 'Custom shortcut #3'"
+	},
+	"commandCustomShortcut3": {
+		"message": "اختصار مخصص #4",
+		"description": "Command label: 'Custom shortcut #4'"
+	},
+	"commandCustomShortcut4": {
+		"message": "اختصار مخصص #5",
+		"description": "Command label: 'Custom shortcut #5'"
+	},
+	"commandCustomShortcut5": {
+		"message": "اختصار مخصص #6",
+		"description": "Command label: 'Custom shortcut #6'"
+	},
+	"commandCustomShortcut6": {
+		"message": "اختصار مخصص #7",
+		"description": "Command label: 'Custom shortcut #7'"
+	},
+	"commandCustomShortcut7": {
+		"message": "اختصار مخصص #8",
+		"description": "Command label: 'Custom shortcut #8'"
+	},
+	"commandCustomShortcut8": {
+		"message": "اختصار مخصص #9",
+		"description": "Command label: 'Custom shortcut #9'"
+	},
+	"commandCustomShortcut9": {
+		"message": "اختصار مخصص #10",
+		"description": "Command label: 'Custom shortcut #10'"
+	},
+	"menuSavePage": {
+		"message": "حفظ الصفحة باستخدام SingleFile",
+		"description": "Menu entry: 'Save page with SingleFile'"
+	},
+	"menuSaveSelectedLinks": {
+		"message": "حفظ الروابط المحددة",
+		"description": "Menu entry: 'Save selected links'"
+	},
+	"menuEditPage": {
+		"message": "إضافة ملاحظات إلى الصفحة...",
+		"description": "Menu entry: 'Annotate the page...'"
+	},
+	"menuEditAndSavePage": {
+		"message": "إضافة ملاحظات إلى الصفحة وحفظها...",
+		"description": "Menu entry: 'Annotate and save the page...'"
+	},
+	"menuSaveWithProfile": {
+		"message": "حفظ الصفحة بملف تعريف",
+		"description": "Menu entry: 'Save with profile'"
+	},
+	"menuViewPendingSaves": {
+		"message": "عرض عمليات الحفظ المعلّقة...",
+		"description": "Menu entry: 'View pending saves...'"
+	},
+	"menuSelectProfile": {
+		"message": "اختيار ملف التعريف الافتراضي",
+		"description": "Menu entry: 'Select the default profile'"
+	},
+	"menuUpdateRule": {
+		"message": "اختيار ملف تعريف القاعدة الحالية",
+		"description": "Menu entry: 'Select the profile of the current rule'"
+	},
+	"menuCreateDomainRule": {
+		"message": "اختيار ملف تعريف النطاق الحالي",
+		"description": "Menu entry: 'Select the profile of the current domain'"
+	},
+	"menuSaveSelection": {
+		"message": "حفظ التحديد",
+		"description": "Menu entry: 'Save selection'"
+	},
+	"menuEditAndSaveSelection": {
+		"message": "إضافة ملاحظات إلى التحديد وحفظه...",
+		"description": "Menu entry: 'Annotate and save the selection...'"
+	},
+	"menuSaveFrame": {
+		"message": "حفظ الإطار",
+		"description": "Menu entry: 'Save frame'"
+	},
+	"menuSaveTabs": {
+		"message": "حفظ علامات التبويب",
+		"description": "Menu entry (SingleFile button only): 'Save tabs'"
+	},
+	"menuSaveSelectedTabs": {
+		"message": "حفظ علامات التبويب المحددة",
+		"description": "Menu entry: 'Save selected tabs'"
+	},
+	"menuSaveUnpinnedTabs": {
+		"message": "حفظ علامات التبويب غير المثبتة",
+		"description": "Menu entry: 'Save unpinned tabs'"
+	},
+	"menuSaveAllTabs": {
+		"message": "حفظ كل علامات التبويب",
+		"description": "Menu entry: 'Save all tabs'"
+	},
+	"menuSaveTabGroup": {
+		"message": "حفظ مجموعة علامات التبويب",
+		"description": "Menu entry: 'Save tab group'"
+	},
+	"menuSaveSelectedTabsInArchive": {
+		"message": "حفظ علامات التبويب المحددة في أرشيف واحد",
+		"description": "Menu entry: 'Save selected tabs in one archive'"
+	},
+	"menuSaveUnpinnedTabsInArchive": {
+		"message": "حفظ علامات التبويب غير المثبتة في أرشيف واحد",
+		"description": "Menu entry: 'Save unpinned tabs in one archive'"
+	},
+	"menuSaveAllTabsInArchive": {
+		"message": "حفظ كل علامات التبويب في أرشيف واحد",
+		"description": "Menu entry: 'Save all tabs in one archive'"
+	},
+	"menuSaveTabGroupInArchive": {
+		"message": "حفظ مجموعة علامات التبويب في أرشيف واحد",
+		"description": "Menu entry: 'Save tab group in one archive'"
+	},
+	"menuAddTabToArchive": {
+		"message": "إضافة علامة التبويب إلى الأرشيف قيد الإنشاء",
+		"description": "Menu entry: 'Add the tab to the archive in progress'"
+	},
+	"menuAddSelectedTabsToArchive": {
+		"message": "إضافة علامات التبويب المحددة إلى الأرشيف قيد الإنشاء",
+		"description": "Menu entry: 'Add the selected tabs to the archive in progress'"
+	},
+	"menuAddTabGroupToArchive": {
+		"message": "إضافة مجموعة علامات التبويب إلى الأرشيف قيد الإنشاء",
+		"description": "Menu entry: 'Add the tab group to the archive in progress'"
+	},
+	"menuViewArchive": {
+		"message": "عرض الأرشيف قيد الإنشاء...",
+		"description": "Menu entry: 'View the archive in progress...'"
+	},
+	"menuBatchSaveUrls": {
+		"message": "حفظ عدة روابط دفعة واحدة...",
+		"description": "Menu entry: 'Batch save URLs...'"
+	},
+	"menuAutoSave": {
+		"message": "الحفظ التلقائي",
+		"description": "Menu entry: 'Auto-save'"
+	},
+	"menuAutoSaveDisabled": {
+		"message": "معطّل",
+		"description": "Menu entry: 'Auto-save' > Disabled'"
+	},
+	"menuAutoSaveTab": {
+		"message": "حفظ علامة التبويب هذه تلقائيًا",
+		"description": "Menu entry: 'Auto-save' > Auto-save this tab'"
+	},
+	"menuAutoSaveUnpinnedTabs": {
+		"message": "حفظ علامات التبويب غير المثبتة تلقائيًا",
+		"description": "Menu entry: 'Auto-save' > Auto-save unpinned tabs'"
+	},
+	"menuAutoSaveAllTabs": {
+		"message": "حفظ كل علامات التبويب تلقائيًا",
+		"description": "Menu entry: 'Auto-save' > Auto-save all tabs'"
+	},
+	"buttonDefaultTooltip": {
+		"message": "حفظ الصفحة باستخدام SingleFile",
+		"description": "Button title: 'Save page with SingleFile'"
+	},
+	"buttonBlockedBadge": {
+		"message": "🚫",
+		"description": "Button badge when the page is blocked: '🚫'"
+	},
+	"buttonBlockedTooltip": {
+		"message": "لا يمكن حفظ هذه الصفحة باستخدام SingleFile",
+		"description": "Button title: 'This page cannot be saved with SingleFile'"
+	},
+	"buttonInitializingTooltip": {
+		"message": "جارٍ بدء SingleFile",
+		"description": "Button title during initialization: 'Initializing SingleFile (x/2)'"
+	},
+	"buttonInitializingBadge": {
+		"message": "•••",
+		"description": "Badge label during initialization: '•••'"
+	},
+	"buttonSaveProgressTooltip": {
+		"message": "تقدم الحفظ: ",
+		"description": "Button title during save: 'Save progress: xx%'"
+	},
+	"buttonUploadProgressTooltip": {
+		"message": "تقدم الرفع: ",
+		"description": "Button title during save: 'Upload progress: xx%'"
+	},
+	"buttonOKBadge": {
+		"message": "OK",
+		"description": "Badge label: 'OK'"
+	},
+	"buttonErrorBadge": {
+		"message": "ERR",
+		"description": "Badge label for unexpected errors"
+	},
+	"buttonAutoSaveActiveTooltip": {
+		"message": "الحفظ التلقائي مفعّل",
+		"description": "Button title: 'Auto-save active'"
+	},
+	"buttonAutoSaveActiveBadge": {
+		"message": "[A]",
+		"description": "Badge label when auto-save is active"
+	},
+	"optionsTitle": {
+		"message": "الخيارات",
+		"description": "Options page title"
+	},
+	"optionsNewWindowLink": {
+		"message": "فتح الخيارات في علامة تبويب جديدة",
+		"description": "Accessible label of the icon opening the options in a new tab"
+	},
+	"optionsEditorLink": {
+		"message": "فتح محرر الخيارات",
+		"description": "Accessible label of the icon opening the options editor"
+	},
+	"optionsUserInterfaceSubTitle": {
+		"message": "واجهة المستخدم",
+		"description": "Options sub-title: 'User interface'"
+	},
+	"optionAddMenuEntry": {
+		"message": "إضافة عنصر في قائمة سياق صفحة الويب",
+		"description": "Options page label: 'add entry in the context menu of the webpage'"
+	},
+	"optionDisplayShadow": {
+		"message": "تظليل الصفحة أثناء المعالجة",
+		"description": "Options page label: 'overlay a shadow on the page during processing'"
+	},
+	"optionDisplayInfobar": {
+		"message": "إظهار شريط معلومات عند عرض صفحة محفوظة",
+		"description": "Options page label: 'display an infobar when viewing a saved page'"
+	},
+	"optionDisplayInfobarFileAccessFirefox": {
+		"message": "لا يمكن لـ SingleFile إظهار شريط المعلومات أو حفظ الصفحات المفتوحة من نظام الملفات لأنه غير مسموح له بالوصول إلى الملفات المحلية. لإصلاح ذلك، فعّل خيار «الوصول إلى الملفات المحلية على حاسوبك» في قسم «الأذونات والبيانات» في صفحة SingleFile في about:addons.",
+		"description": "Options page warning displayed in Firefox when the extension cannot access local files: 'SingleFile cannot display the infobar or save pages opened from the filesystem because it is not allowed to access local files. To fix this, enable \"Access local files on your computer\" in \"Permissions and data\" on the SingleFile page in about:addons.'"
+	},
+	"optionDisplayInfobarFileAccessChromium": {
+		"message": "لا يمكن لـ SingleFile إظهار شريط المعلومات أو حفظ الصفحات المفتوحة من نظام الملفات لأنه غير مسموح له بالوصول إلى روابط file URL. لإصلاح ذلك، فعّل خيار «السماح بالوصول إلى روابط الملفات» في صفحة SingleFile في صفحة إضافات المتصفح.",
+		"description": "Options page warning displayed in Chromium-based browsers when the extension cannot access file URLs: 'SingleFile cannot display the infobar or save pages opened from the filesystem because it is not allowed to access file URLs. To fix this, enable \"Allow access to file URLs\" on the SingleFile page in the extensions page of the browser.'"
+	},
+	"optionInfobarTemplate": {
+		"message": "قالب محتوى شريط المعلومات",
+		"description": "Options page label: 'template of the infobar content'"
+	},
+	"optionBlockMixedContent": {
+		"message": "حجب المحتوى المختلط",
+		"description": "Options page label: 'block mixed content'"
+	},
+	"optionSaveOriginalURLs": {
+		"message": "حفظ روابط URL الأصلية للموارد المضمّنة",
+		"description": "Options page label: 'save original URLs of embedded resources'"
+	},
+	"optionIncludeInfobar": {
+		"message": "تضمين شريط المعلومات في الصفحة المحفوظة",
+		"description": "Options page label: 'include the infobar in the saved page'"
+	},
+	"optionOpenInfobar": {
+		"message": "إبقاء شريط المعلومات مفتوحًا",
+		"description": "Options page label: 'keep infobar open'"
+	},
+	"optionAnimateInfobar": {
+		"message": "تحريك شريط المعلومات",
+		"description": "Options page label: 'animate the infobar'"
+	},
+	"optionRemoveInfobarSavedDate": {
+		"message": "عدم تضمين تاريخ الحفظ",
+		"description": "Options page label: 'do not include the saved date'"
+	},
+	"optionConfirmInfobar": {
+		"message": "فتح نافذة مطالبة لتحرير محتوى شريط المعلومات",
+		"description": "Options page label: 'open a prompt dialog to edit the infobar content'"
+	},
+	"optionAutoClose": {
+		"message": "إغلاق علامة التبويب تلقائيًا بعد حفظ الصفحة",
+		"description": "Options page label: 'auto-close the tab after the page is saved'"
+	},
+	"optionButtonSaveSelection": {
+		"message": "حفظ التحديد، إن وُجد، عند النقر على زر SingleFile",
+		"description": "Options page label: 'save the selection, if there is one, when clicking on the SingleFile button'"
+	},
+	"optionCustomShortcut": {
+		"message": "أمر اختصار لوحة المفاتيح",
+		"description": "Options page label: 'keyboard shortcut command'"
+	},
+	"optionCustomShortcutDefault": {
+		"message": "الاختصار الافتراضي",
+		"description": "Options page label: 'default shortcut'"
+	},
+	"optionsFileNameSubTitle": {
+		"message": "اسم الملف",
+		"description": "Options sub-title: 'File name'"
+	},
+	"optionFilenameTemplate": {
+		"message": "القالب",
+		"description": "Options page label: 'template'"
+	},
+	"optionFilenameMaxLength": {
+		"message": "الحد الأقصى للطول",
+		"description": "Options page label: 'max length'"
+	},
+	"optionFilenameMaxLengthBytesUnit": {
+		"message": "بايت",
+		"description": "Options page label: 'bytes'"
+	},
+	"optionFilenameMaxLengthCharsUnit": {
+		"message": "حرف",
+		"description": "Options page label: 'characters'"
+	},
+	"optionFilenameReplacementCharacter": {
+		"message": "محرف الاستبدال",
+		"description": "Options page label: 'replacement character'"
+	},
+	"optionFilenameReplacements": {
+		"message": "المحارف المستبدلة في أسماء الملفات",
+		"description": "Options page label: 'characters replaced in file names'"
+	},
+	"optionsFilenameReplacedCharacters": {
+		"message": "المحرف/المحارف",
+		"description": "Options page column label in the replaced characters table: 'Character(s)'"
+	},
+	"optionsFilenameReplacementCharacters": {
+		"message": "يُستبدل بـ",
+		"description": "Options page column label in the replaced characters table: 'Replaced with'"
+	},
+	"optionsFilenameReplacedCharactersPlaceholder": {
+		"message": "اكتب محرفًا (مثال: \":\")",
+		"description": "Placeholder in the replaced characters table: 'Type a character (e.g. \":\")'"
+	},
+	"optionsAddFilenameReplacementTooltip": {
+		"message": "إضافة المحرف",
+		"description": "Popup text 'Add the character' in the options page"
+	},
+	"optionsDeleteFilenameReplacementTooltip": {
+		"message": "إيقاف استبدال هذا المحرف",
+		"description": "Popup text 'Stop replacing this character' in the options page"
+	},
+	"optionsFilenameReplacementsResetButton": {
+		"message": "استعادة المحارف الافتراضية",
+		"description": "Button label 'Restore default characters' in the options page"
+	},
+	"optionsFilenameReplacementsPreviewFilename": {
+		"message": "تجربة اسم ملف",
+		"description": "Options page column label in the preview table: 'Test a file name'"
+	},
+	"optionsFilenameReplacementsPreviewResult": {
+		"message": "النتيجة",
+		"description": "Options page column label in the preview table: 'Result'"
+	},
+	"optionsFilenameReplacementsPreviewPlaceholder": {
+		"message": "اكتب اسم ملف",
+		"description": "Placeholder in the preview table: 'Type a file name'"
+	},
+	"optionReplaceEmojisInFilename": {
+		"message": "استبدال الرموز التعبيرية بنص",
+		"description": "Options page label: 'replace emojis with text'"
+	},
+	"optionSaveFilenameTemplateData": {
+		"message": "حفظ بيانات قالب اسم الملف داخل الصفحة",
+		"description": "Options page label: 'save the filename template data into the page'"
+	},
+	"optionConfirmFilename": {
+		"message": "فتح نافذة \"حفظ باسم\" لتأكيد اسم الملف",
+		"description": "Options page label: 'open the \"Save as\" dialog to confirm the file name'"
+	},
+	"optionFilenameConflictAction": {
+		"message": "طريقة حل تعارض أسماء الملفات",
+		"description": "Options page label: 'filename conflict resolution'"
+	},
+	"optionFilenameConflictActionUniquify": {
+		"message": "إنشاء اسم فريد",
+		"description": "Value for 'filename conflict resolution' option: 'create a unique name'"
+	},
+	"optionFilenameConflictActionOverwrite": {
+		"message": "استبدال الملف الموجود",
+		"description": "Value for 'filename conflict resolution' option: 'overwrite the existing file'"
+	},
+	"optionFilenameConflictActionPrompt": {
+		"message": "المطالبة باسم",
+		"description": "Value for 'name conflict resolution' option: 'prompt for a name'"
+	},
+	"optionFilenameConflictActionSkip": {
+		"message": "تخطي الملفات المكررة",
+		"description": "Value for 'filename conflict resolution' option: 'skip duplicate files'"
+	},
+	"optionsHTMLContentSubTitle": {
+		"message": "محتوى HTML",
+		"description": "Options sub-title: 'HTML content'"
+	},
+	"optionCompressHTML": {
+		"message": "ضغط محتوى HTML",
+		"description": "Options page label: 'compress HTML content'"
+	},
+	"optionRemoveFrames": {
+		"message": "إزالة الإطارات",
+		"description": "Options page label: 'remove frames'"
+	},
+	"optionRemoveHiddenElements": {
+		"message": "إزالة العناصر المخفية",
+		"description": "Options page label: 'remove hidden elements'"
+	},
+	"optionRemovedElementsSelector": {
+		"message": "إزالة عناصر محددة",
+		"description": "Options page label: 'remove specific elements'"
+	},
+	"optionsFileFormatSubTitle": {
+		"message": "صيغة الملف",
+		"description": "Options sub-title: 'File format'"
+	},
+	"optionFileFormat": {
+		"message": "الصيغة",
+		"description": "Options page label: 'format'"
+	},
+	"optionFileFormatSelectHTML": {
+		"message": "HTML",
+		"description": "Options page label: 'HTML'"
+	},
+	"optionFileFormatSelectSelfExtractingUniversal": {
+		"message": "ملف ZIP ذاتي الاستخراج (عام)",
+		"description": "Options page label: 'self-extracting ZIP (universal)'"
+	},
+	"optionFileFormatSelectSelfExtracting": {
+		"message": "ملف ZIP ذاتي الاستخراج",
+		"description": "Options page label: 'self-extracting ZIP'"
+	},
+	"optionFileFormatSelectZIP": {
+		"message": "ZIP",
+		"description": "Options page label: 'ZIP'"
+	},
+	"optionPassword": {
+		"message": "كلمة المرور",
+		"description": "Options page label: 'password'"
+	},
+	"optionCreateRootDirectory": {
+		"message": "إنشاء مجلد جذر",
+		"description": "Options page label: 'create a root directory'"
+	},
+	"optionArchiveDedupPages": {
+		"message": "تخزين الملفات المشتركة بين صفحات الأرشيف متعدد الصفحات مرة واحدة فقط",
+		"description": "Options page label: 'store only once the files shared by the pages of a multi-page archive'"
+	},
+	"optionArchiveTableOfContents": {
+		"message": "إضافة جدول محتويات إلى الأرشيف متعدد الصفحات",
+		"description": "Options page label: 'add a table of contents to multi-page archives'"
+	},
+	"optionArchiveMarkUnarchivedLinks": {
+		"message": "تمييز الروابط إلى الصفحات غير الموجودة في الأرشيف متعدد الصفحات",
+		"description": "Options page label: 'mark the links to pages that are not in the multi-page archive'"
+	},
+	"optionArchivePageTransitions": {
+		"message": "انتقالات الصفحات في الأرشيف متعدد الصفحات",
+		"description": "Options page label: 'page transitions in multi-page archives'"
+	},
+	"optionArchivePageTransitionsAuto": {
+		"message": "عندما تطلبها الصفحة المحفوظة",
+		"description": "Options page label, entry of 'page transitions in multi-page archives': a transition is displayed only when the saved page asks for one in its stylesheets"
+	},
+	"optionArchivePageTransitionsFade": {
+		"message": "تلاشي",
+		"description": "Options page label, entry of 'page transitions in multi-page archives': 'fade'"
+	},
+	"optionArchivePageTransitionsNone": {
+		"message": "لا شيء",
+		"description": "Options page label, entry of 'page transitions in multi-page archives': 'none'"
+	},
+	"optionDisableCompression": {
+		"message": "تعطيل الضغط",
+		"description": "Options page label: 'disable compression'"
+	},
+	"optionPreventAppendedData": {
+		"message": "عدم إضافة بيانات بعد بيانات ZIP",
+		"description": "Options page label: 'do not append data after the ZIP data'"
+	},
+	"optionInsertTextBody": {
+		"message": "جعل النص قابلاً للبحث",
+		"description": "Options page label: 'make text searchable'"
+	},
+	"optionInsertEmbeddedImage": {
+		"message": "تضمين صورة",
+		"description": "Options page label: 'embed image'"
+	},
+	"optionInsertEmbeddedScreenshotImage": {
+		"message": "لقطة شاشة للصفحة",
+		"description": "Options page label: 'page screenshot'"
+	},
+	"optionInsertEmbeddedCustomImage": {
+		"message": "صورة مخصصة",
+		"description": "Options page label: 'custom image'"
+	},
+	"optionsInfobarSubTitle": {
+		"message": "شريط المعلومات",
+		"description": "Options sub-title: 'Infobar'"
+	},
+	"optionsImagesSubTitle": {
+		"message": "الصور",
+		"description": "Options sub-title: 'Images'"
+	},
+	"optionsDeferredContentSubTitle": {
+		"message": "المحتوى المؤجَّل",
+		"description": "Options sub-title: 'Deferred content'"
+	},
+	"optionGroupDuplicateImages": {
+		"message": "تجميع الصور المكررة معًا",
+		"description": "Options page label: 'group duplicate images together'"
+	},
+	"optionImageReductionFactor": {
+		"message": "معامل تصغير الصور",
+		"description": "Options page label: 'image reduction factor'"
+	},
+	"optionImageQuality": {
+		"message": "جودة الصور بعد تغيير الحجم",
+		"description": "Options page label: 'quality of resized images'"
+	},
+	"optionLoadDeferredContent": {
+		"message": "حفظ المحتوى الذي يُحمَّل أثناء التمرير",
+		"description": "Options page label: 'save content loaded while scrolling'"
+	},
+	"optionLoadDeferredContentMaxIdleTime": {
+		"message": "أقصى وقت خمول (مللي ثانية)",
+		"description": "Options page label: 'maximum idle time (ms)'"
+	},
+	"optionLoadDeferredContentKeepZoomLevel": {
+		"message": "تصغير عرض الصفحة أثناء الالتقاط",
+		"description": "Options page label: 'zoom out the page during the capture'"
+	},
+	"optionLoadDeferredContentKeepEmulatedScreenSize": {
+		"message": "الاحتفاظ بحجم الشاشة المحاكى أثناء الالتقاط",
+		"description": "Options page label: 'keep the emulated screen size during the capture'"
+	},
+	"optionLoadDeferredContentDispatchScrollEvent": {
+		"message": "محاكاة التمرير",
+		"description": "Options page label: 'simulate scrolling'"
+	},
+	"optionLoadDeferredContentBeforeFrames": {
+		"message": "التحميل في الإطارات أولًا",
+		"description": "Options page label: 'load in frames first'"
+	},
+	"optionRemoveAlternativeImages": {
+		"message": "إزالة الصور المخصصة لدقات شاشة أخرى",
+		"description": "Options page label: 'remove images for alternative screen resolutions'"
+	},
+	"optionsFontsSubTitle": {
+		"message": "الخطوط",
+		"description": "Options sub-title: 'Fonts'"
+	},
+	"optionRemoveUnusedFonts": {
+		"message": "إزالة الخطوط غير المستخدمة",
+		"description": "Options page label: 'remove unused fonts'"
+	},
+	"optionRemoveUnusedGlyphs": {
+		"message": "إزالة أشكال الحروف غير المستخدمة",
+		"description": "Options page label: 'remove unused glyphs'"
+	},
+	"optionRemoveAlternativeFonts": {
+		"message": "إزالة الخطوط البديلة",
+		"description": "Options page label: 'remove alternative fonts'"
+	},
+	"optionsStylesheetsSubTitle": {
+		"message": "أوراق الأنماط",
+		"description": "Options sub-title: 'Stylesheets'"
+	},
+	"optionGroupDuplicateStylesheets": {
+		"message": "تجميع أوراق الأنماط المكررة معًا",
+		"description": "Options page label: 'group duplicate stylesheets together'"
+	},
+	"optionMoveStylesInHead": {
+		"message": "نقل الأنماط الموجودة خارجه إلى عنصر head",
+		"description": "Options page label: 'move in the head element the styles found outside of it'"
+	},
+	"optionCustomStylesheet": {
+		"message": "تطبيق ورقة أنماط مخصصة قبل حفظ الصفحة",
+		"description": "Options page label: 'apply a custom stylesheet before saving the page'"
+	},
+	"optionRemoveUnusedStyles": {
+		"message": "إزالة الأنماط غير المستخدمة",
+		"description": "Options page label: 'remove unused styles'"
+	},
+	"optionRemoveAlternativeMedias": {
+		"message": "إزالة أوراق الأنماط المخصصة لأجهزة غير الشاشات",
+		"description": "Options page label: 'remove stylesheets for alternative devices to screens'"
+	},
+	"optionApplyPrintStylesheets": {
+		"message": "تطبيق أوراق أنماط الطباعة (حفظ الصفحة كما ستُطبع)",
+		"description": "Options page label: 'apply the print stylesheets (save the page as it would be printed)'"
+	},
+	"optionsNetworkSubTitle": {
+		"message": "الشبكة",
+		"description": "Options sub-title: 'Network'"
+	},
+	"optionsBlockedResources": {
+		"message": "الموارد المحجوبة",
+		"description": "Options page label: 'blocked resources'"
+	},
+	"optionsAcceptHeaders": {
+		"message": "ترويسة \"Accept\"",
+		"description": "Options page label: '\"Accept\" header'"
+	},
+	"optionResourceScript": {
+		"message": "البرامج النصية",
+		"description": "Options page label: 'scripts'"
+	},
+	"optionResourceVideo": {
+		"message": "الفيديوهات",
+		"description": "Options page label: 'videos'"
+	},
+	"optionResourceAudio": {
+		"message": "الملفات الصوتية",
+		"description": "Options page label: 'audios'"
+	},
+	"optionResourceDocument": {
+		"message": "المستندات",
+		"description": "Options page label: 'documents'"
+	},
+	"optionResourceFont": {
+		"message": "الخطوط",
+		"description": "Options page label: 'fonts'"
+	},
+	"optionResourceStylesheet": {
+		"message": "أوراق الأنماط",
+		"description": "Options page label: 'stylesheets'"
+	},
+	"optionResourceImage": {
+		"message": "الصور",
+		"description": "Options page label: 'images'"
+	},
+	"optionLinkBlockedImages": {
+		"message": "تحميل الصور المحجوبة من الموقع الأصلي (الصفحة المحفوظة لن تكون مكتفية بذاتها)",
+		"description": "Options page label: 'load the blocked images from the original site (the saved page is not self-contained)'"
+	},
+	"optionsDestinationSubTitle": {
+		"message": "الوجهة",
+		"description": "Options sub-title: 'Destination'"
+	},
+	"optionsBookmarkSubTitle": {
+		"message": "الإشارات المرجعية",
+		"description": "Options sub-title: 'Bookmarks'"
+	},
+	"optionsAutoSaveSubTitle": {
+		"message": "الحفظ التلقائي",
+		"description": "Options sub-title: 'Auto-save'"
+	},
+	"optionsAutoSettingsSubTitle": {
+		"message": "قواعد الإعدادات التلقائية",
+		"description": "Options sub-title: the table of rules that pick a profile automatically from the URL of the page being saved"
+	},
+	"optionsGlobalSettingsSubTitle": {
+		"message": "إعدادات مشتركة بين كل ملفات التعريف",
+		"description": "Options title displayed above the sections that do not depend on the selected profile"
+	},
+	"optionsAutoSaveTabsSubTitle": {
+		"message": "علامات التبويب المحفوظة تلقائيًا",
+		"description": "Options sub-title: the tab groups and the containers whose tabs are auto-saved"
+	},
+	"optionAutoSaveTabsDescription": {
+		"message": "يُحفَظ تلقائيًا محتوى علامات التبويب في المجموعات والحاويات المحددة، إضافةً إلى العلامات المختارة في قائمة الحفظ التلقائي",
+		"description": "Options page: description displayed under the sub-title 'Auto-saved tabs'"
+	},
+	"optionAutoSaveTabGroups": {
+		"message": "مجموعات علامات التبويب",
+		"description": "Options page label: title of the list of tab groups whose tabs are auto-saved"
+	},
+	"optionAutoSaveTabGroupsPermission": {
+		"message": "السماح لـ SingleFile بقراءة مجموعات علامات التبويب",
+		"description": "Options page button: asks the browser for the permission to read the names of the tab groups"
+	},
+	"optionAutoSaveTabGroupsEmpty": {
+		"message": "لا توجد مجموعة علامات تبويب مسماة مفتوحة",
+		"description": "Options page: text displayed in place of the list of tab groups when there is none"
+	},
+	"optionAutoSaveTabGroupNotOpen": {
+		"message": "(غير مفتوحة)",
+		"description": "Options page: suffix displayed after the name of a checked tab group that is not open in the browser"
+	},
+	"optionAutoSaveContainers": {
+		"message": "الحاويات",
+		"description": "Options page label: title of the list of containers (Firefox) whose tabs are auto-saved"
+	},
+	"optionAutoSaveNoContainer": {
+		"message": "علامات التبويب التي بدون حاوية",
+		"description": "Options page option: auto-save the tabs that are not in a container (Firefox)"
+	},
+	"optionsDeleteDisplayedRulesConfirm": {
+		"message": "تأكيد حذف كل القواعد المعروضة",
+		"description": "Popup text 'Confirm the deletion of all displayed rules'"
+	},
+	"optionsDeleteRulesTooltip": {
+		"message": "حذف كل القواعد المعروضة",
+		"description": "Popup text 'Delete all displayed rules'"
+	},
+	"optionsAutoSettingsUrl": {
+		"message": "URL",
+		"description": "Column header in the Auto-settings rules table: the complete or partial URL a rule matches against the page being saved"
+	},
+	"optionsAutoSettingsUrlPlaceholder": {
+		"message": "اكتب رابط URL كاملًا أو جزئيًا (مثال: example.com)",
+		"description": "Placeholder of the URL field in the Auto-settings rules table"
+	},
+	"optionsAutoSettingsProfile": {
+		"message": "ملف التعريف",
+		"description": "Column header in the Auto-settings rules table, naming the profile of settings used when a page matching the rule is saved manually. It is a noun, the name of a profile, not an instruction to save"
+	},
+	"optionsAutoSettingsAutoSaveProfile": {
+		"message": "ملف تعريف الحفظ التلقائي",
+		"description": "Column header in the Auto-settings rules table, naming the profile of settings used when a page matching the rule is saved automatically. It is a noun phrase, 'the profile used for auto-saving', never 'automatically save the profile'"
+	},
+	"optionsAutoSettingsShowAllProfiles": {
+		"message": "عرض كل ملفات التعريف",
+		"description": "Checkbox label under the Auto-settings rules table: list the rules of every profile instead of only those of the profile selected above"
+	},
+	"optionsAutoSettingsShowAutoSaveProfile": {
+		"message": "عرض عمود «ملف تعريف الحفظ التلقائي»",
+		"description": "Checkbox label under the Auto-settings rules table: show or hide the 'Auto-save profile' column. The quoted name must match the translation of optionsAutoSettingsAutoSaveProfile"
+	},
+	"optionsUpdateRuleTooltip": {
+		"message": "تحديث القاعدة",
+		"description": "Popup text 'Update the rule' in the options page"
+	},
+	"optionsDeleteRuleTooltip": {
+		"message": "حذف القاعدة",
+		"description": "Popup text 'Delete the rule' in the options page"
+	},
+	"optionsAddRuleTooltip": {
+		"message": "إضافة القاعدة",
+		"description": "Popup text 'Add the rule' in the options page"
+	},
+	"optionsValidateChangesTooltip": {
+		"message": "تأكيد التغييرات",
+		"description": "Popup text 'Validate changes' in the options page"
+	},
+	"optionsCancelChangesTooltip": {
+		"message": "إلغاء التغييرات",
+		"description": "Popup text 'Cancel changes' in the options page"
+	},
+	"optionsDeleteRuleConfirm": {
+		"message": "تأكيد حذف القاعدة المحددة",
+		"description": "Popup text 'Confirm the deletion of the selected rule' in the options page"
+	},
+	"optionAutoSaveLoadOrUnload": {
+		"message": "حفظ تلقائي بعد تحميل الصفحة أو عند مغادرتها",
+		"description": "auto-save after page load or on page unload"
+	},
+	"optionAutoSaveLoad": {
+		"message": "حفظ تلقائي بعد تحميل الصفحة",
+		"description": "Options page label: 'auto-save after page load'"
+	},
+	"optionAutoSaveUnload": {
+		"message": "حفظ تلقائي عند مغادرة الصفحة",
+		"description": "Options page label: 'auto-save on page unload'"
+	},
+	"optionAutoSaveDiscard": {
+		"message": "حفظ تلقائي عند تفريغ علامة التبويب",
+		"description": "Options page label: 'auto-save on tab discard'"
+	},
+	"optionAutoSaveRemove": {
+		"message": "حفظ تلقائي عند إزالة علامة التبويب",
+		"description": "Options page label: 'auto-save on tab removal'"
+	},
+	"optionAutoSaveDelay": {
+		"message": "مدة الانتظار قبل الحفظ التلقائي بعد تحميل الصفحة (ث)",
+		"description": "Options page label: 'auto-save waiting delay after page load (s)'"
+	},
+	"optionAutoSaveRepeat": {
+		"message": "حفظ تلقائي دوري",
+		"description": "Options page label: 'auto-save periodically'"
+	},
+	"optionAutoSaveRepeatDelay": {
+		"message": "الفترة (ث)",
+		"description": "Options page label: 'period (s)'"
+	},
+	"optionAutoSaveExternalSave": {
+		"message": "حفظ الصفحة باستخدام SingleFile Companion",
+		"description": "Options page label: 'save the page with SingleFile Companion'"
+	},
+	"optionsEditorSubTitle": {
+		"message": "محرر الملاحظات",
+		"description": "Options sub-title: 'Annotation editor'"
+	},
+	"optionOpenEditor": {
+		"message": "إضافة ملاحظات إلى الصفحة قبل حفظها",
+		"description": "Options page label: 'annotate the page before saving'"
+	},
+	"optionOpenSavedPage": {
+		"message": "فتح الصفحات المحفوظة في علامة تبويب جديدة",
+		"description": "Options page label: 'open saved pages in a new tab'"
+	},
+	"optionAutoOpenEditor": {
+		"message": "فتح الصفحات المحفوظة بـ SingleFile في محرر الملاحظات",
+		"description": "Options page label: 'open pages saved with SingleFile in the annotation editor'"
+	},
+	"optionDefaultEditorMode": {
+		"message": "الوضع الافتراضي",
+		"description": "Options page label: 'default mode'"
+	},
+	"optionDefaultEditorModeNormal": {
+		"message": "عادي",
+		"description": "Options page label: 'default mode > normal'"
+	},
+	"optionDefaultEditorModeEdit": {
+		"message": "تحرير الصفحة",
+		"description": "Options page label: 'default mode > edit the page'"
+	},
+	"optionDefaultEditorModeFormat": {
+		"message": "تنسيق الصفحة",
+		"description": "Options page label: 'default mode > format the page'"
+	},
+	"optionDefaultEditorModeCut": {
+		"message": "إزالة عناصر",
+		"description": "Options page label: 'default mode > remove elements'"
+	},
+	"optionDefaultEditorModeCutExternal": {
+		"message": "إزالة العناصر الخارجية",
+		"description": "Options page label: 'default mode > remove external elements'"
+	},
+	"optionApplySystemTheme": {
+		"message": "تطبيق سمة النظام عند تنسيق الصفحة",
+		"description": "Title of the button 'apply the system theme when formatting a page'"
+	},
+	"optionContentWidth": {
+		"message": "عرض المحتوى عند تنسيق الصفحة (em)",
+		"description": "Options page label: 'content width when formatting a page (em)'"
+	},
+	"optionWarnUnsavedPage": {
+		"message": "التحذير عند مغادرة صفحة بها تغييرات غير محفوظة",
+		"description": "Title of the button 'warn if leaving page with unsaved changes'"
+	},
+	"optionDisplayInfobarInEditor": {
+		"message": "إظهار شريط المعلومات",
+		"description": "Title of the button 'display the infobar'"
+	},
+	"optionsMiscSubTitle": {
+		"message": "متفرقات",
+		"description": "Options sub-title: 'Misc.'"
+	},
+	"optionsExternalCapturePermissionsSubTitle": {
+		"message": "واجهة الالتقاط الخارجي (API)",
+		"description": "Options sub-title: 'External capture API'"
+	},
+	"optionExternalCaptureAllowedIds": {
+		"message": "الإضافات المسموح بها، واحدة في كل سطر",
+		"description": "Options page label: 'allowed extensions, one per line'"
+	},
+	"optionExternalCaptureDeniedIds": {
+		"message": "الإضافات المحجوبة، واحدة في كل سطر",
+		"description": "Options page label: 'blocked extensions, one per line'"
+	},
+	"optionsExternalCapturePendingRequest": {
+		"message": "الإضافة $EXTENSION_ID$ تريد استخدام SingleFile لالتقاط الصفحات في هذا المتصفح وتلقّي محتواها بصيغة HTML. إذا سمحت لها، فستتمكن من التقاط أي علامة تبويب في أي وقت دون طلب الإذن مجددًا، إلى أن تزيلها من القائمة أدناه.",
+		"description": "Options page prompt to approve an external extension capture request.",
+		"placeholders": {
+			"extension_id": {
+				"content": "$1",
+				"example": "archivebox@example.com"
+			}
+		}
+	},
+	"optionsExternalCaptureApproveButton": {
+		"message": "السماح",
+		"description": "Options button: 'Allow'"
+	},
+	"optionsExternalCaptureDenyButton": {
+		"message": "الرفض",
+		"description": "Options button: 'Deny'"
+	},
+	"optionBackgroundSave": {
+		"message": "حفظ الصفحات في الخلفية",
+		"description": "Options page label: 'save pages in background'"
+	},
+	"optionDisplayStats": {
+		"message": "عرض الإحصاءات في وحدة التحكم بعد المعالجة",
+		"description": "Options page label: 'display stats in the console after processing'"
+	},
+	"optionSetMaxResourceSize": {
+		"message": "تعيين الحد الأقصى للحجم",
+		"description": "Options page label: 'set maximum size'"
+	},
+	"optionMaxResourceSize": {
+		"message": "الحجم الأقصى (ميجابايت)",
+		"description": "Options page label: 'maximum size (MB)'"
+	},
+	"optionSetMaxResourceDelay": {
+		"message": "تعيين الحد الأقصى لوقت التنزيل",
+		"description": "Options page label: 'set maximum download time'"
+	},
+	"optionMaxResourceDelay": {
+		"message": "الحد الأقصى لوقت التنزيل (ث)",
+		"description": "Options page label: 'maximum download time (s)'"
+	},
+	"optionPassReferrerOnError": {
+		"message": "تمرير ترويسة \"Referer\" بعد خطأ طلب عبر نطاق مختلف",
+		"description": "Options page label: 'pass \"Referer\" header after a cross-origin request error'"
+	},
+	"optionSaveRawPage": {
+		"message": "حفظ الصفحة الخام",
+		"description": "Options page label: 'save raw page'"
+	},
+	"optionInsertMetaCSP": {
+		"message": "تعيين سياسة أمان المحتوى",
+		"description": "Options page label: 'set content security policy'"
+	},
+	"optionInsertCanonicalLink": {
+		"message": "حفظ الرابط الأساسي (canonical) للصفحة",
+		"description": "Options page label: 'save the canonical link of the page'"
+	},
+	"optionSaveToClipboard": {
+		"message": "النسخ إلى الحافظة",
+		"description": "Options page label: 'copy to clipboard'"
+	},
+	"optionSaveToFilesystem": {
+		"message": "الحفظ في نظام الملفات",
+		"description": "Options page label: 'save to filesystem'"
+	},
+	"optionSharePage": {
+		"message": "مشاركة الصفحة",
+		"description": "Options page label: 'share page'"
+	},
+	"optionAddProof": {
+		"message": "إضافة إثبات وجود",
+		"description": "Options page label: 'add proof of existence'"
+	},
+	"optionsAddProofConfirm": {
+		"message": "أكّد سماحك لـ SingleFile بإرسال بصمة SHA256 لكل صفحة تنوي حفظها إلى واجهة Woleet API. يمكنك العثور على مزيد من المعلومات حول هذه الميزة في صفحة المساعدة أو بالنقر على علامة الاستفهام بجانب الخيار.",
+		"description": "Popup text displayed wen enabling the option 'add proof of existence'"
+	},
+	"optionWoleetKey": {
+		"message": "رمز الوصول",
+		"description": "Options page label: 'access token'"
+	},
+	"optionSaveToGDrive": {
+		"message": "الرفع إلى Google Drive",
+		"description": "Options page label: 'upload to Google Drive'"
+	},
+	"optionSaveToDropbox": {
+		"message": "الرفع إلى Dropbox",
+		"description": "Options page label: 'upload to Dropbox'"
+	},
+	"optionSaveToGitHub": {
+		"message": "الرفع إلى GitHub",
+		"description": "Options page label: 'upload to GitHub'"
+	},
+	"optionGitHubToken": {
+		"message": "رمز الوصول",
+		"description": "Options page label: 'access token'"
+	},
+	"optionGitHubUser": {
+		"message": "اسم المستخدم",
+		"description": "Options page label: 'user name'"
+	},
+	"optionGitHubRepository": {
+		"message": "اسم المستودع",
+		"description": "Options page label: 'repository name'"
+	},
+	"optionGitHubBranch": {
+		"message": "اسم الفرع",
+		"description": "Options page label: 'branch name'"
+	},
+	"optionSaveToS3": {
+		"message": "الرفع إلى Amazon S3",
+		"description": "Options page label: 'upload to Amazon S3'"
+	},
+	"optionS3Domain": {
+		"message": "النطاق",
+		"description": "Options page label: 'domain'"
+	},
+	"optionS3Region": {
+		"message": "المنطقة",
+		"description": "Options page label: 'region'"
+	},
+	"optionS3Bucket": {
+		"message": "اسم المستودع (bucket)",
+		"description": "Options page label: 'bucket name'"
+	},
+	"optionS3AccessKey": {
+		"message": "مفتاح الوصول",
+		"description": "Options page label: 'access key'"
+	},
+	"optionS3SecretKey": {
+		"message": "المفتاح السري",
+		"description": "Options page label: 'secret key'"
+	},
+	"optionSaveWithWebDAV": {
+		"message": "الرفع إلى خادم WebDAV",
+		"description": "Options page label: 'upload to a WebDAV server'"
+	},
+	"optionWebDAVURL": {
+		"message": "URL",
+		"description": "Options page label: 'URL'"
+	},
+	"optionWebDAVUser": {
+		"message": "معرّف المستخدم",
+		"description": "Options page label: 'user identifier'"
+	},
+	"optionWebDAVPassword": {
+		"message": "كلمة المرور",
+		"description": "Options page label: 'password'"
+	},
+	"optionSaveWithMCP": {
+		"message": "الرفع إلى خادم MCP",
+		"description": "Options page label: 'upload to an MCP server'"
+	},
+	"optionMCPServerUrl": {
+		"message": "رابط URL للخادم",
+		"description": "Options page label: 'server URL'"
+	},
+	"optionMCPAuthToken": {
+		"message": "رمز المصادقة",
+		"description": "Options page label: 'authentication token'"
+	},
+	"optionSaveWithCompanion": {
+		"message": "الحفظ باستخدام SingleFile Companion",
+		"description": "Options page label: 'save with SingleFile Companion'"
+	},
+	"optionSaveCreatedBookmarks": {
+		"message": "حفظ صفحة الإشارة المرجعية المنشأة حديثًا",
+		"description": "Options page label: 'save the page of a newly created bookmark'"
+	},
+	"optionReplaceBookmarkURL": {
+		"message": "ربط الإشارة المرجعية الجديدة بالصفحة المحفوظة",
+		"description": "Options page label: 'link the new bookmark to the saved page'"
+	},
+	"optionAllowedBookmarkFolders": {
+		"message": "المجلدات المسموح بها",
+		"description": "Options page label: 'allowed folders'"
+	},
+	"optionIgnoredBookmarkFolders": {
+		"message": "المجلدات المتجاهلة",
+		"description": "Options page label: 'ignored folders'"
+	},
+	"optionsHelpLink": {
+		"message": "المساعدة",
+		"description": "Options help link"
+	},
+	"optionSynchronize": {
+		"message": "مزامنة الخيارات",
+		"description": "Options label: 'synchronize options'"
+	},
+	"optionSynchronizeError": {
+		"message": "تعذر نسخ الخيارات إلى وحدة التخزين المتزامنة، ولا تزال محفوظة محليًا.",
+		"description": "Options error: 'The options could not be copied to the synchronized storage, they are still stored locally.'"
+	},
+	"optionsResetButton": {
+		"message": "إعادة تعيين",
+		"description": "Options button: 'Reset'"
+	},
+	"optionsResetTooltip": {
+		"message": "إعادة تعيين كل الخيارات إلى قيمها الافتراضية",
+		"description": "Options 'Reset' button tooltip"
+	},
+	"optionsResetConfirm": {
+		"message": "تأكيد إعادة تعيين كل الخيارات أو ملف التعريف الحالي",
+		"description": "Popup text 'Confirm the reset of all options or the current profile' in the options page"
+	},
+	"optionsResetAllButton": {
+		"message": "إعادة تعيين كل الخيارات",
+		"description": "Options confirm button: 'Reset all options'"
+	},
+	"optionsResetCurrentButton": {
+		"message": "إعادة تعيين ملف التعريف الحالي",
+		"description": "Options confirm button: 'Reset current profile'"
+	},
+	"optionsOKButton": {
+		"message": "موافق",
+		"description": "Options confirm button: 'OK'"
+	},
+	"optionsCancelButton": {
+		"message": "إلغاء",
+		"description": "Options confirm button: 'Cancel'"
+	},
+	"optionsExportButton": {
+		"message": "تصدير",
+		"description": "Options button: 'Export'"
+	},
+	"optionsImportButton": {
+		"message": "استيراد",
+		"description": "Options button: 'Import'"
+	},
+	"optionsImportError": {
+		"message": "تعذر استيراد الإعدادات، الإعدادات الحالية لم تتغير.",
+		"description": "Options error: 'The settings could not be imported, the current settings are unchanged.'"
+	},
+	"logPanelDeferredContent": {
+		"message": "المحتوى المؤجَّل",
+		"description": "Label 'Deferred content' in the log panel"
+	},
+	"logPanelFrameContents": {
+		"message": "محتوى الإطارات",
+		"description": "Label 'Frame contents' in the log panel"
+	},
+	"logPanelEmbeddedImage": {
+		"message": "الصورة المضمّنة",
+		"description": "Label 'Embedded image' in the log panel"
+	},
+	"logPanelStep": {
+		"message": "الخطوة",
+		"description": "Label 'Step' (for 'Step x / 4') in the log panel"
+	},
+	"logPanelWidth": {
+		"message": "122",
+		"description": "Width of the log panel in pixels, it should be adjusted for the longest label beginning with 'log' (e.g. 'logPanelDeferredContent')"
+	},
+	"maskCancelButton": {
+		"message": "إلغاء (Esc)",
+		"description": "Button 'Cancel (Esc)' in the mask displayed while a page is being saved"
+	},
+	"promptFilename": {
+		"message": "حفظ باسم",
+		"description": "Text of the prompt asking to confirm the file name before a page is saved"
+	},
+	"promptFilenameConflict": {
+		"message": "اسم الملف موجود بالفعل، يرجى إدخال اسم ملف جديد",
+		"description": "Text of the prompt asking for a new file name when a file with the same name exists"
+	},
+	"topPanelError": {
+		"message": "خطأ SingleFile: ",
+		"description": "Label 'SingleFile error: ' in the top panel when displaying an error message"
+	},
+	"topPanelCopyDetailsButton": {
+		"message": "نسخ التفاصيل",
+		"description": "Button label 'Copy details' in the top panel next to an error message"
+	},
+	"topPanelEmbeddedImageButton": {
+		"message": "فتح الصورة...",
+		"description": "Top panel button 'Open image...' when embedding an image"
+	},
+	"topPanelSharePageButton": {
+		"message": "مشاركة الصفحة...",
+		"description": "Top panel button 'Share page...' when sharing a page"
+	},
+	"topPanelShareSelectionButton": {
+		"message": "مشاركة التحديد...",
+		"description": "Top panel button 'Share selection...' when sharing selected content"
+	},
+	"profileDefaultSettings": {
+		"message": "الإعدادات الافتراضية",
+		"description": "Label 'Default settings' of the default settings in the options page"
+	},
+	"profileDisabled": {
+		"message": "معطّل",
+		"description": "Label 'Disabled' of the disabled profile name in the options page"
+	},
+	"profileAddButtonTooltip": {
+		"message": "إضافة ملف تعريف جديد",
+		"description": "Tooltip 'Add a new profile' in the options page"
+	},
+	"profileRenameButtonTooltip": {
+		"message": "إعادة تسمية ملف التعريف",
+		"description": "Tooltip 'Rename the profile' in the options page"
+	},
+	"profileDeleteButtonTooltip": {
+		"message": "حذف ملف التعريف",
+		"description": "Tooltip 'Delete the profile' in the options page"
+	},
+	"profileAddPrompt": {
+		"message": "أدخل اسمًا لملف التعريف الجديد",
+		"description": "Popup text 'Enter a name for this new profile' in the options page"
+	},
+	"profileDeleteConfirm": {
+		"message": "تأكيد حذف ملف التعريف المحدد",
+		"description": "Popup text 'Confirm the deletion of the selected profile' in the options page"
+	},
+	"profileRenamePrompt": {
+		"message": "أدخل اسمًا جديدًا لملف التعريف المحدد",
+		"description": "Popup text 'Enter a new name for the selected profile' in the options page"
+	},
+	"editorAddYellowNote": {
+		"message": "إضافة ملاحظة صفراء",
+		"description": "Title of the button 'Add a yellow note' in the editor"
+	},
+	"editorAddPinkNote": {
+		"message": "إضافة ملاحظة وردية",
+		"description": "Title of the button 'Add a pink note' in the editor"
+	},
+	"editorAddBlueNote": {
+		"message": "إضافة ملاحظة زرقاء",
+		"description": "Title of the button 'Add a blue note' in the editor"
+	},
+	"editorAddGreenNote": {
+		"message": "إضافة ملاحظة خضراء",
+		"description": "Title of the button 'Add a green note' in the editor"
+	},
+	"editorHighlightYellow": {
+		"message": "تمييز النص المحدد بالأصفر",
+		"description": "Title of the button 'Highlight selected text in yellow' in the editor"
+	},
+	"editorHighlightPink": {
+		"message": "تمييز النص المحدد بالوردي",
+		"description": "Title of the button 'Highlight selected text in pink' in the editor"
+	},
+	"editorHighlightBlue": {
+		"message": "تمييز النص المحدد بالأزرق",
+		"description": "Title of the button 'Highlight selected text in blue' in the editor"
+	},
+	"editorHighlightGreen": {
+		"message": "تمييز النص المحدد بالأخضر",
+		"description": "Title of the button 'Highlight selected text in green' in the editor"
+	},
+	"editorToggleNotes": {
+		"message": "إظهار/إخفاء الملاحظات",
+		"description": "Title of the button 'Display/hide notes' in the editor"
+	},
+	"editorToggleHighlights": {
+		"message": "إظهار/إخفاء النص المميّز",
+		"description": "Title of the button 'Display/hide the highlighted text' in the editor"
+	},
+	"editorRemoveHighlight": {
+		"message": "إزالة التمييز عن النص المحدد",
+		"description": "Title of the button 'Remove the selected highlighted text' in the editor"
+	},
+	"editorEditPage": {
+		"message": "تفعيل/تعطيل القراءة فقط",
+		"description": "Title of the button 'Enable/disable read-only' in the editor"
+	},
+	"editorFormatPage": {
+		"message": "تنسيق الصفحة لتحسين قابلية القراءة",
+		"description": "Title of the button 'Format the page for better readability' in the editor"
+	},
+	"editorEditInfobar": {
+		"message": "تحرير رسالة شريط المعلومات",
+		"description": "Title of the button 'Edit the infobar message' in the editor, also the text of the prompt asking for the message"
+	},
+	"editorPasswordPrompt": {
+		"message": "يرجى إدخال كلمة المرور لعرض الصفحة",
+		"description": "Text of the prompt asking for the password of a protected page opened in the editor"
+	},
+	"editorCutInnerPage": {
+		"message": "إزالة العنصر الموجود تحت المؤشر (حدود حمراء)",
+		"description": "Title of the button 'Remove the element under the mouse' in the editor"
+	},
+	"editorCutOuterPage": {
+		"message": "الاحتفاظ بالعنصر الموجود تحت المؤشر وإزالة كل ما عداه (حدود خضراء)",
+		"description": "Title of the button 'Keep the element under the mouse and remove everything else' in the editor"
+	},
+	"editorUndoCutPage": {
+		"message": "استعادة آخر عنصر تمت إزالته",
+		"description": "Title of the button 'Restore last removed element' in the editor"
+	},
+	"editorUndoAllCutPage": {
+		"message": "استعادة كل العناصر التي تمت إزالتها",
+		"description": "Title of the button 'Restore all removed elements' in the editor"
+	},
+	"editorRedoCutPage": {
+		"message": "إزالة آخر عنصر تمت استعادته",
+		"description": "Title of the button 'Remove last restored element' in the editor"
+	},
+	"editorSavePage": {
+		"message": "حفظ الصفحة",
+		"description": "Title of the button 'Save the page' in the editor"
+	},
+	"editorPrintPage": {
+		"message": "طباعة الصفحة",
+		"description": "Title of the button 'Print the page' in the editor"
+	},
+	"editorImportMht": {
+		"message": "استيراد ملف MHTML",
+		"description": "Title of the button 'Import MHTML file' in the editor"
+	},
+	"editorArchiveToc": {
+		"message": "جدول المحتويات",
+		"description": "Title of the table of contents button displayed in the editor when viewing a multi-page archive"
+	},
+	"pendingsTitle": {
+		"message": "عمليات الحفظ المعلّقة",
+		"description": "Title of the pending save page 'Pending saves' in the editor"
+	},
+	"pendingsCancelAllButton": {
+		"message": "إلغاء الكل",
+		"description": "Pending saves button 'Cancel all'"
+	},
+	"pendingsPauseButton": {
+		"message": "إيقاف مؤقت",
+		"description": "Pending saves button 'Pause'"
+	},
+	"pendingsResumeButton": {
+		"message": "استئناف",
+		"description": "Pending saves button 'Resume'"
+	},
+	"pendingsURLTitle": {
+		"message": "URL",
+		"description": "Title of the first column in the table of the pending saves 'URL'"
+	},
+	"pendingsTitleTitle": {
+		"message": "العنوان",
+		"description": "Title of the first column in the table of the pending saves 'Title'"
+	},
+	"pendingsStatusTitle": {
+		"message": "الحالة",
+		"description": "Title of the second column in the table of the pending saves 'status'"
+	},
+	"pendingsPendingStatus": {
+		"message": "معلّق",
+		"description": "Value of 'status' for pending saves"
+	},
+	"pendingsProcessingStatus": {
+		"message": "قيد المعالجة",
+		"description": "Value of 'status' for current saves"
+	},
+	"pendingsCancellingStatus": {
+		"message": "قيد الإلغاء",
+		"description": "Value of 'status' for cancelled saves"
+	},
+	"pendingsNoPendings": {
+		"message": "لا توجد عمليات حفظ معلّقة",
+		"description": "Label displayed when there are no pending saves"
+	},
+	"pendingsAddUrlsButton": {
+		"message": "إضافة روابط",
+		"description": "button 'Add URLs'"
+	},
+	"pendingsAddUrls": {
+		"message": "أدخل قائمة روابط URL مفصولة بسطر جديد",
+		"description": "Label of the add URLs input"
+	},
+	"pendingsAddUrlsOKButton": {
+		"message": "موافق",
+		"description": "Add URLs popup confirm button: 'OK'"
+	},
+	"pendingsAddUrlsCancelButton": {
+		"message": "إلغاء",
+		"description": "Add URLs popup cancel button: 'Cancel'"
+	},
+	"batchSaveUrlsTitle": {
+		"message": "حفظ عدة روابط دفعة واحدة",
+		"description": "Title of the 'batch save URLs' page"
+	},
+	"batchSaveUrlsNoURLs": {
+		"message": "لا توجد روابط",
+		"description": "Label displayed when there are no URLs"
+	},
+	"batchSaveUrlsAddUrlButton": {
+		"message": "إضافة رابط",
+		"description": "label of the button 'Add URL'"
+	},
+	"batchSaveUrlsAddUrlsButton": {
+		"message": "إضافة روابط...",
+		"description": "label of the button 'Add URLs...'"
+	},
+	"batchSaveUrlsRemoveAllButton": {
+		"message": "إزالة الكل",
+		"description": "label of the button 'Remove all'"
+	},
+	"batchSaveUrlsSavePagesButton": {
+		"message": "حفظ الصفحات",
+		"description": "label of the button 'Save pages'"
+	},
+	"batchSaveUrlsAddToArchiveButton": {
+		"message": "إضافة إلى الأرشيف قيد الإنشاء",
+		"description": "Button label in the 'batch save URLs' page: 'Add to the archive in progress'"
+	},
+	"batchSaveUrlsURLTitle": {
+		"message": "URL",
+		"description": "Title of the column in the table of the URLs"
+	},
+	"batchSaveUrlsProfileAuto": {
+		"message": "ملف التعريف حسب القواعد والتحديد الحالي",
+		"description": "First entry of the profile dropdown of the 'batch save URLs' page: the profile of each URL comes from the rules and from the profile selected in the options page"
+	},
+	"batchSaveUrlsSkippedByRule": {
+		"message": "تم التخطي: قاعدة تربط هذه الصفحة بملف التعريف المعطّل",
+		"description": "Status displayed next to a URL the batch save skipped because its rule maps it to the disabled profile"
+	},
+	"optionSaveToRestFormApi": {
+		"message": "الرفع إلى واجهة REST Form API",
+		"description": "Options page label: 'upload to a REST Form API'"
+	},
+	"optionRestFormApiUrl": {
+		"message": "URL",
+		"description": "Options page label: 'URL'"
+	},
+	"optionRestFormApiToken": {
+		"message": "رمز التخويل",
+		"description": "Options page label: 'authorization token'"
+	},
+	"optionRestFormApiFileFieldName": {
+		"message": "اسم حقل بيانات الأرشيف",
+		"description": "Options page label: 'archive data field name'"
+	},
+	"optionRestFormApiUrlFieldName": {
+		"message": "اسم حقل رابط URL للأرشيف",
+		"description": "Options page label: 'archive URL field name'"
+	},
+	"optionsEditorTitle": {
+		"message": "محرر الخيارات",
+		"description": "Options title: 'Options editor'"
+	},
+	"optionsEditorSaveButton": {
+		"message": "حفظ",
+		"description": "Options editor button: 'Save'"
+	},
+	"optionsEditorConfigSaved": {
+		"message": "تم حفظ الإعدادات",
+		"description": "Options editor message: 'Configuration saved'"
+	},
+	"optionsEditorInvalidJSON": {
+		"message": "JSON غير صالح",
+		"description": "Options editor error message: 'Invalid JSON'"
+	},
+	"optionsMenusSubTitle": {
+		"message": "القوائم",
+		"description": "Options sub-title: 'Menus'"
+	},
+	"optionMenusEditor": {
+		"message": "اختيار العناصر الظاهرة في القوائم وترتيبها (مشتركة بين كل ملفات التعريف)",
+		"description": "Options page label: 'choose the entries displayed in the menus and their order (shared by all profiles)'"
+	},
+	"optionMenusEditorLink": {
+		"message": "فتح محرر القوائم...",
+		"description": "Options page link: 'Open the menu editor...'"
+	},
+	"optionMenusDefault": {
+		"message": "القوائم الافتراضية",
+		"description": "Options page state: 'default menus'"
+	},
+	"optionMenusCustomized": {
+		"message": "قوائم مخصّصة",
+		"description": "Options page state: 'customized menus'"
+	},
+	"menuSubmenu": {
+		"message": "قائمة فرعية",
+		"description": "Menu editor entry: 'Submenu'"
+	},
+	"menuSeparator": {
+		"message": "فاصل",
+		"description": "Menu editor entry: 'Separator'"
+	},
+	"menusTitle": {
+		"message": "محرر القوائم",
+		"description": "Menu editor title"
+	},
+	"menusSubTitle": {
+		"message": "اختر ما يظهر في كل قائمة من قوائم SingleFile وبأي ترتيب. هذه الإعدادات مشتركة بين كل ملفات التعريف.",
+		"description": "Menu editor sub-title"
+	},
+	"menusSurfaceLabel": {
+		"message": "القائمة",
+		"description": "Menu editor label of the menu selector"
+	},
+	"menusSurfacePage": {
+		"message": "قائمة سياق الصفحة",
+		"description": "Menu editor menu name: 'Page context menu'"
+	},
+	"menusSurfaceButton": {
+		"message": "قائمة الزر",
+		"description": "Menu editor menu name: 'Button menu'"
+	},
+	"menusSurfaceTab": {
+		"message": "قائمة علامة التبويب",
+		"description": "Menu editor menu name: 'Tab menu'"
+	},
+	"menusUseForAllButton": {
+		"message": "استخدامها في كل القوائم",
+		"description": "Menu editor button: 'Use for all menus'"
+	},
+	"menusUseForAllTooltip": {
+		"message": "استبدال القوائم الأخرى بهذه القائمة",
+		"description": "Menu editor tooltip of the 'Use for all menus' button"
+	},
+	"menusUseForAllStatus": {
+		"message": "تستخدم كل القوائم الآن هذه العناصر.",
+		"description": "Menu editor status after applying the entries of a menu to all the menus"
+	},
+	"menusContextPage": {
+		"message": "الصفحة",
+		"description": "Menu editor context: 'Page'"
+	},
+	"menusContextSelection": {
+		"message": "التحديد",
+		"description": "Menu editor context: 'Selection'"
+	},
+	"menusContextFrame": {
+		"message": "الإطار",
+		"description": "Menu editor context: 'Frame'"
+	},
+	"menusContextLink": {
+		"message": "الرابط",
+		"description": "Menu editor context: 'Link'"
+	},
+	"menusHintPage": {
+		"message": "يظهر عند النقر بزر الفأرة الأيمن على صفحة. العناصر الرمادية لا تظهر في السياق المحدد.",
+		"description": "Menu editor hint of the page context menu"
+	},
+	"menusHintButton": {
+		"message": "يظهر عند النقر بزر الفأرة الأيمن على زر SingleFile في شريط الأدوات.",
+		"description": "Menu editor hint of the button menu"
+	},
+	"menusHintTab": {
+		"message": "يظهر عند النقر بزر الفأرة الأيمن على علامة تبويب.",
+		"description": "Menu editor hint of the tab menu"
+	},
+	"menusAddLabel": {
+		"message": "إضافة",
+		"description": "Menu editor label of the entry selector"
+	},
+	"menusAddButton": {
+		"message": "إضافة",
+		"description": "Menu editor button: 'Add'"
+	},
+	"menusEditHint": {
+		"message": "توضع العناصر الجديدة بعد العنصر المحدد، أو داخل قائمة فرعية محددة. اسحب لإعادة الترتيب، وأفلِت على قائمة فرعية للتداخل، وانقر نقرًا مزدوجًا على التسمية لإعادة تسميتها، واضغط Delete للإزالة.",
+		"description": "Menu editor hint about editing"
+	},
+	"menusDynamicBadge": {
+		"message": "ديناميكي",
+		"description": "Menu editor badge of the entries managed by SingleFile"
+	},
+	"menusRemoveTooltip": {
+		"message": "إزالة من هذه القائمة",
+		"description": "Menu editor tooltip of the remove button"
+	},
+	"menusActionLimitLine": {
+		"message": "لا تُعرض إلا العناصر الأولى بحد أقصى $1",
+		"description": "Menu editor line marking the entries hidden by the browser in the button menu"
+	},
+	"menusActionLimitNote": {
+		"message": "يعرض المتصفح ما لا يزيد على $1 من العناصر العلوية في قائمة الزر.",
+		"description": "Menu editor note about the limit of top-level entries in the button menu"
+	},
+	"menusActionLimitLineWrapped": {
+		"message": "ينقل Firefox العناصر التالية إلى قائمة فرعية باسم 'SingleFile'",
+		"description": "Menu editor line marking the entries Firefox moves into an automatic submenu in the button menu"
+	},
+	"menusActionLimitNoteWrapped": {
+		"message": "يُبقي Firefox ما لا يزيد على $1 من العناصر العلوية في قائمة الزر وينقل الباقي إلى قائمة فرعية باسم 'SingleFile'.",
+		"description": "Menu editor note about Firefox moving the extra top-level entries of the button menu into an automatic submenu"
+	},
+	"menusWrapButton": {
+		"message": "وضع الباقي في قائمة فرعية",
+		"description": "Menu editor button: 'Wrap the rest in a submenu'"
+	},
+	"menusMoreSubmenu": {
+		"message": "المزيد...",
+		"description": "Menu editor default label of the submenu created to wrap the hidden entries"
+	},
+	"menusInspectorEmpty": {
+		"message": "حدد عنصرًا في القائمة لتغيير تسميته أو ربطه بملف تعريف أو اختيار وقت ظهوره.",
+		"description": "Menu editor text when no entry is selected"
+	},
+	"menusInspectorSeparator": {
+		"message": "فاصل. اسحبه لنقله، واضغط Delete لإزالته.",
+		"description": "Menu editor text when a separator is selected"
+	},
+	"menusLabelField": {
+		"message": "التسمية",
+		"description": "Menu editor field: 'Label'"
+	},
+	"menusLabelHelp": {
+		"message": "اتركه فارغًا لاستخدام التسمية القياسية. في Windows وLinux، يجعل الرمز & قبل حرفٍ ما ذلك الحرف مفتاح الاختصار.",
+		"description": "Menu editor help of the 'Label' field"
+	},
+	"menusProfileField": {
+		"message": "ملف التعريف",
+		"description": "Menu editor field: 'Profile'"
+	},
+	"menusProfileNone": {
+		"message": "ملف التعريف المستخدم للصفحة",
+		"description": "Menu editor option when no profile is bound to the entry"
+	},
+	"menusProfileHelp": {
+		"message": "اربط هذا العنصر بملف تعريف ليتم الحفظ به بنقرة واحدة، أيًا كان ملف التعريف الحالي.",
+		"description": "Menu editor help of the 'Profile' field"
+	},
+	"menusPresentationField": {
+		"message": "طريقة العرض",
+		"description": "Menu editor field: 'Presentation'"
+	},
+	"menusPresentationSubmenu": {
+		"message": "قائمة فرعية واحدة «حفظ الصفحة بملف تعريف»",
+		"description": "Menu editor presentation option: submenu"
+	},
+	"menusPresentationInline": {
+		"message": "عنصر واحد لكل ملف تعريف، يُدرَج مباشرة في القائمة",
+		"description": "Menu editor presentation option: inline"
+	},
+	"menusPresentationHelp": {
+		"message": "تتبع القائمة ملفات التعريف المحددة في الخيارات. لعرض بعض ملفات التعريف فقط، أضف بدلًا من ذلك عناصر «حفظ الصفحة» مرتبطة بها.",
+		"description": "Menu editor help of the 'Presentation' field"
+	},
+	"menusContentsField": {
+		"message": "المحتوى",
+		"description": "Menu editor field: 'Contents'"
+	},
+	"menusContentsHelp": {
+		"message": "هذا العنصر مجموعة خيارات يديرها SingleFile. يمكنك نقله أو إعادة تسميته، لكن لا يمكنك تعديل خياراته.",
+		"description": "Menu editor help of the 'Contents' field"
+	},
+	"menusContextsField": {
+		"message": "يظهر عند النقر بزر الفأرة الأيمن على:",
+		"description": "Menu editor field: 'Appears when right-clicking'"
+	},
+	"menusAltLabelHelp": {
+		"message": "من دون تسمية مخصصة، تعرض القائمة '$1' عندما ينطبق هذا العنصر على الصفحة.",
+		"description": "Menu editor help about the alternative label of an entry"
+	},
+	"menusSubmenuField": {
+		"message": "قائمة فرعية",
+		"description": "Menu editor field: 'Submenu'"
+	},
+	"menusSubmenuHelp": {
+		"message": "عدد العناصر: $1. أفلِت عناصر على هذا الصف لإضافتها.",
+		"description": "Menu editor help of the 'Submenu' field"
+	},
+	"menusRemoveButton": {
+		"message": "إزالة من هذه القائمة",
+		"description": "Menu editor button: 'Remove from this menu'"
+	},
+	"menusPageOnly": {
+		"message": "'$1' موجود فقط في قائمة سياق الصفحة.",
+		"description": "Menu editor status when an entry is not allowed in a menu"
+	},
+	"menusJsonLabel": {
+		"message": "القوائم بصيغة JSON",
+		"description": "Menu editor section: 'Menus as JSON'"
+	},
+	"menusJsonApplyButton": {
+		"message": "تطبيق",
+		"description": "Menu editor button: 'Apply'"
+	},
+	"menusJsonInvalid": {
+		"message": "JSON غير صالح",
+		"description": "Menu editor status: 'Invalid JSON'"
+	},
+	"menusJsonIgnored": {
+		"message": "تم التطبيق، لكن تم تجاهل عدد من العناصر غير الصالحة: $1.",
+		"description": "Menu editor status after applying JSON that contained entries which are not valid (unknown action, wrong shape)"
+	},
+	"menusUnsupportedBadge": {
+		"message": "غير مدعوم",
+		"description": "Menu editor badge of the entries the current browser cannot show"
+	},
+	"menusUnsupportedActionHelp": {
+		"message": "لا يُعرض هذا العنصر لأن هذا المتصفح لا يدعمه.",
+		"description": "Menu editor note for an entry the current browser cannot show"
+	},
+	"menusProfileMissingHelp": {
+		"message": "ملف التعريف '$1' لم يعد موجودًا. يستخدم هذا العنصر ملف التعريف المستخدم للصفحة.",
+		"description": "Menu editor note for an entry bound to a deleted profile"
+	},
+	"menusEmptySubmenuHelp": {
+		"message": "لا تُعرض هذه القائمة الفرعية لأنها لا تحتوي على عناصر ظاهرة.",
+		"description": "Menu editor note for a submenu whose entries are all skipped"
+	},
+	"menusResetButton": {
+		"message": "إعادة التعيين إلى الافتراضي",
+		"description": "Menu editor button: 'Reset to default'"
+	},
+	"menusResetConfirm": {
+		"message": "هل تريد استعادة القوائم الافتراضية؟",
+		"description": "Menu editor confirmation before restoring the default menus"
+	},
+	"menusSaveError": {
+		"message": "تعذر حفظ القوائم: $1",
+		"description": "Menu editor status when saving the layout fails (for example the sync storage quota)"
+	},
+	"menusUnsupported": {
+		"message": "هذا المتصفح لا يدعم قوائم الإضافات. لا يوجد ما يمكن تخصيصه هنا.",
+		"description": "Menu editor message shown instead of the editor when the browser has no menus API (for example on Android)"
+	},
+	"menusProfilesBadge": {
+		"message": "يتطلب ملفَي تعريف أو أكثر",
+		"description": "Menu editor badge of the entries that only appear when more than one profile exists"
+	},
+	"menusProfilesHelp": {
+		"message": "يُعرض هذا العنصر فقط عندما يكون لديك أكثر من ملف تعريف.",
+		"description": "Menu editor note for the entries that only appear when more than one profile exists"
+	},
+	"menusContextHelp": {
+		"message": "لا يُعرض هذا العنصر في السياق المحدد ($1).",
+		"description": "Menu editor note for an entry whose contexts exclude the context selected above the list"
+	},
+	"archiveTitle": {
+		"message": "الأرشيف قيد الإنشاء",
+		"description": "Title of the 'Archive in progress' page, which lists the pages added to a multi-page archive before it is saved"
+	},
+	"archiveNoPages": {
+		"message": "لا توجد صفحات",
+		"description": "Text displayed in the 'Archive in progress' page when no page has been added"
+	},
+	"archiveRemoveAllButton": {
+		"message": "إزالة الكل",
+		"description": "Button label in the 'Archive in progress' page: 'Remove all'"
+	},
+	"archiveSaveButton": {
+		"message": "حفظ الأرشيف",
+		"description": "Button label in the 'Archive in progress' page: 'Save the archive'"
+	},
+	"archiveFilenameLabel": {
+		"message": "اسم الملف",
+		"description": "Label of the file name field in the 'Archive in progress' page"
+	},
+	"archiveProfileLabel": {
+		"message": "ملف التعريف",
+		"description": "Label of the profile dropdown in the 'Archive in progress' page"
+	},
+	"archiveMoveUpButton": {
+		"message": "نقل لأعلى",
+		"description": "Tooltip of the button moving a page up in the 'Archive in progress' page"
+	},
+	"archiveMoveDownButton": {
+		"message": "نقل لأسفل",
+		"description": "Tooltip of the button moving a page down in the 'Archive in progress' page"
+	},
+	"archiveRemoveButton": {
+		"message": "إزالة",
+		"description": "Tooltip of the button removing a page in the 'Archive in progress' page"
+	},
+	"archiveNotSaved": {
+		"message": "غير محفوظ",
+		"description": "Status displayed in the 'Archive in progress' page for a page that could not be saved"
+	},
+	"archiveFailedPages": {
+		"message": "الصفحات غير المحفوظة: $1",
+		"description": "Text displayed in the 'Archive in progress' page with the number of pages that could not be saved"
+	}
+}

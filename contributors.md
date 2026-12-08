@@ -2,6 +2,7 @@
 
 ## Contributors
 
+- Arabic translation done by moamen-ui (https://github.com/moamen-ui)
 - Azerbaijani translation done by Haciagha_Sadikhov (https://github.com/Hajiagha-Sadikhov)
 - Chinese translation done by yfdyh000 (https://github.com/yfdyh000), Liu8Can
   (https://github.com/Liu8Can), KrasnayaPloshchad 
