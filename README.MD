@@ -95,7 +95,7 @@ these instructions:
   in the cogwheel menu to change the shortcuts in Firefox. Go to
   chrome://extensions/shortcuts to change them in Chrome.
 - The default save folder is the download folder configured in your browser, cf.
-  about:addons in Firefox and chrome://settings in Chrome.
+  about:preferences in Firefox and chrome://settings in Chrome.
 - See the extension help in the options page for more detailed information about
   the options and technical notes.
 
