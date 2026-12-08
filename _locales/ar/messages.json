@@ -572,7 +572,7 @@
 		"description": "Options page label: 'remove unused fonts'"
 	},
 	"optionRemoveUnusedGlyphs": {
-		"message": "إزالة المحارف غير المستخدمة",
+		"message": "إزالة أشكال الحروف غير المستخدمة",
 		"description": "Options page label: 'remove unused glyphs'"
 	},
 	"optionRemoveAlternativeFonts": {
@@ -1590,7 +1590,7 @@
 		"description": "Menu editor presentation option: submenu"
 	},
 	"menusPresentationInline": {
-		"message": "عنصر واحد لكل ملف تعريف، مدرجة مباشرة",
+		"message": "عنصر واحد لكل ملف تعريف، يُدرَج مباشرة في القائمة",
 		"description": "Menu editor presentation option: inline"
 	},
 	"menusPresentationHelp": {
@@ -1678,7 +1678,7 @@
 		"description": "Menu editor message shown instead of the editor when the browser has no menus API (for example on Android)"
 	},
 	"menusProfilesBadge": {
-		"message": "يحتاج ملفين أو أكثر",
+		"message": "يتطلب ملفَي تعريف أو أكثر",
 		"description": "Menu editor badge of the entries that only appear when more than one profile exists"
 	},
 	"menusProfilesHelp": {
