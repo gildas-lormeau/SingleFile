@@ -606,7 +606,7 @@ function markSelectedNode(node) {
 }
 
 function markSelectedParents(node) {
-	const parentElement = node.parentElement || (node.parentNode && node.parentNode.host);
+	const parentElement = node.parentElement || node.host || (node.parentNode && node.parentNode.host);
 	if (parentElement) {
 		markSelectedNode(node);
 		markSelectedParents(parentElement);
