@@ -608,11 +608,15 @@ async function saveArchive(message) {
 		downloadOptions.backgroundSave = false;
 		downloadOptions.foregroundSave = true;
 	}
-	await download.downloadPage({
+	const pageData = {
 		content: data,
 		filename: tabData.filename || "archive.zip.html",
 		mimeType: selfExtractingArchive ? "text/html" : "application/zip"
-	}, downloadOptions);
+	};
+	if (options.addProof) {
+		pageData.hash = await singlefile.helper.digest("SHA-256", data);
+	}
+	await download.downloadPage(pageData, downloadOptions);
 	editorElement.contentWindow.postMessage(JSON.stringify({ method: "archiveSaved" }), "*");
 	tabData.docSaved = true;
 
