@@ -327,6 +327,7 @@ function savePage(docData, frames, { autoSaveUnload, autoSaveDiscard, autoSaveRe
 		images: docData.images,
 		posters: docData.posters,
 		usedFonts: docData.usedFonts,
+		usedFontsCharacters: docData.usedFontsCharacters,
 		shadowRoots: docData.shadowRoots,
 		videos: docData.videos,
 		referrer: docData.referrer,

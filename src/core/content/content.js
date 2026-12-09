@@ -473,6 +473,7 @@ async function getPage(options) {
 		options.posters = selectedFrame.posters;
 		options.videos = selectedFrame.videos;
 		options.usedFonts = selectedFrame.usedFonts;
+		options.usedFontsCharacters = selectedFrame.usedFontsCharacters;
 		options.shadowRoots = selectedFrame.shadowRoots;
 		options.adoptedStyleSheets = selectedFrame.adoptedStyleSheets;
 		options.worklets = selectedFrame.worklets;
