@@ -227,7 +227,7 @@ async function autoSavePage() {
 			if (optionsAutoSave.userScriptEnabled && waitForUserScript) {
 				await waitForUserScript(helper.ON_BEFORE_CAPTURE_EVENT_NAME);
 			}
-			const docData = helper.preProcessDoc(document, globalThis, optionsAutoSave);
+			const docData = helper.preProcessDoc(document, globalThis, getPreProcessOptions());
 			savePage(docData, frames);
 			if (framesSessionId) {
 				singlefile.processors.frameTree.cleanup(framesSessionId);
@@ -290,6 +290,10 @@ function isUnloadedPageAutoSaved() {
 	return !pageAutoSaved && document.body && (optionsAutoSave.autoSaveUnload || optionsAutoSave.autoSaveLoadOrUnload || optionsAutoSave.autoSaveRemove);
 }
 
+function getPreProcessOptions() {
+	return optionsAutoSave.applyPrintStylesheets ? { ...optionsAutoSave, removeHiddenElements: false } : optionsAutoSave;
+}
+
 function autoSaveUnloadedPage({ autoSaveUnload, autoSaveDiscard, autoSaveRemove, autoSaveBeforeUnload }) {
 	const helper = singlefile.helper;
 	const waitForUserScript = globalThis[helper.WAIT_FOR_USERSCRIPT_PROPERTY_NAME];
@@ -300,7 +304,7 @@ function autoSaveUnloadedPage({ autoSaveUnload, autoSaveDiscard, autoSaveRemove,
 	if (optionsAutoSave.userScriptEnabled && waitForUserScript) {
 		waitForUserScript(helper.ON_BEFORE_CAPTURE_EVENT_NAME);
 	}
-	const docData = helper.preProcessDoc(document, globalThis, optionsAutoSave);
+	const docData = helper.preProcessDoc(document, globalThis, getPreProcessOptions());
 	savePage(docData, frames, { autoSaveUnload, autoSaveDiscard, autoSaveRemove, autoSaveBeforeUnload });
 	if (frames && frames.sessionId) {
 		singlefile.processors.frameTree.cleanup(frames.sessionId);
