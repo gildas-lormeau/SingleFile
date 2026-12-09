@@ -43,6 +43,7 @@ const LOGS_LINE_STATUS_ELEMENT_CLASSNAME = "singlefile-logs-line-icon";
 const LOGS_LINE_STATUS_DONE_CLASSNAME = "singlefile-logs-line-icon-done";
 const SINGLE_FILE_UI_ELEMENT_CLASS = singlefile.helper.SINGLE_FILE_UI_ELEMENT_CLASS;
 const SELECT_PX_THRESHOLD = 8;
+const REPLACED_ELEMENTS_SELECTOR = "img, picture, video, audio, canvas, svg, iframe, object, embed, input, textarea, select, button, hr";
 const TEXT_FIELD_TAG_NAMES = ["INPUT", "TEXTAREA"];
 const CSS_PROPERTIES = new Set(Array.from(getComputedStyle(document.documentElement)));
 const UI_DIRECTION = getMessage("@@bidi_dir", "ltr");
@@ -553,6 +554,10 @@ function getComposedRange(selection) {
 }
 
 function getSameTreeBoundaries({ startContainer, startOffset, endContainer, endOffset }) {
+	const innerEndBoundary = getInnerEndBoundary(startContainer, endContainer, endOffset);
+	if (innerEndBoundary) {
+		return { startContainer, startOffset, endContainer: innerEndBoundary.container, endOffset: innerEndBoundary.offset };
+	}
 	const endRootNodes = getRootNodes(endContainer);
 	const rootNode = getRootNodes(startContainer).find(startRootNode => endRootNodes.includes(startRootNode));
 	if (rootNode) {
@@ -568,6 +573,51 @@ function getSameTreeBoundaries({ startContainer, startOffset, endContainer, endO
 		}
 		return { startContainer, startOffset, endContainer, endOffset };
 	}
+}
+
+function getInnerEndBoundary(startContainer, endContainer, endOffset) {
+	const shadowRoot = startContainer.getRootNode();
+	const hostElement = shadowRoot.host;
+	if (hostElement && endOffset == 0 && endContainer.getRootNode() == hostElement.getRootNode()) {
+		const slotElements = Array.from(shadowRoot.querySelectorAll("slot")).filter(slotElement => startContainer.compareDocumentPosition(slotElement) & Node.DOCUMENT_POSITION_FOLLOWING);
+		if (hostElement.contains(endContainer)) {
+			const slotElement = slotElements.find(slotElement => slotElement.assignedNodes().find(node => node.contains(endContainer)));
+			const firstAssignedNode = slotElement && slotElement.assignedNodes()[0];
+			if (firstAssignedNode && testEmptyRange(firstAssignedNode.parentNode, getNodeIndex(firstAssignedNode), endContainer)) {
+				return getLastBoundary(slotElement.parentNode, getNodeIndex(slotElement));
+			}
+		} else if (!slotElements.find(slotElement => slotElement.assignedNodes().find(testNodeContent)) &&
+			testEmptyRange(hostElement.parentNode, getNodeIndex(hostElement) + 1, endContainer)) {
+			return getLastBoundary(shadowRoot, shadowRoot.childNodes.length);
+		}
+	}
+}
+
+function getLastBoundary(container, offset) {
+	let node = container.childNodes[offset - 1];
+	if (node) {
+		while (node.lastChild) {
+			node = node.lastChild;
+		}
+		return { container: node, offset: node.nodeType == Node.TEXT_NODE ? node.data.length : 0 };
+	}
+}
+
+function testEmptyRange(startContainer, startOffset, endContainer) {
+	const range = document.createRange();
+	range.setStart(startContainer, startOffset);
+	range.setEnd(endContainer, 0);
+	return !range.toString().trim() && !range.cloneContents().querySelector(REPLACED_ELEMENTS_SELECTOR);
+}
+
+function testNodeContent(node) {
+	return node.nodeType == Node.ELEMENT_NODE ?
+		Boolean(node.textContent.trim() || node.matches(REPLACED_ELEMENTS_SELECTOR) || node.querySelector(REPLACED_ELEMENTS_SELECTOR)) :
+		Boolean(node.nodeType == Node.TEXT_NODE && node.data.trim());
+}
+
+function getNodeIndex(node) {
+	return Array.from(node.parentNode.childNodes).indexOf(node);
 }
 
 function getRootNodes(node) {
