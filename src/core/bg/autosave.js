@@ -21,7 +21,7 @@
  *   Source.
  */
 
-/* global browser, URL, Blob */
+/* global browser, singlefile, URL, Blob */
 
 import * as config from "./config.js";
 import * as business from "./business.js";
@@ -35,6 +35,7 @@ import { autoSaveIsEnabled } from "./autosave-util.js";
 import { enableReferrerOnError } from "./requests.js";
 import { fetchResource } from "./../../lib/single-file/fetch/bg/fetch.js";
 
+const BOM = "\ufeff";
 const pendingMessages = {};
 const replacedTabIds = {};
 
@@ -178,6 +179,12 @@ async function saveContent(message, tab) {
 				options.applicationName = manifest.name;
 				options.applicationVersion = manifest.version;
 				pageData = await getPageData(options, { fetch }, null, null);
+				if (options.includeBOM && typeof pageData.content == "string") {
+					pageData.content = BOM + pageData.content;
+					if (pageData.hash) {
+						pageData.hash = await singlefile.helper.digest("SHA-256", pageData.content);
+					}
+				}
 				let skipped;
 				if (!options.saveToGDrive && !options.saveWithWebDAV && !options.saveWithMCP && !options.saveToGitHub && !options.saveToDropbox && !options.saveWithCompanion && !options.saveToRestFormApi && !options.saveToS3) {
 					const testSkip = await downloads.testSkipSave(pageData.filename, options);
