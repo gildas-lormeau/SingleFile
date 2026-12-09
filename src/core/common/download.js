@@ -27,6 +27,7 @@ import * as yabson from "./../../lib/yabson/yabson.js";
 import * as ui from "./../../ui/content/content-ui.js";
 import { getSharePageBar, setLabels } from "./../../ui/common/common-content-ui.js";
 
+const singlefile = globalThis.singlefile;
 const MAX_CONTENT_SIZE = 16 * (1024 * 1024);
 
 let EMBEDDED_IMAGE_BUTTON_MESSAGE, SHARE_PAGE_BUTTON_MESSAGE, SHARE_SELECTION_BUTTON_MESSAGE, ERROR_TITLE_MESSAGE, FILENAME_PROMPT_MESSAGE = "Save as";
@@ -58,6 +59,9 @@ export {
 async function downloadPage(pageData, options) {
 	if (options.includeBOM && typeof pageData.content == "string") {
 		pageData.content = "\ufeff" + pageData.content;
+		if (pageData.hash) {
+			pageData.hash = await singlefile.helper.digest("SHA-256", pageData.content);
+		}
 	}
 	const embeddedImage = options.embeddedImage;
 	const message = {
