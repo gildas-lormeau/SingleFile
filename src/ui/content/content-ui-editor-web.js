@@ -643,6 +643,7 @@ import { convert } from "../../lib/mhtml-to-html/mod.js";
 		singlefile.helper.notes.insertHighlightsStylesheet(document);
 		document.documentElement.onmousedown = onMouseDown;
 		document.documentElement.onmouseup = document.documentElement.ontouchend = onMouseUp;
+		document.documentElement.ontouchcancel = event => notes.onMouseUp(event);
 		document.documentElement.onmouseover = onMouseOver;
 		document.documentElement.onmouseout = onMouseOut;
 		document.documentElement.onkeydown = onKeyDown;
