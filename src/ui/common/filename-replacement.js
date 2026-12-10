@@ -73,7 +73,7 @@ function replaceCharacters(filename, replacements, replacementCharacter) {
 			if (replacementCharacter) {
 				filename = replaceMatchingCharacters(filename, characters, "+", replacementCharacter);
 			} else {
-				filename = replaceMatchingCharacters(filename, characters, "+", (match, offset, string) => /\s/.test(match) && testWordCharacter(string[offset - 1]) && testWordCharacter(string[offset + match.length]) ? " " : "", "\\s*");
+				filename = replaceMatchingCharacters(filename, characters, "+", (match, offset, string) => /\s/.test(replaceMatchingCharacters(match, characters, "+", "")) && testWordCharacter(string[offset - 1]) && testWordCharacter(string[offset + match.length]) ? " " : "", "\\s*");
 			}
 		}
 	});

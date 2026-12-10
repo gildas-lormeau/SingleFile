@@ -119,6 +119,8 @@ async function downloadPage(pageData, options) {
 		insertCanonicalLink: options.insertCanonicalLink,
 		insertMetaNoIndex: options.insertMetaNoIndex,
 		insertMetaCSP: options.insertMetaCSP,
+		blockImages: options.blockImages,
+		linkBlockedImages: options.linkBlockedImages,
 		includeBOM: options.includeBOM,
 		password: options.password,
 		compressContent: options.compressContent,

@@ -363,6 +363,8 @@ async function downloadCompressedContent(message, tab) {
 				insertCanonicalLink: message.insertCanonicalLink,
 				insertMetaNoIndex: message.insertMetaNoIndex,
 				insertMetaCSP: message.insertMetaCSP,
+				blockImages: message.blockImages,
+				linkBlockedImages: message.linkBlockedImages,
 				includeBOM: message.includeBOM,
 				password: message.password,
 				embeddedImage: message.embeddedImage
@@ -424,6 +426,8 @@ async function saveArchive(pages, message, tab) {
 			insertCanonicalLink: message.insertCanonicalLink,
 			insertMetaNoIndex: message.insertMetaNoIndex,
 			insertMetaCSP: message.insertMetaCSP,
+			blockImages: message.blockImages,
+			linkBlockedImages: message.linkBlockedImages,
 			includeBOM: message.includeBOM,
 			insertSingleFileComment: true,
 			dedupPages: message.archiveDedupPages,
