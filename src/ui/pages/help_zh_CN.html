@@ -987,7 +987,8 @@
                         "%decode-base64&lt;{page-title}&gt;"
                         获取页面标题的 Base64 解码表示）。</li>
                     <li><code>%page-element-text&lt;selector&gt;</code>: 获取第一个匹配指定选择器的元素的文本内容（例如
-                        "%page-element-text&lt;h1&gt;" 获取第一个 H1 元素的文本内容）。</li>
+                        "%page-element-text&lt;h1&gt;" 获取第一个 H1 元素的文本内容）。选择器中位于方括号前的反斜杠必须写两次（例如用
+                        "%page-element-text&lt;.w-\\[10px\\]&gt;" 表示选择器 ".w-\[10px\]"）。</li>
                     <li><code>%page-element-attribute&lt;selector|attribute&gt;</code>: 获取第一个匹配指定选择器的元素的指定属性值（例如
                         "%page-element-attribute&lt;h1|class&gt;" 获取第一个 H1 元素的 class 属性值）。</li>
                     <li><code>%date-locale&lt;locales&gt;</code>: 日期的本地化值（例如 "%date-locale&lt;en-US&gt;"

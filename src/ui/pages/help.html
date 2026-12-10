@@ -1537,7 +1537,8 @@
 					</li>
 					<li><code>%page-element-text&lt;selector&gt;</code>: the text content of the first element matching
 						the specified selector (e.g. "%page-element-text&lt;h1&gt;" for the text content of the first H1
-						element)
+						element). A backslash placed before a bracket in the selector must be written twice (e.g.
+						"%page-element-text&lt;.w-\\[10px\\]&gt;" for the selector ".w-\[10px\]")
 					</li>
 					<li><code>%page-element-attribute&lt;selector|attribute&gt;</code>: the value of the specified
 						attribute of the first element matching the specified selector (e.g.
