@@ -306,6 +306,7 @@ async function fetch(url, options = {}) {
 	const response = await fetchResource(url, options);
 	return {
 		status: response.status,
+		url: response.url,
 		headers: {
 			get: name => response.headers[name]
 		},

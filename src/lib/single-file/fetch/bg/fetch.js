@@ -66,6 +66,7 @@ async function sendResponse(tabId, requestId, response) {
 			requestId,
 			headers: response.headers,
 			status: response.status,
+			url: response.url,
 			error: response.error
 		};
 		message.truncated = response.array.length > MAX_CONTENT_SIZE;
@@ -98,7 +99,8 @@ function fetchResource(url, options = {}, includeRequestId) {
 							arrayBuffer: xhrRequest.response,
 							array: Array.from(new Uint8Array(xhrRequest.response)),
 							headers: parseHeaders(xhrRequest.getAllResponseHeaders()),
-							status: xhrRequest.status
+							status: xhrRequest.status,
+							url: xhrRequest.responseURL
 						});
 					}
 				} else {

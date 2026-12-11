@@ -51,6 +51,7 @@ async function onFetchFrame(message) {
 		const response = await fetch(message.url, { cache: message.cache || "force-cache", headers: message.headers, referrerPolicy: "strict-origin-when-cross-origin" });
 		return {
 			status: response.status,
+			url: response.url,
 			headers: [...response.headers],
 			array: Array.from(new Uint8Array(await response.arrayBuffer()))
 		};
@@ -82,6 +83,7 @@ async function onFetchResponse(message) {
 			if (!message.truncated || message.finished) {
 				pendingResponse.resolve({
 					status: message.status,
+					url: message.url,
 					headers: getHeaders(message.headers),
 					arrayBuffer: async () => new Uint8Array(message.array).buffer
 				});
@@ -110,6 +112,7 @@ async function hostFetch(url, options) {
 						if (event.detail.response) {
 							resolve({
 								status: event.detail.status,
+								url: event.detail.responseURL,
 								headers: getHeaders(event.detail.headers),
 								arrayBuffer: async () => event.detail.response
 							});
@@ -176,6 +179,7 @@ async function frameFetch(url, options) {
 	const response = await sendMessage({ method: "singlefile.fetchFrame", url, frameId: options.frameId, referrer: options.referrer, headers: options.headers, cache: options.cache });
 	return {
 		status: response.status,
+		url: response.url,
 		headers: getHeaders(response.headers),
 		arrayBuffer: async () => new Uint8Array(response.array).buffer
 	};
