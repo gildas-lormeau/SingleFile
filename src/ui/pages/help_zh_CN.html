@@ -632,6 +632,20 @@
                         </ul>
                         <p>更多信息<a href="https://doc.woleet.io" target="_blank">doc.woleet.io</a></p>
                     </li>
+                    <li data-options-label="proofMethodLabel"><span class="option">选项：证明方式</span>
+                        <p>选择用于创建存在证明的服务。</p>
+                        <ul>
+                            <li><strong>Woleet</strong><br>页面的哈希值会发送给Woleet，证明收据保存在Woleet的服务器上。上文关于证明收据的说明适用于此方式。</li>
+                            <li><strong>OpenTimestamps</strong><br>由页面生成的哈希值会发送到公共的<a href="https://opentimestamps.org"
+                                    target="_blank">OpenTimestamps</a>服务器，这些服务器免费提供服务，依靠捐赠运行。页面本身不会被发送。SingleFile会将证明保存在页面旁边的第二个文件中，文件名与页面相同，并加上<code>.ots</code>后缀。请将这两个文件放在一起，并且不要修改保存的页面：证明仅对保存时的原始文件有效。
+                            </li>
+                            <li><strong>OpenTimestamps证明何时完整？</strong><br>保存时，证明处于待定状态：它依赖于收到哈希值的服务器。几小时后，一旦哈希值被写入比特币区块，就可以使用OpenTimestamps工具（参见<a
+                                    href="https://opentimestamps.org" target="_blank">opentimestamps.org</a>）升级并验证证明，无需SingleFile。
+                            </li>
+                            <li><strong>OpenTimestamps证明保存在哪里？</strong><br>当页面在后台保存到文件系统时，才会保存证明文件。使用其他保存位置，或取消选中“在后台保存页面”选项时，不会创建证明，并会显示错误消息。选中“打开“另存为”对话框以确认文件名”选项时，会为证明文件再显示一个对话框。
+                            </li>
+                        </ul>
+                    </li>
                     <li data-options-label="woleetKeyLabel" hidden=""><span class="option">选项：访问令牌</span>
                         <p>在Woleet上输入您的个人访问令牌，请参阅<a href="http://app.woleet.io/" target="_blank">注册页面</a>更多信息请访问Woleet。
                         </p>

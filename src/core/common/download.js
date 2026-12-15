@@ -29,6 +29,7 @@ import { getSharePageBar, setLabels } from "./../../ui/common/common-content-ui.
 
 const singlefile = globalThis.singlefile;
 const MAX_CONTENT_SIZE = 16 * (1024 * 1024);
+const PROOF_METHOD_OPENTIMESTAMPS = "opentimestamps";
 
 let EMBEDDED_IMAGE_BUTTON_MESSAGE, SHARE_PAGE_BUTTON_MESSAGE, SHARE_SELECTION_BUTTON_MESSAGE, ERROR_TITLE_MESSAGE, FILENAME_PROMPT_MESSAGE = "Save as";
 
@@ -69,6 +70,9 @@ async function downloadPage(pageData, options) {
 		taskId: options.taskId,
 		addProof: options.addProof,
 		woleetKey: options.woleetKey,
+		proofMethod: options.proofMethod,
+		proofCalendarUrls: options.proofCalendarUrls,
+		hash: pageData.hash,
 		insertTextBody: options.insertTextBody,
 		confirmFilename: options.confirmFilename,
 		filenameConflictAction: options.filenameConflictAction,
@@ -187,7 +191,8 @@ async function downloadPage(pageData, options) {
 			browser.runtime.sendMessage({ method: "ui.processCancelled" });
 		}
 	} else {
-		if ((options.backgroundSave && !options.sharePage) || options.openEditor || options.saveToGDrive || options.saveToGitHub || options.saveWithCompanion || options.saveWithWebDAV || options.saveWithMCP || options.saveToDropbox || options.saveToRestFormApi || options.saveToS3) {
+		const savedInBackground = (options.backgroundSave && !options.sharePage) || options.openEditor || options.saveToGDrive || options.saveToGitHub || options.saveWithCompanion || options.saveWithWebDAV || options.saveWithMCP || options.saveToDropbox || options.saveToRestFormApi || options.saveToS3;
+		if (savedInBackground) {
 			let filename = pageData.filename;
 			if ((options.saveToGDrive || options.saveToGitHub || options.saveWithCompanion || options.saveWithWebDAV || options.saveWithMCP || options.saveToDropbox || options.saveToRestFormApi || options.saveToS3) && options.confirmFilename && !options.openEditor) {
 				filename = ui.prompt(FILENAME_PROMPT_MESSAGE, pageData.filename);
@@ -229,8 +234,8 @@ async function downloadPage(pageData, options) {
 			}
 			browser.runtime.sendMessage({ method: "ui.processEnd" });
 		}
-		const hash = options.openEditor ? null : pageData.hash;
-		await browser.runtime.sendMessage({ method: "downloads.end", taskId: options.taskId, hash, woleetKey: options.woleetKey });
+		const hash = options.openEditor || (savedInBackground && options.proofMethod == PROOF_METHOD_OPENTIMESTAMPS) ? null : pageData.hash;
+		await browser.runtime.sendMessage({ method: "downloads.end", taskId: options.taskId, hash, woleetKey: options.woleetKey, proofMethod: options.proofMethod });
 	}
 	clearInterval(pingInterval);
 }

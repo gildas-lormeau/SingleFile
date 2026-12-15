@@ -945,6 +945,18 @@
 		"message": "Bevestig dat je SingleFile toestaat een SHA256-hash van elke pagina die je opslaat naar de Woleet API te sturen. Meer informatie vind je op de helppagina of door op het vraagteken naast de optie te klikken.",
 		"description": "Popup text displayed wen enabling the option 'add proof of existence'"
 	},
+	"optionsAddProofOpenTimestampsConfirm": {
+		"message": "Confirm you allow SingleFile to send to the OpenTimestamps calendar servers a hash derived from each page you are going to save, and to save a proof file (.ots) next to the page. You can find more information about this feature in the help page or by clicking on the question mark next to the option.",
+		"description": "Popup text displayed when enabling the option 'add proof of existence' with the proof method 'OpenTimestamps'"
+	},
+	"optionProofMethod": {
+		"message": "proof method",
+		"description": "Options page label: 'proof method'"
+	},
+	"proofFileNotSavedError": {
+		"message": "The proof file cannot be saved with this destination",
+		"description": "Error message displayed when the proof file (.ots) cannot be saved next to the page"
+	},
 	"optionWoleetKey": {
 		"message": "toegangstoken",
 		"description": "Options page label: 'access token'"

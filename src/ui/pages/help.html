@@ -993,6 +993,31 @@
 						</ul>
 						<p> More information <a href="https://doc.woleet.io" target="_blank">doc.woleet.io</a> </p>
 					</li>
+					<li data-options-label="proofMethodLabel"> <span class="option">Option: proof method</span>
+						<p>Choose the service that creates the proof of existence.</p>
+						<ul>
+							<li> <strong>Woleet</strong><br> The hash of the page is sent to Woleet, which keeps the
+								proof receipt on its servers. The explanations above about the proof receipt apply to
+								this method. </li>
+							<li> <strong>OpenTimestamps</strong><br> A hash derived from the page is sent to public <a
+									href="https://opentimestamps.org" target="_blank">OpenTimestamps</a> servers, which
+								are free and run on donations. The page itself is not sent. SingleFile saves the proof
+								in a second file next to the page, with the same name followed by <code>.ots</code>.
+								Keep the two files together and do not modify the saved page: the proof is only valid
+								for the exact file that was saved. </li>
+							<li> <strong>When is an OpenTimestamps proof complete?</strong><br> When it is saved, the
+								proof is pending: it relies on the servers that received the hash. A few hours later,
+								once the hash is in a Bitcoin block, the proof can be upgraded and verified with the
+								OpenTimestamps tools (see <a href="https://opentimestamps.org"
+									target="_blank">opentimestamps.org</a>), without SingleFile. </li>
+							<li> <strong>Where is the OpenTimestamps proof saved?</strong><br> The proof file is
+								saved when the page is saved to the file system in the background. With another
+								destination, or when the option "save pages in background" is unchecked, no proof is
+								created and an error message is displayed. When the option "open the "Save as" dialog
+								to confirm the file name" is checked, a second dialog is displayed for the proof file.
+							</li>
+						</ul>
+					</li>
 					<li data-options-label="woleetKeyLabel" hidden> <span class="option">Option: access token</span>
 						<p>Enter your personal access token on Woleet, see the <a href="http://app.woleet.io/"
 								target="_blank">registration page</a> on Woleet for more information.</p>

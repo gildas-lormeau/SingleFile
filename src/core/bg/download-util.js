@@ -50,7 +50,7 @@ async function download(downloadInfo, options) {
 			if (event.id == downloadId && event.state) {
 				if (event.state.current == STATE_DOWNLOAD_COMPLETE) {
 					browser.downloads.search({ id: downloadId })
-						.then(downloadItems => resolve({ filename: downloadItems[0] && downloadItems[0].filename }))
+						.then(downloadItems => resolve({ filename: downloadItems[0] && downloadItems[0].filename, requestedFilename: downloadInfo.filename }))
 						.catch(() => resolve({}));
 					browser.downloads.onChanged.removeListener(onChanged);
 				}
