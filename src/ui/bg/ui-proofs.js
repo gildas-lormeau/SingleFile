@@ -58,7 +58,7 @@ let proofs = [], previousState, checking, matchedHash;
 
 checkFileButton.onclick = () => fileInput.click();
 fileInput.onchange = checkFile;
-checkButton.onclick = check;
+checkButton.onclick = () => check(true);
 exportButton.onclick = exportProofs;
 removeAllButton.onclick = async () => {
 	if (confirm(browser.i18n.getMessage("proofsRemoveAllConfirm"))) {
@@ -141,13 +141,13 @@ function getRow(proof) {
 	return row;
 }
 
-async function check() {
+async function check(all) {
 	if (!checking && proofs.some(proof => !proof.complete)) {
 		checking = true;
 		checkButton.disabled = true;
 		displayError();
 		try {
-			const { failures } = await browser.runtime.sendMessage({ method: "proofs.upgrade" });
+			const { failures } = await browser.runtime.sendMessage({ method: "proofs.upgrade", all });
 			if (failures && failures.length) {
 				displayError(browser.i18n.getMessage("proofsCheckFailures", [failures.join(", ")]));
 			}
