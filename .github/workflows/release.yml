@@ -1,0 +1,154 @@
+name: Release NB Clipper
+
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: 'Version (e.g. 1.22.99); leave blank to increment the latest version'
+        required: false
+        type: string
+
+permissions:
+  contents: write
+
+concurrency:
+  group: nb-clipper-release
+  cancel-in-progress: false
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - name: Check out release automation
+        uses: actions/checkout@v7
+        with:
+          path: automation
+
+      - name: Check out MV2
+        uses: actions/checkout@v7
+        with:
+          ref: master
+          path: mv2
+          fetch-depth: 0
+
+      - name: Check out MV3
+        uses: actions/checkout@v7
+        with:
+          ref: mv3-port
+          path: mv3
+          fetch-depth: 0
+
+      - name: Set up Node
+        uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          package-manager-cache: false
+
+      - name: Validate versioning logic
+        run: node automation/tests/release-version.test.cjs
+
+      - name: Resolve and synchronize manifest versions
+        id: version
+        env:
+          RELEASE_VERSION: ${{ inputs.version }}
+        run: |
+          set -euo pipefail
+          git -C mv2 tag --list > release-tags.txt
+          git -C mv3 tag --list >> release-tags.txt
+          node automation/scripts/release-version.cjs mv2 mv3 release-tags.txt
+
+      - name: Configure backend URL
+        env:
+          BACKEND_URL: ${{ vars.NORMANDY_BACKEND_URL }}
+        run: |
+          node <<'NODE'
+          const fs = require('node:fs');
+          const url = process.env.BACKEND_URL || '';
+          if (!/^https?:\/\/[^\s]+$/.test(url)) throw new Error('Set the NORMANDY_BACKEND_URL repository Actions variable to the API base URL.');
+          for (const directory of ['mv2', 'mv3']) fs.writeFileSync(`${directory}/.env`, `NORMANDY_BACKEND_URL=${url}\n`);
+          NODE
+
+      - name: Install, test, and build both extensions
+        run: |
+          set -euo pipefail
+          for directory in mv2 mv3; do
+            (
+              cd "$directory"
+              npm ci
+              if [ -f tests/nb-clipper-popup.test.cjs ]; then node tests/nb-clipper-popup.test.cjs; fi
+              npx --no-install rollup -c rollup.config.js
+            )
+          done
+
+      - name: Package and validate release assets
+        env:
+          VERSION: ${{ steps.version.outputs.version }}
+        run: |
+          set -euo pipefail
+          mkdir -p assets
+          for variant in mv2 mv3; do
+            stage=$(mktemp -d)
+            cp "$variant/manifest.json" "$variant/LICENSE" "$stage/"
+            cp -R "$variant/lib" "$variant/_locales" "$variant/src" "$stage/"
+            archive="$GITHUB_WORKSPACE/assets/nb-clipper-$variant-$VERSION.zip"
+            (cd "$stage" && zip -qr "$archive" manifest.json LICENSE lib _locales src)
+          done
+          python3 <<'PY'
+          import json, os, pathlib, zipfile
+          for variant, manifest_version in [('mv2', 2), ('mv3', 3)]:
+              archive = pathlib.Path('assets') / f'nb-clipper-{variant}-{os.environ["VERSION"]}.zip'
+              with zipfile.ZipFile(archive) as package:
+                  assert package.testzip() is None, f'Corrupt archive: {archive}'
+                  manifest = json.loads(package.read('manifest.json'))
+                  assert manifest['version'] == os.environ['VERSION']
+                  assert manifest['manifest_version'] == manifest_version
+                  assert not any(name == '.env' or name.endswith('/.env') for name in package.namelist())
+                  paths = [manifest.get('background', {}).get('service_worker')]
+                  paths += manifest.get('background', {}).get('scripts', [])
+                  paths += [manifest.get('background', {}).get('page')]
+                  for content in manifest.get('content_scripts', []): paths += content.get('js', [])
+                  for name in filter(None, paths): assert name in package.namelist(), f'Missing {name} in {archive}'
+          PY
+          (cd assets && sha256sum *.zip > SHA256SUMS.txt)
+
+      - name: Commit manifest versions and publish source tags
+        id: sources
+        env:
+          VERSION: ${{ steps.version.outputs.version }}
+        run: |
+          set -euo pipefail
+          for directory in mv2 mv3; do
+            git -C "$directory" config user.name 'github-actions[bot]'
+            git -C "$directory" config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+            git -C "$directory" add -- manifest.json
+            if ! git -C "$directory" diff --cached --quiet; then
+              git -C "$directory" commit -m "Updated manifest version to $VERSION"
+            fi
+          done
+          mv2_sha=$(git -C mv2 rev-parse HEAD)
+          mv3_sha=$(git -C mv3 rev-parse HEAD)
+          git -C mv2 fetch ../mv3 HEAD:refs/heads/release-mv3
+          git -C mv2 tag "v$VERSION" "$mv2_sha"
+          git -C mv2 tag "mv3-v$VERSION" "$mv3_sha"
+          git -C mv2 push --atomic origin \
+            "$mv2_sha:refs/heads/master" "$mv3_sha:refs/heads/mv3-port" \
+            "refs/tags/v$VERSION" "refs/tags/mv3-v$VERSION"
+          echo "mv2=$mv2_sha" >> "$GITHUB_OUTPUT"
+          echo "mv3=$mv3_sha" >> "$GITHUB_OUTPUT"
+
+      - name: Create release and attach builds
+        env:
+          VERSION: ${{ steps.version.outputs.version }}
+          MV2_SHA: ${{ steps.sources.outputs.mv2 }}
+          MV3_SHA: ${{ steps.sources.outputs.mv3 }}
+          BACKEND_URL: ${{ vars.NORMANDY_BACKEND_URL }}
+        run: |
+          set -euo pipefail
+          printf 'MV2 source: `%s`\n\nMV3 source: `%s`\n\nBackend: %s\n' \
+            "$MV2_SHA" "$MV3_SHA" "$BACKEND_URL" > release-notes.txt
+          gh release create "v$VERSION" assets/*.zip assets/SHA256SUMS.txt \
+            --verify-tag --title "NB Clipper $VERSION" --generate-notes --notes-file release-notes.txt
