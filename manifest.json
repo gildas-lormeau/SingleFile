@@ -9,7 +9,7 @@
 		"64": "src/ui/resources/nb_clipper_icon_64.png",
 		"128": "src/ui/resources/nb_clipper_icon_128.png"
 	},
-	"version": "1.22.98",
+	"version": "1.22.99",
 	"description": "__MSG_extensionDescription__",
 	"content_scripts": [
 		{

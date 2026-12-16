@@ -192,7 +192,8 @@ async function saveFromPopup(selection) {
 		saveWithNormandyBackend: true,
 		nbClipperProjectId: selection.projectId || "",
 		nbClipperFolderName: selection.folderName,
-		nbClipperSubfolderName: selection.subFolderName
+		nbClipperSubfolderName: selection.subFolderName,
+		nbClipperProjectId: selection.projectId
 	});
 	return { started: true };
 }

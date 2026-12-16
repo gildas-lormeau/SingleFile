@@ -24,7 +24,6 @@ const status = document.getElementById("status");
 let auth;
 let apiUrl;
 let savedSelection;
-let selectionWritePromise = Promise.resolve();
 
 loginForm.addEventListener("submit", login);
 saveForm.addEventListener("submit", savePage);
@@ -103,8 +102,7 @@ async function showSaveForm() {
 			["projectId", "name"],
 			"folders");
 		fillSelect(clientSelect, clients, "Select a client",
-			savedSelection && (savedSelection.projectId || savedSelection.folderName || savedSelection.client));
-		updateJobDetails();
+			savedSelection && (savedSelection.folderName || savedSelection.client));
 		setStatus("");
 		if (clientSelect.value) {
 			await loadItems(clientSelect.value, savedSelection &&
@@ -165,6 +163,7 @@ async function login(event) {
 async function clientChanged() {
 	updateJobDetails();
 	const client = clientSelect.value;
+	itemLoadVersion++;
 	saveButton.disabled = true;
 	hideCustomItemInput();
 	await persistSelection("");
@@ -176,13 +175,26 @@ async function clientChanged() {
 }
 
 async function loadItems(client, selectedItem) {
+	const loadVersion = ++itemLoadVersion;
+	const selectedClient = clientOptions.find(option => option.value == client);
+	saveButton.disabled = true;
+	hideCustomItemInput();
+	if (!selectedClient || !selectedClient.projectId) {
+		setSelectMessage(itemSelect, "Select a project first");
+		setStatus("Choose a job-specific client entry to load its allowance worksheet items.");
+		return;
+	}
+	console.info("[NB Clipper] Loading allowance worksheet items", { projectId: selectedClient.projectId }); // eslint-disable-line no-console
 	setSelectMessage(itemSelect, "Loading items...");
 	setStatus("Loading items...");
 	try {
-		const items = await fetchRoute("subfolders",
+		const route = `subfolders?projectId=${encodeURIComponent(selectedClient.projectId)}&folderName=${encodeURIComponent(selectedClient.name)}`;
+		const items = await fetchRoute(route,
 			["subFolderName", "displayName", "name"],
 			["subFolderName", "_id"],
 			"items");
+		if (loadVersion != itemLoadVersion) return;
+		console.info("[NB Clipper] Allowance worksheet items loaded", { projectId: selectedClient.projectId, itemCount: items.length }); // eslint-disable-line no-console
 		fillSelect(itemSelect, items, "Select an item", selectedItem);
 		itemSelect.add(new Option("Other", OTHER_ITEM_VALUE));
 		itemSelect.disabled = false;
@@ -193,20 +205,13 @@ async function loadItems(client, selectedItem) {
 				savedSelection.folderName == (clientSelect.selectedOptions[0]?.dataset.folderName || client));
 		if (!items.some(item => item.value == selectedItem) && (selectedItem || hasStoredOther)) {
 			itemSelect.value = OTHER_ITEM_VALUE;
-			// Preserve partially entered Other fields across popup reopenings.
-			// Older custom selections may have only one combined folder name.
-			if (hasStoredOther) {
-				customRoomInput.value = savedSelection.customRoom || "";
-				customItemInput.value = savedSelection.customItem || "";
-			} else {
-				const separator = selectedItem.indexOf(" - ");
-				customRoomInput.value = separator >= 0 ? selectedItem.slice(0, separator) : "";
-				customItemInput.value = separator >= 0 ? selectedItem.slice(separator + 3) : selectedItem;
-			}
+			customItemInput.value = selectedItem;
 		}
-		await itemChanged();
+		itemChanged();
 		setStatus("");
 	} catch (error) {
+		if (loadVersion != itemLoadVersion) return;
+		console.error("[NB Clipper] Could not load allowance worksheet items", { projectId: selectedClient.projectId, message: error.message }); // eslint-disable-line no-console
 		await handleRequestError(error, "Could not load items.");
 	}
 }
@@ -249,6 +254,7 @@ function normalizeOptions(values, labelKeys, valueKeys) {
 		const labelKey = labelKeys.find(key => value && value[key]);
 		const valueKey = valueKeys.find(key => value && value[key]);
 		return labelKey && valueKey ? {
+			...value,
 			label: String(value[labelKey]),
 			value: String(value[valueKey]),
 			folderName: value.name ? String(value.name) : "",
@@ -383,7 +389,9 @@ function hideCustomItemInput() {
 }
 
 function refreshSaveButton() {
-	saveButton.disabled = !clientSelect.value || !getItemName();
+	const itemName = itemSelect.value == OTHER_ITEM_VALUE ?
+		customItemInput.value.trim() : itemSelect.value;
+	saveButton.disabled = !clientSelect.value || !itemName;
 }
 
 async function savePage(event) {
@@ -391,19 +399,11 @@ async function savePage(event) {
 	setSavePending(true);
 	setStatus("Starting save...");
 	try {
-		const itemName = getItemName();
-		if (!itemName) {
-			throw new Error("Select an item, or enter both a room and item name for Other.");
-		}
-		const selectedClient = clientSelect.selectedOptions[0];
+		const itemName = itemSelect.value == OTHER_ITEM_VALUE ?
+			customItemInput.value.trim() : itemSelect.value;
 		const selection = {
-			projectId: selectedClient && selectedClient.dataset.projectId || "",
-			folderName: selectedClient && selectedClient.dataset.folderName || clientSelect.value,
-			subFolderName: itemName,
-			...(itemSelect.value == OTHER_ITEM_VALUE ? {
-				customRoom: customRoomInput.value.trim(),
-				customItem: customItemInput.value.trim()
-			} : {})
+			folderName: clientSelect.value,
+			subFolderName: itemName
 		};
 		await browser.storage.local.set({ nbClipperPopupSelection: selection });
 		const response = await browser.runtime.sendMessage({

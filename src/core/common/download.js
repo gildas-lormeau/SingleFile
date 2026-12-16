@@ -116,6 +116,7 @@ async function downloadPage(pageData, options) {
 		nbClipperProjectId: options.nbClipperProjectId,
 		nbClipperFolderName: options.nbClipperFolderName,
 		nbClipperSubfolderName: options.nbClipperSubfolderName,
+		nbClipperProjectId: options.nbClipperProjectId,
 		saveToRestFormApiUrl: options.saveToRestFormApiUrl,
 		saveToRestFormApiFileFieldName: options.saveToRestFormApiFileFieldName,
 		saveToRestFormApiUrlFieldName: options.saveToRestFormApiUrlFieldName,
