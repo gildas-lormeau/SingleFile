@@ -1794,7 +1794,7 @@
 		"description": "Confirmation displayed in the 'Proofs of existence' page before removing all the proofs"
 	},
 	"proofsFileMatch": {
-		"message": "The file is the one of the proof made on $1",
+		"message": "This file matches the proof made on $1",
 		"description": "Text displayed in the 'Proofs of existence' page when the checked file matches a proof, with the date of the proof"
 	},
 	"proofsFileNoMatch": {
