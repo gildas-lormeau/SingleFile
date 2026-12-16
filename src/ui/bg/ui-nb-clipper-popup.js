@@ -168,10 +168,11 @@ async function login(event) {
 async function clientChanged() {
 	updateJobDetails();
 	const client = clientSelect.value;
-	itemLoadVersion++;
+	const changeVersion = ++itemLoadVersion;
 	saveButton.disabled = true;
 	hideCustomItemInput();
 	await persistSelection("");
+	if (changeVersion !== itemLoadVersion || client !== clientSelect.value) return;
 	if (!client) {
 		setSelectMessage(itemSelect, "Select a client first");
 		return;
