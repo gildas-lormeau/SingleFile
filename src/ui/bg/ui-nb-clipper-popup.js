@@ -19,6 +19,8 @@ const status = document.getElementById("status");
 let auth;
 let apiUrl;
 let savedSelection;
+let clientOptions = [];
+let itemLoadVersion = 0;
 
 loginForm.addEventListener("submit", login);
 saveForm.addEventListener("submit", savePage);
@@ -59,11 +61,15 @@ async function showSaveForm() {
 	setSelectMessage(itemSelect, "Select a client first");
 	try {
 		const clients = await fetchRoute("save-locations",
-			["name"],
-			["name"],
+			["displayName", "name"],
+			["projectId", "name"],
 			"folders");
-		fillSelect(clientSelect, clients, "Select a client",
-			savedSelection && (savedSelection.folderName || savedSelection.client));
+		clientOptions = clients;
+		const previousFolder = savedSelection && (savedSelection.folderName || savedSelection.client);
+		const previousClients = clients.filter(client => client.name == previousFolder);
+		const previousProject = savedSelection && savedSelection.projectId ||
+			(previousClients.length == 1 ? previousClients[0].value : undefined);
+		fillSelect(clientSelect, clients, "Select a client", previousProject);
 		setStatus("");
 		if (clientSelect.value) {
 			await loadItems(clientSelect.value, savedSelection &&
@@ -120,6 +126,7 @@ async function login(event) {
 
 async function clientChanged() {
 	const client = clientSelect.value;
+	itemLoadVersion++;
 	saveButton.disabled = true;
 	hideCustomItemInput();
 	if (!client) {
@@ -130,13 +137,26 @@ async function clientChanged() {
 }
 
 async function loadItems(client, selectedItem) {
+	const loadVersion = ++itemLoadVersion;
+	const selectedClient = clientOptions.find(option => option.value == client);
+	saveButton.disabled = true;
+	hideCustomItemInput();
+	if (!selectedClient || !selectedClient.projectId) {
+		setSelectMessage(itemSelect, "Select a project first");
+		setStatus("Choose a job-specific client entry to load its allowance worksheet items.");
+		return;
+	}
+	console.info("[NB Clipper] Loading allowance worksheet items", { projectId: selectedClient.projectId }); // eslint-disable-line no-console
 	setSelectMessage(itemSelect, "Loading items...");
 	setStatus("Loading items...");
 	try {
-		const items = await fetchRoute("subfolders",
+		const route = `subfolders?projectId=${encodeURIComponent(selectedClient.projectId)}&folderName=${encodeURIComponent(selectedClient.name)}`;
+		const items = await fetchRoute(route,
 			["subFolderName", "displayName", "name"],
 			["subFolderName", "_id"],
 			"items");
+		if (loadVersion != itemLoadVersion) return;
+		console.info("[NB Clipper] Allowance worksheet items loaded", { projectId: selectedClient.projectId, itemCount: items.length }); // eslint-disable-line no-console
 		fillSelect(itemSelect, items, "Select an item", selectedItem);
 		itemSelect.add(new Option("Other", OTHER_ITEM_VALUE));
 		itemSelect.disabled = false;
@@ -145,8 +165,10 @@ async function loadItems(client, selectedItem) {
 			customItemInput.value = selectedItem;
 		}
 		itemChanged();
-		setStatus("");
+		setStatus(items.length ? "" : "No saved allowance worksheet items for this project. Add items to its worksheet or choose Other.");
 	} catch (error) {
+		if (loadVersion != itemLoadVersion) return;
+		console.error("[NB Clipper] Could not load allowance worksheet items", { projectId: selectedClient.projectId, message: error.message }); // eslint-disable-line no-console
 		await handleRequestError(error, "Could not load items.");
 	}
 }
@@ -189,6 +211,7 @@ function normalizeOptions(values, labelKeys, valueKeys) {
 		const labelKey = labelKeys.find(key => value && value[key]);
 		const valueKey = valueKeys.find(key => value && value[key]);
 		return labelKey && valueKey ? {
+			...value,
 			label: String(value[labelKey]),
 			value: String(value[valueKey])
 		} : null;
@@ -232,7 +255,7 @@ function hideCustomItemInput() {
 function refreshSaveButton() {
 	const itemName = itemSelect.value == OTHER_ITEM_VALUE ?
 		customItemInput.value.trim() : itemSelect.value;
-	saveButton.disabled = !clientSelect.value || !itemName;
+	saveButton.disabled = !clientSelect.value || itemSelect.disabled || !itemName;
 }
 
 async function savePage(event) {
@@ -242,8 +265,13 @@ async function savePage(event) {
 	try {
 		const itemName = itemSelect.value == OTHER_ITEM_VALUE ?
 			customItemInput.value.trim() : itemSelect.value;
+		const selectedClient = clientOptions.find(option => option.value == clientSelect.value);
+		if (!selectedClient || !selectedClient.projectId || !itemName) {
+			throw new Error("Select both a project and an item.");
+		}
 		const selection = {
-			folderName: clientSelect.value,
+			projectId: selectedClient.projectId,
+			folderName: selectedClient.name,
 			subFolderName: itemName
 		};
 		await browser.storage.local.set({ nbClipperPopupSelection: selection });

@@ -189,7 +189,8 @@ async function saveFromPopup(selection) {
 	await business.saveTabs([tab], {
 		saveWithNormandyBackend: true,
 		nbClipperFolderName: selection.folderName,
-		nbClipperSubfolderName: selection.subFolderName
+		nbClipperSubfolderName: selection.subFolderName,
+		nbClipperProjectId: selection.projectId
 	});
 	return { started: true };
 }
