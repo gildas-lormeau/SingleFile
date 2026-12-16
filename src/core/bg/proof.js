@@ -21,7 +21,7 @@
  *   Source.
  */
 
-/* global browser, Blob, URL */
+/* global browser, fetch, Blob, URL */
 
 import { createProof, upgradeProof, DEFAULT_CALENDAR_WHITELIST, PROOF_FILENAME_SUFFIX } from "single-file-core/core/opentimestamps.js";
 import * as woleet from "./../../lib/woleet/woleet.js";
@@ -38,7 +38,12 @@ const HEX_BYTE_REGEXP = /[\da-f]{2}/gi;
 const HEX_RADIX = 16;
 const REQUESTED_PATH_SEPARATOR = "/";
 const ATTESTATION_TYPE_BITCOIN = "bitcoin";
-const MIN_AGE_AUTOMATIC_UPGRADE = 60 * 60 * 1000;
+const HOUR = 60 * 60 * 1000;
+const DAY = 24 * HOUR;
+const MIN_AGE_AUTOMATIC_UPGRADE = HOUR;
+const MAX_SERVER_FAILURES = 3;
+const NOT_FOUND_STATUS = 404;
+const HTTP_STATUS_MESSAGE = "HTTP status ";
 
 export {
 	onMessage,
@@ -111,25 +116,60 @@ async function add(hash, options, pageDownload) {
 
 async function upgrade(all) {
 	const failures = new Set();
-	const maxDate = all ? Infinity : Date.now() - MIN_AGE_AUTOMATIC_UPGRADE;
+	const checkDate = Date.now();
+	const fetchResource = getServerFetch(new Map());
 	for (const storedProof of await proofsStore.getProofs()) {
-		if (!storedProof.complete && storedProof.date <= maxDate) {
+		if (!storedProof.complete && (all || isCheckDue(storedProof, checkDate))) {
+			const properties = { lastCheckDate: checkDate };
 			try {
 				const { proof, changed, complete, attestations, failures: proofFailures } = await upgradeProof(storedProof.proof, {
 					calendarWhitelist: DEFAULT_CALENDAR_WHITELIST.concat(storedProof.calendarUrls || []),
-					fetchOptions: FETCH_OPTIONS
+					fetchOptions: FETCH_OPTIONS,
+					fetch: fetchResource
 				});
 				if (changed) {
 					const blockAttestation = attestations.find(attestation => attestation.type == ATTESTATION_TYPE_BITCOIN);
-					await proofsStore.update(storedProof.id, { proof, complete, height: blockAttestation && blockAttestation.height });
+					Object.assign(properties, { proof, complete, height: blockAttestation && blockAttestation.height });
 				}
 				proofFailures.forEach(({ url, message }) => failures.add(url + " (" + message + ")"));
 			} catch (error) {
 				failures.add(error.message || String(error));
 			}
+			await proofsStore.update(storedProof.id, properties);
 		}
 	}
 	return { failures: Array.from(failures) };
+}
+
+function isCheckDue({ date, lastCheckDate }, checkDate) {
+	const age = checkDate - date;
+	if (age < MIN_AGE_AUTOMATIC_UPGRADE) {
+		return false;
+	}
+	return !lastCheckDate || checkDate - lastCheckDate >= (age < DAY ? HOUR : DAY);
+}
+
+function getServerFetch(serverFailures) {
+	return async (url, options) => {
+		const { origin } = new URL(url);
+		const serverFailure = serverFailures.get(origin) || { count: 0 };
+		serverFailures.set(origin, serverFailure);
+		if (serverFailure.count >= MAX_SERVER_FAILURES) {
+			throw serverFailure.error;
+		}
+		try {
+			const response = await fetch(url, options);
+			if (!response.ok && response.status != NOT_FOUND_STATUS) {
+				serverFailure.count++;
+				serverFailure.error = new Error(HTTP_STATUS_MESSAGE + response.status);
+			}
+			return response;
+		} catch (error) {
+			serverFailure.count++;
+			serverFailure.error = error;
+			throw error;
+		}
+	};
 }
 
 async function downloadProof(proof, options, pageDownload) {

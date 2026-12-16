@@ -1019,8 +1019,9 @@
 							</li>
 							<li> <strong>What is the page "Proofs of existence"?</strong><br> This page lists the
 								proofs kept by SingleFile. When it is opened, it asks the servers to complete the
-								pending proofs made more than one hour earlier, and the button "Check now" asks for
-								all the pending proofs. It lets you download a proof, export all the proofs in a ZIP file, and
+								pending proofs made more than one hour earlier, at most once per hour for a proof
+								of the last day and once per day for an older one. The button "Check now" asks for
+								all the pending proofs. A server that fails three times is not asked again during the same check. It lets you download a proof, export all the proofs in a ZIP file, and
 								find the proof of a saved page by choosing its file. To open it, choose the entry "View
 								the proofs of existence..." in the menus of SingleFile. This entry is displayed when a
 								profile adds proofs with OpenTimestamps, or when SingleFile keeps a proof. If you
