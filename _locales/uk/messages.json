@@ -160,7 +160,7 @@
 		"description": "Menu entry: 'View the archive in progress...'"
 	},
 	"menuViewProofs": {
-		"message": "View the proofs of existence...",
+		"message": "Перегляд доказів існування...",
 		"description": "Menu entry: 'View the proofs of existence...'"
 	},
 	"menuBatchSaveUrls": {
@@ -950,15 +950,15 @@
 		"description": "Popup text displayed wen enabling the option 'add proof of existence'"
 	},
 	"optionsAddProofOpenTimestampsConfirm": {
-		"message": "Confirm you allow SingleFile to send to the OpenTimestamps calendar servers a hash derived from each page you are going to save, and to save a proof file (.ots) next to the page. You can find more information about this feature in the help page or by clicking on the question mark next to the option.",
+		"message": "Підтвердьте, що ви дозволяєте SingleFile надсилати на сервери-календарі OpenTimestamps хеш, отриманий з кожної сторінки, яку ви збираєтеся зберегти, і зберігати файл доказу (.ots) поруч зі сторінкою. Ви можете знайти більше інформації про цю функцію на сторінці довідки або натиснувши на знак питання поруч із опцією.",
 		"description": "Popup text displayed when enabling the option 'add proof of existence' with the proof method 'OpenTimestamps'"
 	},
 	"optionProofMethod": {
-		"message": "proof method",
+		"message": "метод доказу",
 		"description": "Options page label: 'proof method'"
 	},
 	"proofFileNotSavedError": {
-		"message": "The proof file cannot be saved with this destination",
+		"message": "Файл доказу неможливо зберегти з цим місцем призначення",
 		"description": "Error message displayed when the proof file (.ots) cannot be saved next to the page"
 	},
 	"optionWoleetKey": {
@@ -1750,59 +1750,59 @@
 		"description": "Text displayed in the 'Archive in progress' page with the number of pages that could not be saved"
 	},
 	"proofsTitle": {
-		"message": "Proofs of existence",
+		"message": "Докази існування",
 		"description": "Title of the 'Proofs of existence' page"
 	},
 	"proofsNoProofs": {
-		"message": "No proofs",
+		"message": "Немає доказів",
 		"description": "Text displayed in the 'Proofs of existence' page when it lists no proof"
 	},
 	"proofsStatePending": {
-		"message": "pending",
+		"message": "очікує",
 		"description": "State displayed in the 'Proofs of existence' page for a proof that is not in a Bitcoin block yet"
 	},
 	"proofsStateComplete": {
-		"message": "complete (Bitcoin block $1)",
+		"message": "завершено (блок Bitcoin $1)",
 		"description": "State displayed in the 'Proofs of existence' page for a proof that is in a Bitcoin block, with the height of the block"
 	},
 	"proofsDownloadButton": {
-		"message": "Download the proof",
+		"message": "Завантажити доказ",
 		"description": "Tooltip of the button downloading a proof in the 'Proofs of existence' page"
 	},
 	"proofsRemoveButton": {
-		"message": "Remove",
+		"message": "Видалити",
 		"description": "Tooltip of the button removing a proof in the 'Proofs of existence' page"
 	},
 	"proofsCheckFileButton": {
-		"message": "Check a file...",
+		"message": "Перевірити файл...",
 		"description": "Button label in the 'Proofs of existence' page: 'Check a file...'"
 	},
 	"proofsCheckButton": {
-		"message": "Check now",
+		"message": "Перевірити зараз",
 		"description": "Button label in the 'Proofs of existence' page: 'Check now'"
 	},
 	"proofsExportButton": {
-		"message": "Export all",
+		"message": "Експортувати всі",
 		"description": "Button label in the 'Proofs of existence' page: 'Export all'"
 	},
 	"proofsRemoveAllButton": {
-		"message": "Remove all",
+		"message": "Видалити всі",
 		"description": "Button label in the 'Proofs of existence' page: 'Remove all'"
 	},
 	"proofsRemoveAllConfirm": {
-		"message": "Remove all the proofs? A proof that was not saved as a file will be lost.",
+		"message": "Видалити всі докази? Доказ, який не було збережено як файл, буде втрачено.",
 		"description": "Confirmation displayed in the 'Proofs of existence' page before removing all the proofs"
 	},
 	"proofsFileMatch": {
-		"message": "The file is the one of the proof made on $1",
+		"message": "Файл відповідає доказу, створеному $1",
 		"description": "Text displayed in the 'Proofs of existence' page when the checked file matches a proof, with the date of the proof"
 	},
 	"proofsFileNoMatch": {
-		"message": "No proof matches this file",
+		"message": "Жоден доказ не відповідає цьому файлу",
 		"description": "Text displayed in the 'Proofs of existence' page when the checked file matches no proof"
 	},
 	"proofsCheckFailures": {
-		"message": "Some servers could not be asked: $1",
+		"message": "Не вдалося опитати деякі сервери: $1",
 		"description": "Text displayed in the 'Proofs of existence' page with the servers that failed"
 	}
 }

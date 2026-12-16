@@ -160,7 +160,7 @@
 		"description": "Menu entry: 'View the archive in progress...'"
 	},
 	"menuViewProofs": {
-		"message": "View the proofs of existence...",
+		"message": "عرض إثباتات الوجود...",
 		"description": "Menu entry: 'View the proofs of existence...'"
 	},
 	"menuBatchSaveUrls": {
@@ -950,15 +950,15 @@
 		"description": "Popup text displayed wen enabling the option 'add proof of existence'"
 	},
 	"optionsAddProofOpenTimestampsConfirm": {
-		"message": "Confirm you allow SingleFile to send to the OpenTimestamps calendar servers a hash derived from each page you are going to save, and to save a proof file (.ots) next to the page. You can find more information about this feature in the help page or by clicking on the question mark next to the option.",
+		"message": "أكّد سماحك لـ SingleFile بإرسال بصمة مشتقة من كل صفحة تنوي حفظها إلى خوادم تقويم OpenTimestamps، وبحفظ ملف إثبات (.ots) بجانب الصفحة. يمكنك العثور على مزيد من المعلومات حول هذه الميزة في صفحة المساعدة أو بالنقر على علامة الاستفهام بجانب الخيار.",
 		"description": "Popup text displayed when enabling the option 'add proof of existence' with the proof method 'OpenTimestamps'"
 	},
 	"optionProofMethod": {
-		"message": "proof method",
+		"message": "طريقة الإثبات",
 		"description": "Options page label: 'proof method'"
 	},
 	"proofFileNotSavedError": {
-		"message": "The proof file cannot be saved with this destination",
+		"message": "لا يمكن حفظ ملف الإثبات مع هذه الوجهة",
 		"description": "Error message displayed when the proof file (.ots) cannot be saved next to the page"
 	},
 	"optionWoleetKey": {
@@ -1750,59 +1750,59 @@
 		"description": "Text displayed in the 'Archive in progress' page with the number of pages that could not be saved"
 	},
 	"proofsTitle": {
-		"message": "Proofs of existence",
+		"message": "إثباتات الوجود",
 		"description": "Title of the 'Proofs of existence' page"
 	},
 	"proofsNoProofs": {
-		"message": "No proofs",
+		"message": "لا توجد إثباتات",
 		"description": "Text displayed in the 'Proofs of existence' page when it lists no proof"
 	},
 	"proofsStatePending": {
-		"message": "pending",
+		"message": "معلّق",
 		"description": "State displayed in the 'Proofs of existence' page for a proof that is not in a Bitcoin block yet"
 	},
 	"proofsStateComplete": {
-		"message": "complete (Bitcoin block $1)",
+		"message": "مكتمل (كتلة بيتكوين $1)",
 		"description": "State displayed in the 'Proofs of existence' page for a proof that is in a Bitcoin block, with the height of the block"
 	},
 	"proofsDownloadButton": {
-		"message": "Download the proof",
+		"message": "تنزيل الإثبات",
 		"description": "Tooltip of the button downloading a proof in the 'Proofs of existence' page"
 	},
 	"proofsRemoveButton": {
-		"message": "Remove",
+		"message": "إزالة",
 		"description": "Tooltip of the button removing a proof in the 'Proofs of existence' page"
 	},
 	"proofsCheckFileButton": {
-		"message": "Check a file...",
+		"message": "التحقق من ملف...",
 		"description": "Button label in the 'Proofs of existence' page: 'Check a file...'"
 	},
 	"proofsCheckButton": {
-		"message": "Check now",
+		"message": "التحقق الآن",
 		"description": "Button label in the 'Proofs of existence' page: 'Check now'"
 	},
 	"proofsExportButton": {
-		"message": "Export all",
+		"message": "تصدير الكل",
 		"description": "Button label in the 'Proofs of existence' page: 'Export all'"
 	},
 	"proofsRemoveAllButton": {
-		"message": "Remove all",
+		"message": "إزالة الكل",
 		"description": "Button label in the 'Proofs of existence' page: 'Remove all'"
 	},
 	"proofsRemoveAllConfirm": {
-		"message": "Remove all the proofs? A proof that was not saved as a file will be lost.",
+		"message": "هل تريد إزالة جميع الإثباتات؟ سيُفقد أي إثبات لم يُحفظ كملف.",
 		"description": "Confirmation displayed in the 'Proofs of existence' page before removing all the proofs"
 	},
 	"proofsFileMatch": {
-		"message": "The file is the one of the proof made on $1",
+		"message": "الملف يطابق الإثبات المُنشأ في $1",
 		"description": "Text displayed in the 'Proofs of existence' page when the checked file matches a proof, with the date of the proof"
 	},
 	"proofsFileNoMatch": {
-		"message": "No proof matches this file",
+		"message": "لا يوجد إثبات يطابق هذا الملف",
 		"description": "Text displayed in the 'Proofs of existence' page when the checked file matches no proof"
 	},
 	"proofsCheckFailures": {
-		"message": "Some servers could not be asked: $1",
+		"message": "تعذّر الاتصال ببعض الخوادم: $1",
 		"description": "Text displayed in the 'Proofs of existence' page with the servers that failed"
 	}
 }

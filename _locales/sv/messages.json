@@ -160,7 +160,7 @@
 		"description": "Menu entry: 'View the archive in progress...'"
 	},
 	"menuViewProofs": {
-		"message": "View the proofs of existence...",
+		"message": "Visa existensbevisen…",
 		"description": "Menu entry: 'View the proofs of existence...'"
 	},
 	"menuBatchSaveUrls": {
@@ -950,15 +950,15 @@
 		"description": "Popup text displayed wen enabling the option 'add proof of existence'"
 	},
 	"optionsAddProofOpenTimestampsConfirm": {
-		"message": "Confirm you allow SingleFile to send to the OpenTimestamps calendar servers a hash derived from each page you are going to save, and to save a proof file (.ots) next to the page. You can find more information about this feature in the help page or by clicking on the question mark next to the option.",
+		"message": "Bekräfta att SingleFile får skicka ett hashvärde som härletts från varje sida som du sparar till OpenTimestamps kalenderservrar, och spara en bevisfil (.ots) bredvid sidan. Mer information finns på hjälpsidan eller via frågetecknet bredvid alternativet.",
 		"description": "Popup text displayed when enabling the option 'add proof of existence' with the proof method 'OpenTimestamps'"
 	},
 	"optionProofMethod": {
-		"message": "proof method",
+		"message": "bevismetod",
 		"description": "Options page label: 'proof method'"
 	},
 	"proofFileNotSavedError": {
-		"message": "The proof file cannot be saved with this destination",
+		"message": "Bevisfilen kan inte sparas med den här destinationen",
 		"description": "Error message displayed when the proof file (.ots) cannot be saved next to the page"
 	},
 	"optionWoleetKey": {
@@ -1750,59 +1750,59 @@
 		"description": "Text displayed in the 'Archive in progress' page with the number of pages that could not be saved"
 	},
 	"proofsTitle": {
-		"message": "Proofs of existence",
+		"message": "Existensbevis",
 		"description": "Title of the 'Proofs of existence' page"
 	},
 	"proofsNoProofs": {
-		"message": "No proofs",
+		"message": "Inga bevis",
 		"description": "Text displayed in the 'Proofs of existence' page when it lists no proof"
 	},
 	"proofsStatePending": {
-		"message": "pending",
+		"message": "väntar",
 		"description": "State displayed in the 'Proofs of existence' page for a proof that is not in a Bitcoin block yet"
 	},
 	"proofsStateComplete": {
-		"message": "complete (Bitcoin block $1)",
+		"message": "slutfört (Bitcoin-block $1)",
 		"description": "State displayed in the 'Proofs of existence' page for a proof that is in a Bitcoin block, with the height of the block"
 	},
 	"proofsDownloadButton": {
-		"message": "Download the proof",
+		"message": "Ladda ned beviset",
 		"description": "Tooltip of the button downloading a proof in the 'Proofs of existence' page"
 	},
 	"proofsRemoveButton": {
-		"message": "Remove",
+		"message": "Ta bort",
 		"description": "Tooltip of the button removing a proof in the 'Proofs of existence' page"
 	},
 	"proofsCheckFileButton": {
-		"message": "Check a file...",
+		"message": "Kontrollera en fil…",
 		"description": "Button label in the 'Proofs of existence' page: 'Check a file...'"
 	},
 	"proofsCheckButton": {
-		"message": "Check now",
+		"message": "Kontrollera nu",
 		"description": "Button label in the 'Proofs of existence' page: 'Check now'"
 	},
 	"proofsExportButton": {
-		"message": "Export all",
+		"message": "Exportera alla",
 		"description": "Button label in the 'Proofs of existence' page: 'Export all'"
 	},
 	"proofsRemoveAllButton": {
-		"message": "Remove all",
+		"message": "Ta bort alla",
 		"description": "Button label in the 'Proofs of existence' page: 'Remove all'"
 	},
 	"proofsRemoveAllConfirm": {
-		"message": "Remove all the proofs? A proof that was not saved as a file will be lost.",
+		"message": "Ta bort alla bevis? Ett bevis som inte har sparats som fil går förlorat.",
 		"description": "Confirmation displayed in the 'Proofs of existence' page before removing all the proofs"
 	},
 	"proofsFileMatch": {
-		"message": "The file is the one of the proof made on $1",
+		"message": "Filen hör till beviset som skapades $1",
 		"description": "Text displayed in the 'Proofs of existence' page when the checked file matches a proof, with the date of the proof"
 	},
 	"proofsFileNoMatch": {
-		"message": "No proof matches this file",
+		"message": "Inget bevis matchar den här filen",
 		"description": "Text displayed in the 'Proofs of existence' page when the checked file matches no proof"
 	},
 	"proofsCheckFailures": {
-		"message": "Some servers could not be asked: $1",
+		"message": "Vissa servrar kunde inte nås: $1",
 		"description": "Text displayed in the 'Proofs of existence' page with the servers that failed"
 	}
 }
