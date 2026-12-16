@@ -32,6 +32,7 @@ export {
 	add,
 	getProofs,
 	get,
+	count,
 	update,
 	remove,
 	clear
@@ -63,6 +64,13 @@ async function getProofs() {
 function get(id) {
 	return runTransaction("readonly", (store, resolve) => {
 		const request = store.get(id);
+		request.onsuccess = () => resolve(request.result);
+	});
+}
+
+function count() {
+	return runTransaction("readonly", (store, resolve) => {
+		const request = store.count();
 		request.onsuccess = () => resolve(request.result);
 	});
 }

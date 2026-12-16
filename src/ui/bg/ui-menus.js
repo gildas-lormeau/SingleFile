@@ -26,6 +26,7 @@
 import * as config from "./../../core/bg/config.js";
 import { queryTabs } from "./../../core/bg/tabs-util.js";
 import * as tabsData from "./../../core/bg/tabs-data.js";
+import * as proofsStore from "./../../core/bg/proofs-store.js";
 
 import { refreshAutoSaveTabs } from "./../../core/bg/autosave-util.js";
 import * as button from "./ui-button.js";
@@ -54,6 +55,8 @@ const MENU_CREATE_DOMAIN_RULE_MESSAGE = browser.i18n.getMessage("menuCreateDomai
 const MENU_UPDATE_RULE_MESSAGE = browser.i18n.getMessage("menuUpdateRule");
 const PROFILE_DEFAULT_SETTINGS_MESSAGE = browser.i18n.getMessage("profileDefaultSettings");
 const REFRESH_MENUS_DELAY = 1000;
+const PROOFS_ACTION = "view-proofs";
+const PROOF_METHOD_OPENTIMESTAMPS = "opentimestamps";
 
 const menusCheckedState = new Map();
 const menusTitleState = new Map();
@@ -71,6 +74,7 @@ export {
 	refreshTab as onTabActivated,
 	refreshTab as onInit,
 	createMenus as refreshTab,
+	refreshMenus,
 	init
 };
 
@@ -119,7 +123,8 @@ async function buildMenus(tab) {
 			profiles,
 			profileNames: Object.keys(profiles),
 			allTabsData,
-			rule: tab && tab.url ? await config.getRule(tab.url, true) : undefined
+			rule: tab && tab.url ? await config.getRule(tab.url, true) : undefined,
+			proofsEntryDisplayed: await isProofsEntryDisplayed(profiles)
 		};
 		if (options.contextMenuEnabled) {
 			createEntries("page", layout.page, state);
@@ -135,6 +140,18 @@ async function buildMenus(tab) {
 	if (pendingRefresh) {
 		pendingRefresh = false;
 		(await browser.tabs.query({})).forEach(async tab => await refreshTab(tab));
+	}
+}
+
+async function isProofsEntryDisplayed(profiles) {
+	if (Object.values(profiles).some(profile => profile.addProof && profile.proofMethod == PROOF_METHOD_OPENTIMESTAMPS)) {
+		return true;
+	}
+	try {
+		return Boolean(await proofsStore.count());
+		// eslint-disable-next-line no-unused-vars
+	} catch (error) {
+		return false;
 	}
 }
 
@@ -156,6 +173,9 @@ function isRenderable(surface, entry, state) {
 	const definition = ACTIONS[entry.action];
 	if (!definition || (definition.surfaces && !definition.surfaces.includes(surface)) || !isActionSupported(entry.action) || !getContexts(surface, entry).length) {
 		return false;
+	}
+	if (entry.action == PROOFS_ACTION) {
+		return state.proofsEntryDisplayed;
 	}
 	if (definition.dynamic && definition.dynamic != "radio-autosave") {
 		return state.profileNames.length > 1;

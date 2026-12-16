@@ -81,7 +81,8 @@ function getDefaultLayout() {
 		createEntry("auto-save"),
 		createEntry("separator"),
 		createEntry("batch-save-urls"),
-		createEntry("view-pendings")
+		createEntry("view-pendings"),
+		createEntry("view-proofs")
 	];
 	const buttonLayout = () => [
 		createEntry("save-page"),
@@ -111,7 +112,8 @@ function getDefaultLayout() {
 			createEntry("auto-save"),
 			createEntry("separator"),
 			createEntry("batch-save-urls"),
-			createEntry("view-pendings")
+			createEntry("view-pendings"),
+			createEntry("view-proofs")
 		],
 		button: buttonLayout(),
 		tab: buttonLayout()

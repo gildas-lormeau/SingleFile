@@ -29,6 +29,7 @@ import { sendMessage } from "./../../core/bg/tabs-util.js";
 export {
 	onMessage,
 	refreshTab,
+	refreshMenus,
 	onForbiddenDomain,
 	onStart,
 	onError,
@@ -58,6 +59,10 @@ function onMessage(message, sender) {
 
 async function refreshTab(tab) {
 	return Promise.all([menus.refreshTab(tab), button.refreshTab(tab)]);
+}
+
+function refreshMenus() {
+	return menus.refreshMenus();
 }
 
 function onForbiddenDomain(tab) {
