@@ -10,52 +10,89 @@ const passwordInput = document.getElementById("passwordInput");
 const loginButton = document.getElementById("loginButton");
 const saveForm = document.getElementById("saveForm");
 const clientSelect = document.getElementById("clientSelect");
+const clientJobDetails = document.getElementById("clientJobDetails");
 const itemSelect = document.getElementById("itemSelect");
 const customItemFields = document.getElementById("customItemFields");
+const customRoomInput = document.getElementById("customRoomInput");
 const customItemInput = document.getElementById("customItemInput");
 const saveButton = document.getElementById("saveButton");
+const signedInActions = document.getElementById("signedInActions");
+const settingsButton = document.getElementById("settingsButton");
+const logoutButton = document.getElementById("logoutButton");
 const status = document.getElementById("status");
 
 let auth;
 let apiUrl;
 let savedSelection;
-let clientOptions = [];
-let itemLoadVersion = 0;
 
 loginForm.addEventListener("submit", login);
 saveForm.addEventListener("submit", savePage);
 clientSelect.addEventListener("change", clientChanged);
 itemSelect.addEventListener("change", itemChanged);
-customItemInput.addEventListener("input", refreshSaveButton);
+customRoomInput.addEventListener("input", customItemChanged);
+customItemInput.addEventListener("input", customItemChanged);
+settingsButton.addEventListener("click", openSettings);
+logoutButton.addEventListener("click", logout);
 
 initialize();
 
 async function initialize() {
 	apiUrl = NORMANDY_BACKEND_URL;
-	const stored = await browser.storage.local.get(["nbClipperAuth", "nbClipperPopupSelection"]);
+	const stored = await browser.storage.local.get(["nbClipperAuth", "nbClipperPopupSelection", "nbClipperLastUsername"]);
 	auth = stored.nbClipperAuth;
 	savedSelection = stored.nbClipperPopupSelection;
+	if (stored.nbClipperLastUsername) {
+		usernameInput.value = stored.nbClipperLastUsername;
+	}
 	if (auth && isCurrentJwt(auth.token)) {
 		await showSaveForm();
 	} else {
 		if (auth) {
+			const lastUsername = auth.username || auth.email;
+			if (lastUsername) {
+				await browser.storage.local.set({ nbClipperLastUsername: lastUsername });
+				usernameInput.value = lastUsername;
+			}
 			await browser.storage.local.remove("nbClipperAuth");
 		}
 		showLoginForm();
 	}
 }
 
+async function openSettings() {
+	await browser.runtime.openOptionsPage();
+	window.close();
+}
+
+async function logout() {
+	await browser.storage.local.remove([
+		"nbClipperAuth",
+		"nbClipperSaveLocation",
+		"nbClipperPopupSelection"
+	]);
+	auth = null;
+	savedSelection = null;
+	passwordInput.value = "";
+	showLoginForm("Logged out. Log in with your Normandy account.");
+}
+
 function showLoginForm(message) {
 	auth = null;
 	saveForm.hidden = true;
+	signedInActions.hidden = true;
 	loginForm.hidden = false;
 	setStatus(message || "Log in with your Normandy account.");
-	usernameInput.focus();
+	if (!usernameInput.value) {
+		usernameInput.focus();
+	} else {
+		passwordInput.focus();
+	}
 }
 
 async function showSaveForm() {
 	loginForm.hidden = true;
 	saveForm.hidden = false;
+	signedInActions.hidden = false;
 	setStatus("Loading clients...");
 	setSelectMessage(clientSelect, "Loading clients...");
 	setSelectMessage(itemSelect, "Select a client first");
@@ -64,12 +101,8 @@ async function showSaveForm() {
 			["displayName", "name"],
 			["projectId", "name"],
 			"folders");
-		clientOptions = clients;
-		const previousFolder = savedSelection && (savedSelection.folderName || savedSelection.client);
-		const previousClients = clients.filter(client => client.name == previousFolder);
-		const previousProject = savedSelection && savedSelection.projectId ||
-			(previousClients.length == 1 ? previousClients[0].value : undefined);
-		fillSelect(clientSelect, clients, "Select a client", previousProject);
+		fillSelect(clientSelect, clients, "Select a client",
+			savedSelection && (savedSelection.folderName || savedSelection.client));
 		setStatus("");
 		if (clientSelect.value) {
 			await loadItems(clientSelect.value, savedSelection &&
@@ -114,7 +147,10 @@ async function login(event) {
 			await browser.storage.local.remove(["nbClipperSaveLocation", "nbClipperPopupSelection"]);
 			savedSelection = null;
 		}
-		await browser.storage.local.set({ nbClipperAuth: auth });
+		await browser.storage.local.set({
+			nbClipperAuth: auth,
+			nbClipperLastUsername: auth.username || auth.email || username
+		});
 		passwordInput.value = "";
 		await showSaveForm();
 	} catch (error) {
@@ -125,10 +161,12 @@ async function login(event) {
 }
 
 async function clientChanged() {
+	updateJobDetails();
 	const client = clientSelect.value;
 	itemLoadVersion++;
 	saveButton.disabled = true;
 	hideCustomItemInput();
+	await persistSelection("");
 	if (!client) {
 		setSelectMessage(itemSelect, "Select a client first");
 		return;
@@ -160,12 +198,17 @@ async function loadItems(client, selectedItem) {
 		fillSelect(itemSelect, items, "Select an item", selectedItem);
 		itemSelect.add(new Option("Other", OTHER_ITEM_VALUE));
 		itemSelect.disabled = false;
-		if (selectedItem && !items.some(item => item.value == selectedItem)) {
+		const hasStoredOther = savedSelection &&
+			(savedSelection.customRoom !== undefined || savedSelection.customItem !== undefined) &&
+			savedSelection.subFolderName == (selectedItem || "") &&
+			(savedSelection.projectId ? savedSelection.projectId == client :
+				savedSelection.folderName == (clientSelect.selectedOptions[0]?.dataset.folderName || client));
+		if (!items.some(item => item.value == selectedItem) && (selectedItem || hasStoredOther)) {
 			itemSelect.value = OTHER_ITEM_VALUE;
 			customItemInput.value = selectedItem;
 		}
 		itemChanged();
-		setStatus(items.length ? "" : "No saved allowance worksheet items for this project. Add items to its worksheet or choose Other.");
+		setStatus("");
 	} catch (error) {
 		if (loadVersion != itemLoadVersion) return;
 		console.error("[NB Clipper] Could not load allowance worksheet items", { projectId: selectedClient.projectId, message: error.message }); // eslint-disable-line no-console
@@ -213,7 +256,12 @@ function normalizeOptions(values, labelKeys, valueKeys) {
 		return labelKey && valueKey ? {
 			...value,
 			label: String(value[labelKey]),
-			value: String(value[valueKey])
+			value: String(value[valueKey]),
+			folderName: value.name ? String(value.name) : "",
+			projectId: value.projectId ? String(value.projectId) : "",
+			customerId: value.customerId ? String(value.customerId) : "",
+			jobNumber: value.jobNumber == null ? "" : String(value.jobNumber),
+			jobDetails: value.jobDetails ? String(value.jobDetails) : ""
 		} : null;
 	}).filter(Boolean);
 }
@@ -221,12 +269,48 @@ function normalizeOptions(values, labelKeys, valueKeys) {
 function fillSelect(select, options, placeholder, selectedValue) {
 	select.replaceChildren(new Option(placeholder, ""));
 	for (const option of options) {
-		select.add(new Option(option.label, option.value));
+		const optionElement = new Option(option.label, option.value);
+		optionElement.title = option.label;
+		if (option.jobDetails) optionElement.dataset.jobDetails = option.jobDetails;
+		if (option.folderName) {
+			optionElement.dataset.folderName = option.folderName;
+		}
+		if (option.projectId) {
+			optionElement.dataset.projectId = option.projectId;
+		}
+		if (option.customerId) {
+			optionElement.dataset.customerId = option.customerId;
+		}
+		if (option.jobNumber) {
+			optionElement.dataset.jobNumber = option.jobNumber;
+		}
+		select.add(optionElement);
 	}
 	select.disabled = !options.length;
-	if (options.some(option => option.value == selectedValue)) {
-		select.value = selectedValue;
+
+	// Prefer an exact project/value match. Older saved clipper selections only
+	// stored the SharePoint folder name; do not silently choose the first match
+	// when that folder now represents more than one project/job.
+	const exactSelectedOption = options.find(option =>
+		option.value == selectedValue
+	);
+	const folderMatches = options.filter(option =>
+		option.folderName == selectedValue
+	);
+	const selectedOption = exactSelectedOption ||
+		(folderMatches.length == 1 ? folderMatches[0] : null);
+
+	if (selectedOption) {
+		select.value = selectedOption.value;
 	}
+}
+
+function updateJobDetails() {
+	const selected = clientSelect.selectedOptions[0];
+	const details = selected && selected.dataset.jobDetails || "";
+	clientJobDetails.textContent = details;
+	clientJobDetails.hidden = !details;
+	clientSelect.title = selected && selected.value ? selected.textContent : "";
 }
 
 function setSelectMessage(select, message) {
@@ -234,20 +318,72 @@ function setSelectMessage(select, message) {
 	select.disabled = true;
 }
 
-function itemChanged() {
+async function itemChanged() {
 	const customItemSelected = itemSelect.value == OTHER_ITEM_VALUE;
 	customItemFields.hidden = !customItemSelected;
+	customRoomInput.required = customItemSelected;
 	customItemInput.required = customItemSelected;
 	if (customItemSelected) {
-		customItemInput.focus();
+		if (!customRoomInput.value) {
+			customRoomInput.focus();
+		} else {
+			customItemInput.focus();
+		}
 	} else {
+		customRoomInput.value = "";
 		customItemInput.value = "";
 	}
 	refreshSaveButton();
+	await persistSelection();
+}
+
+async function customItemChanged() {
+	refreshSaveButton();
+	await persistSelection();
+}
+
+function getOtherItemName() {
+	const room = customRoomInput.value.trim();
+	const item = customItemInput.value.trim();
+	return room && item ? `${room} - ${item}` : "";
+}
+
+function getItemName() {
+	return itemSelect.value == OTHER_ITEM_VALUE ? getOtherItemName() : (itemSelect.value || "");
+}
+
+async function persistSelection(itemNameOverride) {
+	if (!clientSelect.value) {
+		savedSelection = null;
+		selectionWritePromise = selectionWritePromise.then(() =>
+			browser.storage.local.remove("nbClipperPopupSelection")
+		);
+		await selectionWritePromise;
+		return;
+	}
+	const selectedClient = clientSelect.selectedOptions[0];
+	const itemName = itemNameOverride !== undefined ? itemNameOverride : getItemName();
+	const isOther = itemSelect.value == OTHER_ITEM_VALUE;
+	const selection = {
+		projectId: selectedClient && selectedClient.dataset.projectId || "",
+		folderName: selectedClient && selectedClient.dataset.folderName || clientSelect.value,
+		subFolderName: itemName,
+		...(isOther ? {
+			customRoom: customRoomInput.value.trim(),
+			customItem: customItemInput.value.trim()
+		} : {})
+	};
+	savedSelection = selection;
+	selectionWritePromise = selectionWritePromise.then(() =>
+		browser.storage.local.set({ nbClipperPopupSelection: selection })
+	);
+	await selectionWritePromise;
 }
 
 function hideCustomItemInput() {
 	customItemFields.hidden = true;
+	customRoomInput.required = false;
+	customRoomInput.value = "";
 	customItemInput.required = false;
 	customItemInput.value = "";
 }
@@ -255,7 +391,7 @@ function hideCustomItemInput() {
 function refreshSaveButton() {
 	const itemName = itemSelect.value == OTHER_ITEM_VALUE ?
 		customItemInput.value.trim() : itemSelect.value;
-	saveButton.disabled = !clientSelect.value || itemSelect.disabled || !itemName;
+	saveButton.disabled = !clientSelect.value || !itemName;
 }
 
 async function savePage(event) {
@@ -265,13 +401,8 @@ async function savePage(event) {
 	try {
 		const itemName = itemSelect.value == OTHER_ITEM_VALUE ?
 			customItemInput.value.trim() : itemSelect.value;
-		const selectedClient = clientOptions.find(option => option.value == clientSelect.value);
-		if (!selectedClient || !selectedClient.projectId || !itemName) {
-			throw new Error("Select both a project and an item.");
-		}
 		const selection = {
-			projectId: selectedClient.projectId,
-			folderName: selectedClient.name,
+			folderName: clientSelect.value,
 			subFolderName: itemName
 		};
 		await browser.storage.local.set({ nbClipperPopupSelection: selection });
@@ -307,6 +438,7 @@ function setLoginPending(pending) {
 function setSavePending(pending) {
 	clientSelect.disabled = pending;
 	itemSelect.disabled = pending;
+	customRoomInput.disabled = pending;
 	customItemInput.disabled = pending;
 	saveButton.disabled = pending;
 	if (!pending) {

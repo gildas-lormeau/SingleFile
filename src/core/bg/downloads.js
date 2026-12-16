@@ -40,6 +40,7 @@ import { MCP } from "./../../lib/mcp/mcp.js";
 import { download } from "./download-util.js";
 import * as yabson from "./../../lib/yabson/yabson.js";
 import { RestFormApi } from "../../lib/../lib/rest-form-api/index.js";
+import { captureFullPagePng } from "./nb-clipper-screenshot.js";
 
 const partialContents = new Map();
 const tabData = new Map();
@@ -689,10 +690,16 @@ async function saveWithNormandyBackend(taskId, filename, content, sourceUrl, bac
 			return;
 		}
 		business.setCancelCallback(taskId, () => controller.abort());
+		const screenshotBlob = await captureFullPagePng(tabId);
+		const refreshedTaskInfo = business.getTaskInfo(taskId);
+		if (refreshedTaskInfo && refreshedTaskInfo.cancelled) {
+			return;
+		}
 		const formData = new FormData();
 		const uploadContent = typeof content == "string" ? addOriginalUrlLink(content, sourceUrl) : content;
 		const blob = uploadContent instanceof Blob ? uploadContent : new Blob([uploadContent], { type: "text/html" });
 		formData.append("file", blob, filename);
+		formData.append("screenshot", screenshotBlob, getScreenshotFilename(filename));
 		formData.append("url", sourceUrl);
 		if (projectId) {
 			formData.append("projectId", projectId);
@@ -726,6 +733,10 @@ async function saveWithNormandyBackend(taskId, filename, content, sourceUrl, bac
 	} catch (error) {
 		throw new Error(error.message + " (Normandy backend)");
 	}
+}
+
+function getScreenshotFilename(filename) {
+	return String(filename || "screenshot.html").replace(/\.[^./\\]+$/, "") + ".png";
 }
 
 function addOriginalUrlLink(content, sourceUrl) {
