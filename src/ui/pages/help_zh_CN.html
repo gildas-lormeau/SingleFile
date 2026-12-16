@@ -642,7 +642,9 @@
                             <li><strong>OpenTimestamps证明何时完整？</strong><br>保存时，证明处于待定状态：它依赖于收到哈希值的服务器。几小时后，一旦哈希值被写入比特币区块，就可以使用OpenTimestamps工具（参见<a
                                     href="https://opentimestamps.org" target="_blank">opentimestamps.org</a>）升级并验证证明，无需SingleFile。
                             </li>
-                            <li><strong>OpenTimestamps证明保存在哪里？</strong><br>当页面在后台保存到文件系统时，才会保存证明文件。使用其他保存位置，或取消选中“在后台保存页面”选项时，不会创建证明，并会显示错误消息。选中“打开“另存为”对话框以确认文件名”选项时，会为证明文件再显示一个对话框。
+                            <li><strong>OpenTimestamps证明保存在哪里？</strong><br>当页面在后台保存到文件系统时，证明文件会保存在页面旁边。选中“打开“另存为”对话框以确认文件名”选项时，会为证明文件再显示一个对话框。SingleFile还会保留每个证明的副本，但在隐私窗口中保存的页面除外。使用其他保存位置，或取消选中“在后台保存页面”选项时，该副本是唯一的一份。
+                            </li>
+                            <li><strong>“存在证明”页面是什么？</strong><br>该页面列出SingleFile保留的证明。打开该页面时，它会请求服务器补全待定的证明。您可以在其中下载某个证明、将所有证明导出为一个ZIP文件，并通过选择文件来查找某个已保存页面的证明。要打开该页面，请使用菜单编辑器将“View the proofs of existence...”条目添加到菜单中。移除扩展后，SingleFile保留的证明将会丢失：请导出以便保存。
                             </li>
                         </ul>
                     </li>

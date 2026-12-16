@@ -113,7 +113,7 @@ async function onMessage(message, sender) {
 	if (message.method.endsWith(".end")) {
 		if (message.hash) {
 			try {
-				await proof.add(message.hash, message);
+				await proof.add(message.hash, Object.assign({ incognito: sender.tab.incognito }, message));
 			} catch (error) {
 				ui.onError(sender.tab.id, error.message, error.link, error.stack);
 			}

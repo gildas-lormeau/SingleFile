@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+	<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+	<title>&nbsp;</title>
+	<link rel="stylesheet" href="proofs.css">
+	<meta name="viewport" content="width=device-width,initial-scale=1">
+	<meta name="color-scheme" content="light dark">
+	<link rel="icon" href="/src/ui/resources/icon_128.png">
+</head>
+
+<body>
+	<header>
+		<div class="header-buttons">
+			<button id="checkFileButton"></button>
+			<button id="checkButton"></button>
+			<button id="exportButton"></button>
+			<button id="removeAllButton"></button>
+			<input id="fileInput" type="file" hidden>
+		</div>
+	</header>
+	<main>
+		<div class="proof-row proof-head">
+			<span class="proof-title" id="proofsLabel"></span>
+		</div>
+		<div id="proofsTable">
+		</div>
+	</main>
+	<footer>
+		<div id="messageLabel" class="message" hidden></div>
+		<div id="errorLabel" class="error" hidden></div>
+	</footer>
+	<script src="/lib/chrome-browser-polyfill.js"></script>
+	<script type="module" src="../bg/ui-proofs.js"></script>
+</body>
+
+</html>

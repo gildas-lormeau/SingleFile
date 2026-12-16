@@ -1,0 +1,182 @@
+html {
+    background-color: #f0f0f0;
+    color: black;
+}
+
+body {
+    margin: 0;
+    margin-inline-start: 5px;
+    margin-inline-end: 5px;
+}
+
+body>main,
+body>header,
+body>footer {
+    font-size: 12px;
+    font-family: sans-serif;
+    margin: 0;
+    margin-inline-start: auto;
+    margin-inline-end: auto;
+    max-width: 1024px;
+}
+
+body>main {
+    background-color: #fff;
+    border: solid 1px rgb(191, 191, 191);
+}
+
+body>header {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+}
+
+.header-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+}
+
+button {
+    background-color: #fbfbfb;
+    border-color: rgb(191, 191, 191);
+    border-style: solid;
+    border-radius: 2px;
+    border-width: 1px;
+    color: black;
+    cursor: pointer;
+    font-size: 12px;
+}
+
+button:not(:disabled):hover {
+    background-color: #ededed;
+}
+
+button:disabled {
+    opacity: .25;
+    cursor: default;
+}
+
+body>header button {
+    margin-top: 5px;
+    margin-bottom: 5px;
+    padding: 5px;
+    padding-inline-start: 10px;
+    padding-inline-end: 10px;
+    margin-inline-start: 8px;
+}
+
+.proof-row {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    padding: 5px;
+    min-height: 40px;
+}
+
+.proof-row:not(:first-child) {
+    border-top: #bfbfbf 1px dashed;
+}
+
+.proof-head {
+    background-color: #ececec;
+    padding-inline-start: 15px;
+    padding-inline-end: 15px;
+}
+
+.proof-title {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+}
+
+.proof-name,
+.proof-url {
+    text-align: match-parent;
+    padding: 4px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.proof-url {
+    color: #666;
+}
+
+.proof-state {
+    display: flex;
+    flex-direction: column;
+    min-width: 180px;
+    text-align: end;
+    padding-inline-start: 10px;
+    padding-inline-end: 10px;
+}
+
+.proof-date {
+    color: #666;
+    padding-top: 4px;
+}
+
+.proof-buttons button {
+    width: 19px;
+    padding: 0;
+    margin-inline-start: 4px;
+}
+
+.proof-match {
+    background-color: #e3f2e1;
+}
+
+.no-proof {
+    color: #888;
+    padding: 10px;
+}
+
+.message,
+.error {
+    padding-top: 8px;
+    text-align: end;
+}
+
+.error {
+    color: #c00;
+}
+
+@media (prefers-color-scheme: dark) {
+    html {
+        background-color: #373737;
+        color: #fdfdfd;
+    }
+
+    body>main {
+        border-color: rgb(81, 81, 81);
+    }
+
+    body>main,
+    button {
+        background-color: #202023;
+        color: #fdfdfd;
+    }
+
+    .proof-head {
+        background-color: #191919;
+    }
+
+    .proof-url,
+    .proof-date {
+        color: #aaa;
+    }
+
+    button:not(:disabled):hover {
+        color: #2A2A2E;
+    }
+
+    .proof-match {
+        background-color: #24402a;
+    }
+
+    .error {
+        color: #ff7b7b;
+    }
+}

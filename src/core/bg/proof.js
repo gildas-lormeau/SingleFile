@@ -23,8 +23,9 @@
 
 /* global browser, Blob, URL */
 
-import { createProof, PROOF_FILENAME_SUFFIX } from "single-file-core/core/opentimestamps.js";
+import { createProof, upgradeProof, DEFAULT_CALENDAR_WHITELIST, PROOF_FILENAME_SUFFIX } from "single-file-core/core/opentimestamps.js";
 import * as woleet from "./../../lib/woleet/woleet.js";
+import * as proofsStore from "./proofs-store.js";
 import { download } from "./download-util.js";
 
 const METHOD_OPENTIMESTAMPS = "opentimestamps";
@@ -35,11 +36,34 @@ const PATH_SEPARATOR_REGEXP = /[\\/]/;
 const HEX_BYTE_REGEXP = /[\da-f]{2}/gi;
 const HEX_RADIX = 16;
 const REQUESTED_PATH_SEPARATOR = "/";
+const ATTESTATION_TYPE_BITCOIN = "bitcoin";
 
 export {
+	onMessage,
 	add,
 	isSavedWithPage
 };
+
+async function onMessage(message) {
+	if (message.method.endsWith(".getProofs")) {
+		return (await proofsStore.getProofs()).map(({ id, hash, url, title, filename, date, complete, height }) => ({ id, hash, url, title, filename, date, complete, height }));
+	}
+	if (message.method.endsWith(".getData")) {
+		const storedProof = await proofsStore.get(message.id);
+		return storedProof ? { filename: storedProof.filename + PROOF_FILENAME_SUFFIX, data: Array.from(storedProof.proof) } : {};
+	}
+	if (message.method.endsWith(".remove")) {
+		await proofsStore.remove(message.id);
+		return {};
+	}
+	if (message.method.endsWith(".clear")) {
+		await proofsStore.clear();
+		return {};
+	}
+	if (message.method.endsWith(".upgrade")) {
+		return upgrade();
+	}
+}
 
 function isSavedWithPage(options) {
 	return options.proofMethod == METHOD_OPENTIMESTAMPS;
@@ -47,7 +71,8 @@ function isSavedWithPage(options) {
 
 async function add(hash, options, pageDownload) {
 	if (isSavedWithPage(options)) {
-		if (!pageDownload || !pageDownload.downloadedFilename) {
+		const downloadedFilename = pageDownload && pageDownload.downloadedFilename;
+		if (!downloadedFilename && options.incognito) {
 			throw new Error(browser.i18n.getMessage(PROOF_NOT_SAVED_MESSAGE));
 		}
 		const proofOptions = { digest: getDigest(hash), fetchOptions: FETCH_OPTIONS };
@@ -55,10 +80,46 @@ async function add(hash, options, pageDownload) {
 			proofOptions.calendarUrls = options.proofCalendarUrls;
 		}
 		const { proof } = await createProof(undefined, proofOptions);
-		await downloadProof(proof, options, pageDownload);
+		if (!options.incognito) {
+			await proofsStore.add({
+				hash,
+				proof,
+				url: options.originalUrl,
+				title: options.title,
+				filename: downloadedFilename ? getBasename(downloadedFilename) : getBasename(options.filename || ""),
+				date: Date.now(),
+				complete: false,
+				calendarUrls: proofOptions.calendarUrls
+			});
+		}
+		if (downloadedFilename) {
+			await downloadProof(proof, options, pageDownload);
+		}
 	} else {
 		await woleet.anchor(hash, options.woleetKey);
 	}
+}
+
+async function upgrade() {
+	const failures = new Set();
+	for (const storedProof of await proofsStore.getProofs()) {
+		if (!storedProof.complete) {
+			try {
+				const { proof, changed, complete, attestations, failures: proofFailures } = await upgradeProof(storedProof.proof, {
+					calendarWhitelist: DEFAULT_CALENDAR_WHITELIST.concat(storedProof.calendarUrls || []),
+					fetchOptions: FETCH_OPTIONS
+				});
+				if (changed) {
+					const blockAttestation = attestations.find(attestation => attestation.type == ATTESTATION_TYPE_BITCOIN);
+					await proofsStore.update(storedProof.id, { proof, complete, height: blockAttestation && blockAttestation.height });
+				}
+				proofFailures.forEach(({ url, message }) => failures.add(url + " (" + message + ")"));
+			} catch (error) {
+				failures.add(error.message || String(error));
+			}
+		}
+	}
+	return { failures: Array.from(failures) };
 }
 
 async function downloadProof(proof, options, pageDownload) {
@@ -81,7 +142,11 @@ async function downloadProof(proof, options, pageDownload) {
 
 function getProofFilename({ downloadedFilename, requestedFilename = "" }) {
 	const directory = requestedFilename.substring(0, requestedFilename.lastIndexOf(REQUESTED_PATH_SEPARATOR) + 1);
-	return directory + downloadedFilename.split(PATH_SEPARATOR_REGEXP).pop() + PROOF_FILENAME_SUFFIX;
+	return directory + getBasename(downloadedFilename) + PROOF_FILENAME_SUFFIX;
+}
+
+function getBasename(filename) {
+	return filename.split(PATH_SEPARATOR_REGEXP).pop();
 }
 
 function getDigest(hash) {

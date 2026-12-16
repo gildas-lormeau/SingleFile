@@ -26,6 +26,7 @@
 import * as config from "./config.js";
 import * as bootstrap from "./bootstrap.js";
 import * as archive from "./archive.js";
+import * as proof from "./proof.js";
 import * as autosave from "./autosave.js";
 import * as autoSaveTabs from "./autosave-tabs.js";
 import * as bookmarks from "./bookmarks.js";
@@ -70,6 +71,9 @@ function onMessage(message, sender) {
 	}
 	if (message.method.startsWith("archive.")) {
 		return archive.onMessage(message, sender);
+	}
+	if (message.method.startsWith("proofs.")) {
+		return proof.onMessage(message, sender);
 	}
 	if (message.method.startsWith("autoSaveTabs.")) {
 		return autoSaveTabs.onMessage(message, sender);

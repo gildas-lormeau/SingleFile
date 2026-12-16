@@ -1011,10 +1011,18 @@
 								OpenTimestamps tools (see <a href="https://opentimestamps.org"
 									target="_blank">opentimestamps.org</a>), without SingleFile. </li>
 							<li> <strong>Where is the OpenTimestamps proof saved?</strong><br> The proof file is
-								saved when the page is saved to the file system in the background. With another
-								destination, or when the option "save pages in background" is unchecked, no proof is
-								created and an error message is displayed. When the option "open the "Save as" dialog
-								to confirm the file name" is checked, a second dialog is displayed for the proof file.
+								saved next to the page when the page is saved to the file system in the background.
+								When the option "open the "Save as" dialog to confirm the file name" is checked, a
+								second dialog is displayed for the proof file. SingleFile also keeps a copy of each
+								proof, except for the pages saved in private windows. With another destination, or
+								when the option "save pages in background" is unchecked, this copy is the only one.
+							</li>
+							<li> <strong>What is the page "Proofs of existence"?</strong><br> This page lists the
+								proofs kept by SingleFile. When it is opened, it asks the servers to complete the
+								pending proofs. It lets you download a proof, export all the proofs in a ZIP file, and
+								find the proof of a saved page by choosing its file. To open it, add the entry "View
+								the proofs of existence..." to a menu with the menu editor. The proofs kept by
+								SingleFile are lost when the extension is removed: export them to keep them.
 							</li>
 						</ul>
 					</li>

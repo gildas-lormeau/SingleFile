@@ -235,7 +235,17 @@ async function downloadPage(pageData, options) {
 			browser.runtime.sendMessage({ method: "ui.processEnd" });
 		}
 		const hash = options.openEditor || (savedInBackground && options.proofMethod == PROOF_METHOD_OPENTIMESTAMPS) ? null : pageData.hash;
-		await browser.runtime.sendMessage({ method: "downloads.end", taskId: options.taskId, hash, woleetKey: options.woleetKey, proofMethod: options.proofMethod });
+		await browser.runtime.sendMessage({
+			method: "downloads.end",
+			taskId: options.taskId,
+			hash,
+			woleetKey: options.woleetKey,
+			proofMethod: options.proofMethod,
+			proofCalendarUrls: options.proofCalendarUrls,
+			filename: pageData.filename,
+			title: pageData.title,
+			originalUrl: options.url
+		});
 	}
 	clearInterval(pingInterval);
 }

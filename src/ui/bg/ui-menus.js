@@ -387,6 +387,9 @@ async function initialize() {
 			if (item.action == "view-archive") {
 				await browser.tabs.create({ active: true, url: "/src/ui/pages/archive.html" });
 			}
+			if (item.action == "view-proofs") {
+				await browser.tabs.create({ active: true, url: "/src/ui/pages/proofs.html" });
+			}
 			if (item.action == "batch-save-urls") {
 				business.batchSaveUrls();
 			}

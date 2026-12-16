@@ -281,7 +281,7 @@ async function saveContent(message, tab) {
 						browser.tabs.create(createTabProperties);
 					}
 					if (pageData.hash) {
-						await proof.add(pageData.hash, options, pageDownload);
+						await proof.add(pageData.hash, Object.assign({}, options, { originalUrl: options.url, title: pageData.title, filename: pageData.filename }), pageDownload);
 					}
 				}
 			}
