@@ -19,6 +19,46 @@
 		"message": "कस्टम शॉर्टकट",
 		"description": "Command label: 'Custom shortcut'"
 	},
+	"commandCustomShortcut0": {
+		"message": "कस्टम शॉर्टकट #1",
+		"description": "Command label: 'Custom shortcut #1'"
+	},
+	"commandCustomShortcut1": {
+		"message": "कस्टम शॉर्टकट #2",
+		"description": "Command label: 'Custom shortcut #2'"
+	},
+	"commandCustomShortcut2": {
+		"message": "कस्टम शॉर्टकट #3",
+		"description": "Command label: 'Custom shortcut #3'"
+	},
+	"commandCustomShortcut3": {
+		"message": "कस्टम शॉर्टकट #4",
+		"description": "Command label: 'Custom shortcut #4'"
+	},
+	"commandCustomShortcut4": {
+		"message": "कस्टम शॉर्टकट #5",
+		"description": "Command label: 'Custom shortcut #5'"
+	},
+	"commandCustomShortcut5": {
+		"message": "कस्टम शॉर्टकट #6",
+		"description": "Command label: 'Custom shortcut #6'"
+	},
+	"commandCustomShortcut6": {
+		"message": "कस्टम शॉर्टकट #7",
+		"description": "Command label: 'Custom shortcut #7'"
+	},
+	"commandCustomShortcut7": {
+		"message": "कस्टम शॉर्टकट #8",
+		"description": "Command label: 'Custom shortcut #8'"
+	},
+	"commandCustomShortcut8": {
+		"message": "कस्टम शॉर्टकट #9",
+		"description": "Command label: 'Custom shortcut #9'"
+	},
+	"commandCustomShortcut9": {
+		"message": "कस्टम शॉर्टकट #10",
+		"description": "Command label: 'Custom shortcut #10'"
+	},
 	"menuSavePage": {
 		"message": "SingleFile से पेज सेव करें",
 		"description": "Menu entry: 'Save page with SingleFile'"
@@ -76,7 +116,7 @@
 		"description": "Menu entry: 'Save selected tabs'"
 	},
 	"menuSaveUnpinnedTabs": {
-		"message": "अनपिन किए हुए टैब सेव करें",
+		"message": "बिना पिन वाले टैब सेव करें",
 		"description": "Menu entry: 'Save unpinned tabs'"
 	},
 	"menuSaveAllTabs": {
@@ -92,7 +132,7 @@
 		"description": "Menu entry: 'Save selected tabs in one archive'"
 	},
 	"menuSaveUnpinnedTabsInArchive": {
-		"message": "अनपिन किए हुए टैब एक आर्काइव में सेव करें",
+		"message": "बिना पिन वाले टैब एक आर्काइव में सेव करें",
 		"description": "Menu entry: 'Save unpinned tabs in one archive'"
 	},
 	"menuSaveAllTabsInArchive": {
@@ -119,6 +159,10 @@
 		"message": "चालू आर्काइव देखें...",
 		"description": "Menu entry: 'View the archive in progress...'"
 	},
+	"menuViewProofs": {
+		"message": "अस्तित्व के प्रमाण देखें...",
+		"description": "Menu entry: 'View the proofs of existence...'"
+	},
 	"menuBatchSaveUrls": {
 		"message": "URL एक साथ सेव करें...",
 		"description": "Menu entry: 'Batch save URLs...'"
@@ -136,7 +180,7 @@
 		"description": "Menu entry: 'Auto-save' > Auto-save this tab'"
 	},
 	"menuAutoSaveUnpinnedTabs": {
-		"message": "अनपिन किए हुए टैब ऑटो-सेव करें",
+		"message": "बिना पिन वाले टैब ऑटो-सेव करें",
 		"description": "Menu entry: 'Auto-save' > Auto-save unpinned tabs'"
 	},
 	"menuAutoSaveAllTabs": {
