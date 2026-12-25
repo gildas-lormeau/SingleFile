@@ -32,10 +32,17 @@ node extension/verify.mjs --browser=firefox --url=<page> --out=<directory>
 - `--browser=both` also runs Chromium with the Manifest V3 extension, which is worth doing for a change that is in both repositories.
 - `--headful` shows the browser. Some sites refuse a headless browser: the screenshot of the
   original page shows it ("Access Denied").
+- `--release` installs the packaged extension instead of the working tree, and warns when the
+  package is older than the sources.
+- `--timeout=<ms>` changes how long it waits for the saved file (120 seconds by default).
 
 It prints, for each browser, the extension it installed, the saved file with its size, and the
 paths of the screenshots: the page before the save, and the saved file opened in the same browser
 (or the editor). `renderedText` is the number of characters displayed by the saved file.
+
+The names of the files are the same on every run, so a second run in the same directory replaces the
+first: give each run of a before/after comparison its own `--out` directory. It waits for one saved
+file, so an action that saves several tabs returns only the first one.
 
 ## 3. Look at the evidence
 
@@ -49,8 +56,9 @@ paths of the screenshots: the page before the save, and the saved file opened in
 
 The toolbar button, the context menu and the keyboard shortcuts are browser chrome and cannot be
 driven. The actions available are the ones of the external API of the extension (`save-page`,
-`edit-and-save-page`, `save-selected-content`, `save-selected-links`, the `save-*-tabs` actions),
-which call the same handlers as the menu entries. A menu entry without an external action, and
+`edit-and-save-page`, `save-selected-content`, `save-selected-links`, the `save-*-tabs` and
+`save-tab-group` actions with their `-in-archive` forms, and the `add-*-to-archive` actions; the
+list is in `src/core/bg/external-messages.js`), which call the same handlers as the menu entries. A menu entry without an external action, and
 anything that needs a click in the page of the editor, still needs a person or a spec in
 `../single-file-tests/extension/specs`.
 
