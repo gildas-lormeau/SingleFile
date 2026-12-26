@@ -29,7 +29,7 @@ const ARCHIVE_SCAN_LENGTH = 1024 * 1024;
 const singlefile = globalThis.singlefileBootstrap;
 const pendingResponses = new Map();
 
-let unloadListenerAdded, optionsAutoSave, tabId, tabIndex, incognito, autoSaveEnabled, autoSaveTimeout, autoSavingPage, pageAutoSaved, pageCapturedBeforeUnload, previousLocationHref, savedPageDetected, compressContent, extractDataFromPageTags, insertTextBody, insertMetaCSP;
+let unloadListenerAdded, optionsAutoSave, tabId, tabIndex, incognito, autoSaveEnabled, autoSaveTimeout, autoSavingPage, pageAutoSaved, pageCapturedBeforeUnload, previousLocationHref, savedPageDetected, savedPageDetectionComplete, compressContent, extractDataFromPageTags, insertTextBody, insertMetaCSP;
 singlefile.pageInfo = {
 	visitDate: new Date()
 };
@@ -48,6 +48,13 @@ browser.runtime.sendMessage({ method: "bootstrap.init" }).then(message => {
 		}
 	} else {
 		refresh();
+		if (options && options.autoOpenEditor && document.readyState == "loading") {
+			document.addEventListener("DOMContentLoaded", () => {
+				if (detectSavedPage(document)) {
+					openEditor(document);
+				}
+			});
+		}
 	}
 });
 browser.runtime.onMessage.addListener(message => {
@@ -81,7 +88,7 @@ function cancelSaveKeyListener(event) {
 }
 
 async function extractFile() {
-	if (document.documentElement.dataset && document.documentElement.dataset.sfz !== undefined) {
+	if (isSelfExtractingPage(document)) {
 		const data = await getContent();
 		document.querySelectorAll("#sfz-error-message").forEach(element => element.remove());
 		executeBootstrap(data);
@@ -413,11 +420,18 @@ function detectArchiveOptions(content) {
 	insertMetaCSP = prologue.includes("http-equiv=content-security-policy");
 }
 
+function isSelfExtractingPage(document) {
+	const { dataset } = document.documentElement;
+	return Boolean(dataset && dataset.sfz !== undefined) ||
+		Boolean(document.getElementById("sfz-wait-message") && document.getElementById("sfz-error-message"));
+}
+
 function detectSavedPage(document) {
-	if (savedPageDetected === undefined) {
+	if (!savedPageDetected && !savedPageDetectionComplete) {
+		savedPageDetectionComplete = document.readyState != "loading";
 		const helper = singlefile.helper;
 		const firstDocumentChild = document.documentElement.firstChild;
-		compressContent = document.documentElement.dataset && document.documentElement.dataset.sfz == "";
+		compressContent = isSelfExtractingPage(document);
 		extractDataFromPageTags = Boolean(document.querySelector("sfz-extra-data"));
 		insertTextBody = Boolean(document.querySelector("body > main[hidden]"));
 		insertMetaCSP = Boolean(document.querySelector("meta[http-equiv=content-security-policy]"));
