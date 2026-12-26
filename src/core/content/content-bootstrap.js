@@ -21,7 +21,7 @@
  *   Source.
  */
 
-/* global browser, document, location, setTimeout, addEventListener, XMLHttpRequest, Node, DOMParser, Blob, URL, Image, OffscreenCanvas, CustomEvent, TextDecoder */
+/* global browser, document, location, setTimeout, addEventListener, XMLHttpRequest, Node, DOMParser, Blob, URL, Image, OffscreenCanvas, CustomEvent, TextDecoder, MutationObserver */
 
 const MAX_CONTENT_SIZE = 32 * (1024 * 1024);
 const ARCHIVE_SCAN_LENGTH = 1024 * 1024;
@@ -382,6 +382,9 @@ async function openEditor(document) {
 		} else {
 			message.embeddedImage = await extractEmbeddedImage(content);
 			message.content = content instanceof Uint8Array ? Array.from(content) : content;
+		}
+		if (compressContent && (!message.truncated || message.finished)) {
+			new MutationObserver(() => browser.runtime.sendMessage({ method: "editor.reopen" }).catch(() => { })).observe(document, { childList: true });
 		}
 		await browser.runtime.sendMessage(message);
 	}

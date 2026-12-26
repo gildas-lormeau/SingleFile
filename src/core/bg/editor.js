@@ -113,8 +113,6 @@ async function onMessage(message, sender) {
 			contents = [message.content];
 		}
 		if (!message.truncated || message.finished) {
-			const updateTabProperties = { url: EDITOR_PAGE_URL };
-			await browser.tabs.update(tab.id, updateTabProperties);
 			const content = message.compressContent ? contents.flat() : contents.join("");
 			tabsData.set(tab.id, {
 				url: tab.url,
@@ -128,6 +126,14 @@ async function onMessage(message, sender) {
 				insertMetaCSP: message.insertMetaCSP,
 				embeddedImage: message.embeddedImage
 			});
+			await browser.tabs.update(tab.id, { url: EDITOR_PAGE_URL });
+		}
+		return {};
+	}
+	if (message.method.endsWith(".reopen")) {
+		const tab = sender.tab;
+		if (tabsData.has(tab.id)) {
+			await browser.tabs.update(tab.id, { url: EDITOR_PAGE_URL });
 		}
 		return {};
 	}
