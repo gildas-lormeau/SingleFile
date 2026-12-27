@@ -308,7 +308,7 @@ async function fetch(url, options = {}) {
 		status: response.status,
 		url: response.url,
 		headers: {
-			get: name => response.headers[name]
+			get: name => (response.headers.find(([headerName]) => headerName.toLowerCase() == name.toLowerCase()) || [])[1]
 		},
 		arrayBuffer: () => response.arrayBuffer
 	};
