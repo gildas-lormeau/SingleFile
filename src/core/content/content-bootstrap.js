@@ -21,9 +21,10 @@
  *   Source.
  */
 
-/* global browser, document, location, setTimeout, addEventListener, XMLHttpRequest, Node, DOMParser, Blob, URL, Image, OffscreenCanvas, CustomEvent, TextDecoder, MutationObserver */
+/* global browser, document, location, setTimeout, clearTimeout, addEventListener, XMLHttpRequest, Node, DOMParser, Blob, URL, Image, OffscreenCanvas, CustomEvent, TextDecoder, MutationObserver */
 
 const MAX_CONTENT_SIZE = 32 * (1024 * 1024);
+const AUTO_SAVE_LOAD_TIMEOUT = 30 * 1000;
 const ARCHIVE_SCAN_LENGTH = 1024 * 1024;
 
 const LOCAL_PAGE_PROTOCOLS = ["file:", "content:", "moz-extension:", "chrome-extension:", "safari-web-extension:"];
@@ -204,7 +205,7 @@ function init() {
 async function initAutoSavePage(message) {
 	optionsAutoSave = message.options;
 	if (document.readyState != "complete") {
-		await new Promise(resolve => globalThis.addEventListener("load", resolve));
+		await waitForDocumentComplete();
 	}
 	await autoSavePage();
 	if (optionsAutoSave.autoSaveRepeat) {
@@ -216,6 +217,28 @@ async function initAutoSavePage(message) {
 			}
 		}, optionsAutoSave.autoSaveRepeatDelay * 1000);
 	}
+}
+
+// the "load" event may never be dispatched when the loading of the page is stopped, while document.readyState
+// becomes "complete", and some pages never end their loading (slow advertisements...): they are saved as they are
+// after AUTO_SAVE_LOAD_TIMEOUT
+function waitForDocumentComplete() {
+	return new Promise(resolve => {
+		const timeout = setTimeout(done, AUTO_SAVE_LOAD_TIMEOUT);
+		document.addEventListener("readystatechange", onReadyStateChange);
+
+		function onReadyStateChange() {
+			if (document.readyState == "complete") {
+				done();
+			}
+		}
+
+		function done() {
+			clearTimeout(timeout);
+			document.removeEventListener("readystatechange", onReadyStateChange);
+			resolve();
+		}
+	});
 }
 
 async function autoSavePage() {
