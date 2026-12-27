@@ -26,6 +26,8 @@
 const MAX_CONTENT_SIZE = 32 * (1024 * 1024);
 const ARCHIVE_SCAN_LENGTH = 1024 * 1024;
 
+const LOCAL_PAGE_PROTOCOLS = ["file:", "content:", "moz-extension:", "chrome-extension:", "safari-web-extension:"];
+const LOCAL_PAGE_HOSTNAMES = ["localhost", "127.0.0.1", "[::1]"];
 const singlefile = globalThis.singlefileBootstrap;
 const pendingResponses = new Map();
 
@@ -429,6 +431,10 @@ function isSelfExtractingPage(document) {
 		Boolean(document.getElementById("sfz-wait-message") && document.getElementById("sfz-error-message"));
 }
 
+function testLocalPage() {
+	return LOCAL_PAGE_PROTOCOLS.includes(location.protocol) || LOCAL_PAGE_HOSTNAMES.includes(location.hostname);
+}
+
 function detectSavedPage(document) {
 	if (!savedPageDetected && !savedPageDetectionComplete) {
 		savedPageDetectionComplete = document.readyState != "loading";
@@ -438,9 +444,9 @@ function detectSavedPage(document) {
 		extractDataFromPageTags = Boolean(document.querySelector("sfz-extra-data"));
 		insertTextBody = Boolean(document.querySelector("body > main[hidden]"));
 		insertMetaCSP = Boolean(document.querySelector("meta[http-equiv=content-security-policy]"));
-		savedPageDetected = compressContent || (
+		savedPageDetected = testLocalPage() && (compressContent || (
 			firstDocumentChild.nodeType == Node.COMMENT_NODE &&
-			(firstDocumentChild.textContent.includes(helper.COMMENT_HEADER) || firstDocumentChild.textContent.includes(helper.COMMENT_HEADER_LEGACY)));
+			(firstDocumentChild.textContent.includes(helper.COMMENT_HEADER) || firstDocumentChild.textContent.includes(helper.COMMENT_HEADER_LEGACY))));
 	}
 	return savedPageDetected;
 }
