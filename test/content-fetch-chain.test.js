@@ -1,4 +1,4 @@
-/* global EventTarget, CustomEvent, Response, queueMicrotask */
+/* global EventTarget, CustomEvent, Response, URL, queueMicrotask */
 
 import test from "node:test";
 import assert from "node:assert/strict";
@@ -128,6 +128,101 @@ test("a success is a single request", async () => {
 	const response = await fetch(URL_TEST, {});
 	assert.deepEqual(calls, ["page:" + DOCUMENT_POLICY]);
 	assert.equal(response.status, 200);
+});
+
+// An image shown by the page without CORS is refused to the fetch of the page. Firefox asks the server
+// before it refuses: each image was requested twice by a save (60 images, 120 requests, measured on
+// 2026-12-28 with a local server, 66 since). Once the background got what the page could not, it is asked
+// first for the same origin and kind of resource.
+const IMAGE_OPTIONS = { headers: { accept: "image/*" } };
+
+// In Chromium the page is always asked first: an image in the cache is refused, or given when it allows
+// CORS, without a request. On an origin allowing it for half of 60 images, a save went from 30 to 55
+// requests with the background asked first.
+async function loadRefusedOrigin() {
+	globalThis.location = new URL("https://example.com/page.html");
+	const module = await load("firefox");
+	reset();
+	hostAnswer = () => ({ error: "NetworkError" });
+	await module.fetch(URL_TEST, IMAGE_OPTIONS);
+	assert.deepEqual(calls, ["page:" + DOCUMENT_POLICY, "background"]);
+	calls.length = 0;
+	return module;
+}
+
+test("the next resources of an origin refused to the page are asked once, to the background", async () => {
+	const { fetch } = await loadRefusedOrigin();
+	const response = await fetch("https://cdn.example.com/other.png", IMAGE_OPTIONS);
+	assert.deepEqual(calls, ["background"]);
+	assert.equal(response.status, 200);
+});
+
+test("another origin, another kind of resource and the origin of the page still start from the page", async () => {
+	const { fetch } = await loadRefusedOrigin();
+	hostAnswer = () => ({ status: 200 });
+	for (const [url, options] of [
+		["https://img.example.com/image.png", IMAGE_OPTIONS],
+		["https://cdn.example.com/font.woff2", { headers: { accept: "font/woff2" } }],
+		["https://example.com/image.png", IMAGE_OPTIONS]
+	]) {
+		calls.length = 0;
+		await fetch(url, options);
+		assert.deepEqual(calls, ["page:" + DOCUMENT_POLICY], url);
+	}
+});
+
+test("no origin is remembered in Chromium", async () => {
+	globalThis.location = new URL("https://example.com/page.html");
+	const { fetch } = await load("chromium");
+	reset();
+	hostAnswer = () => ({ error: "NetworkError" });
+	await fetch(URL_TEST, IMAGE_OPTIONS);
+	calls.length = 0;
+	await fetch("https://cdn.example.com/other.png", IMAGE_OPTIONS);
+	assert.deepEqual(calls, ["page:" + DOCUMENT_POLICY, "background"]);
+});
+
+test("the origin of the page is never remembered", async () => {
+	globalThis.location = new URL("https://example.com/page.html");
+	const { fetch } = await load("firefox");
+	reset();
+	hostAnswer = () => ({ error: "NetworkError" });
+	await fetch("https://example.com/a.png", IMAGE_OPTIONS);
+	calls.length = 0;
+	await fetch("https://example.com/b.png", IMAGE_OPTIONS);
+	assert.deepEqual(calls, ["page:" + DOCUMENT_POLICY, "background"]);
+});
+
+test("the page is asked when the background fails first, and the background is not asked again", async () => {
+	for (const answer of [{ error: "Empty response" }, { status: 403 }, { status: 502 }]) {
+		const { fetch } = await loadRefusedOrigin();
+		backgroundAnswer = () => answer;
+		hostAnswer = () => ({ status: 200 });
+		const response = await fetch("https://cdn.example.com/other.png", IMAGE_OPTIONS);
+		assert.deepEqual(calls, ["background", "page:" + DOCUMENT_POLICY]);
+		assert.equal(response.status, 200);
+	}
+});
+
+test("the answer of the background stands when the page fails too", async () => {
+	const { fetch } = await loadRefusedOrigin();
+	backgroundAnswer = () => ({ status: 404 });
+	assert.equal((await fetch("https://cdn.example.com/other.png", IMAGE_OPTIONS)).status, 404);
+	assert.deepEqual(calls, ["background", "page:" + DOCUMENT_POLICY]);
+	backgroundAnswer = () => ({ error: "Empty response" });
+	await assert.rejects(fetch("https://cdn.example.com/other.png", IMAGE_OPTIONS), /Empty response/);
+});
+
+test("an origin the background does not get either is not remembered", async () => {
+	globalThis.location = new URL("https://example.com/page.html");
+	const { fetch } = await load("firefox");
+	reset();
+	hostAnswer = () => ({ error: "NetworkError" });
+	backgroundAnswer = () => ({ status: 404 });
+	await fetch(URL_TEST, IMAGE_OPTIONS);
+	calls.length = 0;
+	await fetch("https://cdn.example.com/other.png", IMAGE_OPTIONS);
+	assert.deepEqual(calls, ["page:" + DOCUMENT_POLICY, "background"]);
 });
 
 test("a frame answers the fetch addressed to it", async () => {

@@ -33,9 +33,12 @@ const HTTP_PROTOCOLS = ["http:", "https:"];
 const DOWNGRADE_EMPTY_POLICIES = ["no-referrer-when-downgrade", "strict-origin", "strict-origin-when-cross-origin"];
 const NO_REFERRER_POLICY = "no-referrer";
 const REFUSED_STATUSES = [401, 403, 404];
+const MIN_ERROR_STATUS = 400;
 const REFERRER_POLICIES = ["no-referrer", "no-referrer-when-downgrade", "origin", "origin-when-cross-origin", "same-origin", "strict-origin", "strict-origin-when-cross-origin", "unsafe-url"];
 
 const fetch = window.fetch.bind(window);
+
+const backgroundOrigins = new Set();
 
 let requestId = 0, pendingResponses = new Map(), hostFetchSupported;
 
@@ -146,7 +149,18 @@ async function fetchResource(url, options = {}) {
 		referrerPolicy: isStylesheetReferrerEmpty(url, options) ? NO_REFERRER_POLICY : options.referrerPolicy || undefined
 	};
 	const useHostFetch = !options.referrer || USE_HOST_FETCH;
-	let refusedResponse;
+	const backgroundOrigin = getBackgroundOrigin(url, options);
+	let refusedResponse, documentFetchFailed, backgroundResponse, backgroundError;
+	if (backgroundOrigins.has(backgroundOrigin)) {
+		try {
+			backgroundResponse = await backgroundFetch(url, options);
+			if (backgroundResponse.status < MIN_ERROR_STATUS) {
+				return backgroundResponse;
+			}
+		} catch (error) {
+			backgroundError = error;
+		}
+	}
 	try {
 		let response = await documentFetch(url, fetchOptions, useHostFetch);
 		if (REFUSED_STATUSES.includes(response.status) && fetchOptions.referrerPolicy != NO_REFERRER_POLICY) {
@@ -160,16 +174,36 @@ async function fetchResource(url, options = {}) {
 		}
 		// eslint-disable-next-line no-unused-vars
 	} catch (error) {
-		// ignored
+		documentFetchFailed = true;
 	}
 	try {
-		return await backgroundFetch(url, options);
+		if (backgroundError) {
+			throw backgroundError;
+		}
+		if (!backgroundResponse) {
+			backgroundResponse = await backgroundFetch(url, options);
+			if (documentFetchFailed && backgroundOrigin && backgroundResponse.status < MIN_ERROR_STATUS) {
+				backgroundOrigins.add(backgroundOrigin);
+			}
+		}
+		return backgroundResponse;
 	} catch (error) {
 		if (refusedResponse) {
 			return refusedResponse;
 		} else {
 			throw error;
 		}
+	}
+}
+
+function getBackgroundOrigin(url, options) {
+	try {
+		const { protocol, origin } = new URL(url);
+		if (USE_HOST_FETCH && HTTP_PROTOCOLS.includes(protocol) && origin != globalThis.location.origin) {
+			return JSON.stringify([origin, options.headers && options.headers.accept]);
+		}
+	} catch {
+		// ignored
 	}
 }
 
