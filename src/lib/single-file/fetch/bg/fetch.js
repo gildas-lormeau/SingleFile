@@ -27,12 +27,14 @@ const referrers = new Map();
 let referrerInjectionEnabled = false;
 const REQUEST_ID_HEADER_NAME = "x-single-file-request-id";
 const MAX_CONTENT_SIZE = 8 * (1024 * 1024);
+const DEFAULT_COOKIE_STORE_ID = "firefox-default";
 
 export {
 	REQUEST_ID_HEADER_NAME,
 	referrers,
 	setReferrerInjectionEnabled,
 	fetchResource,
+	testIsolatedTab,
 	parseHeaders
 };
 
@@ -49,7 +51,7 @@ browser.runtime.onMessage.addListener((message, sender) => {
 async function onRequest(message, sender) {
 	if (message.method == "singlefile.fetch") {
 		try {
-			const response = await fetchResource(message.url, { referrer: message.referrer, headers: message.headers });
+			const response = await fetchResource(message.url, { referrer: message.referrer, headers: message.headers, anonymous: message.anonymous || testIsolatedTab(sender.tab) });
 			return sendResponse(sender.tab.id, message.requestId, response);
 		} catch (error) {
 			return sendResponse(sender.tab.id, message.requestId, { error: error.message, array: [] });
@@ -83,8 +85,10 @@ async function sendResponse(tabId, requestId, response) {
 
 function fetchResource(url, options = {}, includeRequestId) {
 	return new Promise((resolve, reject) => {
-		const xhrRequest = new XMLHttpRequest();
-		xhrRequest.withCredentials = true;
+		const xhrRequest = new XMLHttpRequest({ mozAnon: Boolean(options.anonymous) });
+		if (!options.anonymous) {
+			xhrRequest.withCredentials = true;
+		}
 		xhrRequest.responseType = "arraybuffer";
 		xhrRequest.onerror = event => reject(new Error(event.detail));
 		xhrRequest.onreadystatechange = () => {
@@ -121,6 +125,10 @@ function fetchResource(url, options = {}, includeRequestId) {
 		}
 		xhrRequest.send();
 	});
+}
+
+function testIsolatedTab(tab) {
+	return Boolean(tab && (tab.incognito || (tab.cookieStoreId && tab.cookieStoreId != DEFAULT_COOKIE_STORE_ID)));
 }
 
 function parseHeaders(rawHeaders) {

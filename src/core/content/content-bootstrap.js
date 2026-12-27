@@ -31,7 +31,7 @@ const LOCAL_PAGE_HOSTNAMES = ["localhost", "127.0.0.1", "[::1]"];
 const singlefile = globalThis.singlefileBootstrap;
 const pendingResponses = new Map();
 
-let unloadListenerAdded, optionsAutoSave, tabId, tabIndex, incognito, autoSaveEnabled, autoSaveTimeout, autoSavingPage, pageAutoSaved, pageCapturedBeforeUnload, previousLocationHref, savedPageDetected, savedPageDetectionComplete, compressContent, extractDataFromPageTags, insertTextBody, insertMetaCSP;
+let unloadListenerAdded, optionsAutoSave, tabId, tabIndex, incognito, cookieStoreId, autoSaveEnabled, autoSaveTimeout, autoSavingPage, pageAutoSaved, pageCapturedBeforeUnload, previousLocationHref, savedPageDetected, savedPageDetectionComplete, compressContent, extractDataFromPageTags, insertTextBody, insertMetaCSP;
 singlefile.pageInfo = {
 	visitDate: new Date()
 };
@@ -41,6 +41,7 @@ browser.runtime.sendMessage({ method: "bootstrap.init" }).then(message => {
 	tabId = message.tabId;
 	tabIndex = message.tabIndex;
 	incognito = message.incognito;
+	cookieStoreId = message.cookieStoreId;
 	autoSaveEnabled = message.autoSaveEnabled;
 	if (options && options.autoOpenEditor && detectSavedPage(document)) {
 		if (document.readyState == "loading") {
@@ -345,6 +346,7 @@ function savePage(docData, frames, { autoSaveUnload, autoSaveDiscard, autoSaveRe
 		frames: frames,
 		url: location.href,
 		incognito,
+		cookieStoreId,
 		visitDate,
 		autoSaveUnload,
 		autoSaveDiscard,

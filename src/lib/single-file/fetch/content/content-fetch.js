@@ -189,7 +189,7 @@ async function documentFetch(url, fetchOptions, useHostFetch) {
 async function backgroundFetch(url, options) {
 	requestId++;
 	const promise = new Promise((resolve, reject) => pendingResponses.set(requestId, { resolve, reject }));
-	await sendMessage({ method: "singlefile.fetch", url, requestId, referrer: options.referrer, headers: options.headers, cache: options.cache });
+	await sendMessage({ method: "singlefile.fetch", url, requestId, referrer: options.referrer, headers: options.headers, cache: options.cache, anonymous: options.anonymous });
 	return promise;
 }
 

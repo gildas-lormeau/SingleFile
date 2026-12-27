@@ -33,7 +33,7 @@ import { getPageData } from "./../../index.js";
 import * as proof from "./proof.js";
 import { autoSaveIsEnabled } from "./autosave-util.js";
 import { enableReferrerOnError } from "./requests.js";
-import { fetchResource } from "./../../lib/single-file/fetch/bg/fetch.js";
+import { fetchResource, testIsolatedTab } from "./../../lib/single-file/fetch/bg/fetch.js";
 
 const BOM = "\ufeff";
 const pendingMessages = {};
@@ -51,7 +51,7 @@ export {
 
 async function onMessage(message, sender) {
 	if (message.method.endsWith(".save")) {
-		const tab = sender.tab || { id: message.tabId, index: message.tabIndex, url: message.url, incognito: message.incognito };
+		const tab = sender.tab || { id: message.tabId, index: message.tabIndex, url: message.url, incognito: message.incognito, cookieStoreId: message.cookieStoreId };
 		if (message.autoSaveBeforeUnload) {
 			if (sender.tab) {
 				message.tab = sender.tab;
@@ -181,7 +181,7 @@ async function saveContent(message, tab) {
 				const manifest = browser.runtime.getManifest();
 				options.applicationName = manifest.name;
 				options.applicationVersion = manifest.version;
-				pageData = await getPageData(options, { fetch }, null, null);
+				pageData = await getPageData(options, { fetch: (url, fetchOptions) => fetch(url, { ...fetchOptions, anonymous: fetchOptions.anonymous || testIsolatedTab(tab) }) }, null, null);
 				if (options.includeBOM && typeof pageData.content == "string") {
 					pageData.content = BOM + pageData.content;
 					if (pageData.hash) {
