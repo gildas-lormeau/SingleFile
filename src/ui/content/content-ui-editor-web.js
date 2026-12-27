@@ -61,6 +61,9 @@ import { convert } from "../../lib/mhtml-to-html/mod.js";
 
 	function initEventListeners() {
 		window.onmessage = async event => {
+			if (event.source != window.parent) {
+				return;
+			}
 			const message = JSON.parse(event.data);
 			if (message.method == "init") {
 				await init(message);
