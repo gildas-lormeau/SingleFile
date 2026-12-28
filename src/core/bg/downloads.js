@@ -488,6 +488,7 @@ async function saveCompressedContent(blob, mimeType, message, tab) {
 		if (response.error) {
 			throw new Error(response.error);
 		}
+		downloadCancelled = Boolean(response.cancelled);
 	} else if (message.saveWithWebDAV) {
 		response = await saveWithWebDAV(message.taskId, encodeSharpCharacter(message.filename), blob, message.webDAVURL, message.webDAVUser, message.webDAVPassword, { filenameConflictAction: message.filenameConflictAction, prompt });
 	} else if (message.saveWithMCP) {

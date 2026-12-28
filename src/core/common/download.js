@@ -230,7 +230,7 @@ async function downloadPage(pageData, options) {
 			} else {
 				saved = await downloadPageForeground(pageData, options);
 			}
-			if (options.openSavedPage) {
+			if (saved && options.openSavedPage) {
 				open(URL.createObjectURL(new Blob([pageData.content], { type: pageData.mimeType })));
 			}
 			browser.runtime.sendMessage({ method: "ui.processEnd" });

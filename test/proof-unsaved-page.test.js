@@ -27,7 +27,7 @@ const nodeFetch = globalThis.fetch;
 const nodeSetInterval = globalThis.setInterval;
 const downloadListeners = new Set();
 const proofRequests = [];
-let downloadEnd, existingFiles, uploadStatus, promptAnswer, downloads;
+let downloadEnd, existingFiles, uploadStatus, promptAnswer, downloads, openedTabs;
 
 const browser = createStub({
 	runtime: createStub({
@@ -66,6 +66,7 @@ globalThis.location = new URL(TAB.url);
 globalThis.getComputedStyle = () => [];
 globalThis.MouseEvent = class { };
 globalThis.prompt = () => promptAnswer;
+globalThis.open = () => openedTabs++;
 // the background starts a timer when it is loaded, which would keep the test running
 globalThis.setInterval = (...args) => nodeSetInterval(...args).unref();
 globalThis.indexedDB = {
@@ -133,9 +134,18 @@ test("control: the hash of a saved page is sent to the OpenTimestamps server", a
 	}
 });
 
+// "open saved pages in a new tab" opened the page of a foreground save although its name was cancelled
+test("a page saved by a link is opened in a new tab only when it is saved", async () => {
+	const options = { backgroundSave: false, confirmFilename: true, openSavedPage: true };
+	await save(options, { promptAnswer: "other.html" });
+	assert.equal(openedTabs, 1);
+	await save(options, { promptAnswer: null });
+	assert.equal(openedTabs, 0);
+});
+
 async function save(options, state) {
 	({ downloadEnd, existingFiles, uploadStatus, promptAnswer } = { downloadEnd: DOWNLOAD_COMPLETE, existingFiles: [], uploadStatus: 200, promptAnswer: null, ...state });
-	proofRequests.length = downloads = 0;
+	proofRequests.length = downloads = openedTabs = 0;
 	await downloadPage({ ...PAGE }, { addProof: true, proofMethod: "woleet", woleetKey: "key", proofCalendarUrls: [CALENDAR_URL], url: TAB.url, ...options });
 	await setImmediate();
 }
