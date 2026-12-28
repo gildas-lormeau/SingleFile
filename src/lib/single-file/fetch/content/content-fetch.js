@@ -59,7 +59,7 @@ async function onFetchFrame(message) {
 			status: response.status,
 			url: response.url,
 			headers: [...response.headers],
-			array: Array.from(new Uint8Array(await response.arrayBuffer()))
+			array: new Uint8Array(await response.arrayBuffer())
 		};
 	} catch (error) {
 		return {
@@ -76,22 +76,21 @@ async function onFetchResponse(message) {
 			pendingResponses.delete(message.requestId);
 		} else {
 			if (message.truncated) {
-				if (pendingResponse.array) {
-					pendingResponse.array = pendingResponse.array.concat(message.array);
-				} else {
-					pendingResponse.array = message.array;
-					pendingResponses.set(message.requestId, pendingResponse);
+				if (!pendingResponse.blocks) {
+					pendingResponse.blocks = [];
 				}
+				pendingResponse.blocks.push(message.array);
 				if (message.finished) {
-					message.array = pendingResponse.array;
+					message.array = joinBlocks(pendingResponse.blocks);
 				}
 			}
 			if (!message.truncated || message.finished) {
+				const array = message.array;
 				pendingResponse.resolve({
 					status: message.status,
 					url: message.url,
 					headers: getHeaders(message.headers),
-					arrayBuffer: async () => new Uint8Array(message.array).buffer
+					arrayBuffer: async () => toArrayBuffer(array)
 				});
 				pendingResponses.delete(message.requestId);
 			}
@@ -248,8 +247,26 @@ async function frameFetch(url, options) {
 		status: response.status,
 		url: response.url,
 		headers: getHeaders(response.headers),
-		arrayBuffer: async () => new Uint8Array(response.array).buffer
+		arrayBuffer: async () => toArrayBuffer(response.array)
 	};
+}
+
+function toArrayBuffer(array) {
+	if (array instanceof Uint8Array && array.byteOffset == 0 && array.byteLength == array.buffer.byteLength) {
+		return array.buffer;
+	}
+	return new Uint8Array(array).buffer;
+}
+
+function joinBlocks(blocks) {
+	const length = blocks.reduce((total, block) => total + block.length, 0);
+	const result = new Uint8Array(length);
+	let offset = 0;
+	blocks.forEach(block => {
+		result.set(block, offset);
+		offset += block.length;
+	});
+	return result;
 }
 
 function isStylesheetReferrerEmpty(url, { stylesheetURL, stylesheetReferrerPolicy } = {}) {
