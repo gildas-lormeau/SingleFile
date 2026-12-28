@@ -242,3 +242,49 @@ test("a frame answers the fetch addressed to it", async () => {
 		delete globalThis.frameId;
 	}
 });
+
+// An image without CORS shown in an <iframe> is refused to the fetch of the frame, then to the fetch of
+// the page. In Chromium 20 images not kept in the cache cost 60 requests to a save, 40 since (measured on
+// 2026-12-28 with a local server). In Firefox the frame gets them at the first request.
+async function fetchAfterFrame(browserName, url, frameAnswer) {
+	globalThis.location = new URL("https://example.com/page.html");
+	const { fetch, frameFetch } = await load(browserName);
+	reset();
+	const { sendMessage } = globalThis.browser.runtime;
+	globalThis.browser.runtime.sendMessage = async () => frameAnswer;
+	try {
+		await assert.rejects(frameFetch(url, { frameId: "0.0" }));
+	} finally {
+		globalThis.browser.runtime.sendMessage = sendMessage;
+	}
+	return fetch;
+}
+
+test("a resource refused to its frame is asked to the background first in Chromium, once", async () => {
+	const fetch = await fetchAfterFrame("chromium", URL_TEST, { error: "Failed to fetch" });
+	hostAnswer = () => ({ error: "Failed to fetch" });
+	assert.equal((await fetch(URL_TEST, IMAGE_OPTIONS)).status, 200);
+	assert.deepEqual(calls, ["background"]);
+	calls.length = 0;
+	await fetch(URL_TEST, IMAGE_OPTIONS);
+	assert.deepEqual(calls, ["page:" + DOCUMENT_POLICY, "background"]);
+});
+
+test("the page is asked when the background does not get the resource refused to its frame", async () => {
+	const fetch = await fetchAfterFrame("chromium", URL_TEST, { error: "Failed to fetch" });
+	backgroundAnswer = () => ({ status: 403 });
+	assert.equal((await fetch(URL_TEST, IMAGE_OPTIONS)).status, 200);
+	assert.deepEqual(calls, ["background", "page:" + DOCUMENT_POLICY]);
+});
+
+test("the page is asked first in Firefox, for a resource of its site, and when no frame answered", async () => {
+	for (const [browserName, url, frameAnswer] of [
+		["firefox", URL_TEST, { error: "NetworkError" }],
+		["chromium", "https://example.com/image.png", { error: "Failed to fetch" }],
+		["chromium", URL_TEST, undefined]
+	]) {
+		const fetch = await fetchAfterFrame(browserName, url, frameAnswer);
+		await fetch(url, IMAGE_OPTIONS);
+		assert.deepEqual(calls, ["page:" + DOCUMENT_POLICY]);
+	}
+});

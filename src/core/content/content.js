@@ -116,10 +116,11 @@ async function onMessage(message) {
 			if (result.done) {
 				downloadParser = null;
 				try {
-					await download.downloadPageForeground(result.value, {
+					const saved = await download.downloadPageForeground(result.value, {
 						foregroundSave: result.value.foregroundSave,
 						sharePage: result.value.sharePage,
 					});
+					return { cancelled: !saved };
 				} catch (error) {
 					return {
 						error: error && (error.message || error.toString())
