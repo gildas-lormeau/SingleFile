@@ -21,9 +21,10 @@
  *   Source.
  */
 
-/* global browser, document, location, setTimeout, addEventListener, XMLHttpRequest, Node, DOMParser, Blob, URL, Image, OffscreenCanvas, CustomEvent, TextDecoder, MutationObserver */
+/* global browser, document, location, setTimeout, clearTimeout, addEventListener, XMLHttpRequest, Node, DOMParser, Blob, URL, Image, OffscreenCanvas, CustomEvent, TextDecoder, MutationObserver */
 
 const MAX_CONTENT_SIZE = 32 * (1024 * 1024);
+const AUTO_SAVE_LOAD_TIMEOUT = 30 * 1000;
 const ARCHIVE_SCAN_LENGTH = 1024 * 1024;
 
 const LOCAL_PAGE_PROTOCOLS = ["file:", "content:", "moz-extension:", "chrome-extension:", "safari-web-extension:"];
@@ -208,7 +209,7 @@ function init() {
 async function initAutoSavePage(message) {
 	optionsAutoSave = message.options;
 	if (document.readyState != "complete") {
-		await new Promise(resolve => globalThis.addEventListener("load", resolve));
+		await waitForDocumentComplete();
 	}
 	await autoSavePage();
 	if (optionsAutoSave.autoSaveRepeat) {
@@ -220,6 +221,25 @@ async function initAutoSavePage(message) {
 			}
 		}, optionsAutoSave.autoSaveRepeatDelay * 1000);
 	}
+}
+
+function waitForDocumentComplete() {
+	return new Promise(resolve => {
+		let timeoutReached;
+		const timeout = setTimeout(() => {
+			timeoutReached = true;
+			onReadyStateChange();
+		}, AUTO_SAVE_LOAD_TIMEOUT);
+		document.addEventListener("readystatechange", onReadyStateChange);
+
+		function onReadyStateChange() {
+			if (document.readyState == "complete" || (timeoutReached && document.readyState == "interactive")) {
+				clearTimeout(timeout);
+				document.removeEventListener("readystatechange", onReadyStateChange);
+				setTimeout(resolve);
+			}
+		}
+	});
 }
 
 async function autoSavePage() {
