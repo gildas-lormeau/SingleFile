@@ -101,7 +101,7 @@ function fetchResource(url, options = {}, includeRequestId) {
 					} else {
 						resolve({
 							arrayBuffer: xhrRequest.response,
-							array: Array.from(new Uint8Array(xhrRequest.response)),
+							array: new Uint8Array(xhrRequest.response),
 							headers: parseHeaders(xhrRequest.getAllResponseHeaders()),
 							status: xhrRequest.status,
 							url: xhrRequest.responseURL

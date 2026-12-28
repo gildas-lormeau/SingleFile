@@ -170,14 +170,18 @@ async function onFetchResponse(message) {
 			pendingResponses.delete(message.requestId);
 		} else {
 			if (message.truncated) {
-				if (pendingResponse.array) {
-					pendingResponse.array = pendingResponse.array.concat(message.array);
-				} else {
-					pendingResponse.array = message.array;
-					pendingResponses.set(message.requestId, pendingResponse);
+				if (!pendingResponse.blocks) {
+					pendingResponse.blocks = [];
 				}
+				pendingResponse.blocks.push(message.array instanceof Uint8Array ? message.array : Uint8Array.from(message.array));
 				if (message.finished) {
-					message.array = pendingResponse.array;
+					const length = pendingResponse.blocks.reduce((total, block) => total + block.length, 0);
+					message.array = new Uint8Array(length);
+					let offset = 0;
+					pendingResponse.blocks.forEach(block => {
+						message.array.set(block, offset);
+						offset += block.length;
+					});
 				}
 			}
 			if (!message.truncated || message.finished) {

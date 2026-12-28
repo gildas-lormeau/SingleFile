@@ -1,0 +1,1847 @@
+<!DOCTYPE html>
+<html lang="it">
+
+<head>
+	<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+	<title>Guida di SingleFile</title>
+	<link rel="stylesheet" href="help.css">
+	<meta name="viewport" content="width=device-width,initial-scale=1">
+	<meta name="color-scheme" content="light dark">
+	<link rel="icon" href="/src/ui/resources/icon_128.png">
+</head>
+
+<body>
+	<div>
+		<div id="titleBorder">
+			<h2>SingleFile</h2>
+			<h4>Salva una pagina completa in un solo file HTML</h4>
+		</div>
+		<span id="index">
+			<a href="#getting-started">Per iniziare</a> -
+			<a href="#general-notes">Note aggiuntive</a> -
+			<a href="#options">Descrizione delle opzioni</a> -
+			<a href="#multi-page-archives">Archivi con più pagine</a> -
+			<a href="#annotation-editor">Editor delle annotazioni</a> -
+			<a href="#notes">Note tecniche</a> -
+			<a href="#template-variables">Variabili del modello</a> -
+			<a href="#template-functions">Funzioni del modello</a> -
+			<a href="#external-messages">Integrazione con altre estensioni</a> -
+			<a href="#known-issues">Problemi noti</a> -
+			<a href="#unknown-issues">Risolvere problemi sconosciuti</a> -
+			<a href="#contributors">Collaboratori</a> </span>
+		<hr>
+		<ol>
+			<li><a id="getting-started">Per iniziare</a>
+				<ul>
+					<li>Aspetta che la pagina sia caricata del tutto.</li>
+					<li>Fai clic sul pulsante di SingleFile <img src="../resources/icon_16.png" class="icon"> nella
+						barra delle estensioni per elaborare e salvare la pagina.</li>
+					<li>Mentre una pagina viene elaborata, puoi fare di nuovo clic sul pulsante per annullare.</li>
+				</ul>
+			</li>
+			<li><a id="general-notes">Note aggiuntive</a>
+				<ul>
+					<li>Per salvare più schede, selezionale prima e poi fai clic sul pulsante di SingleFile <img
+							src="../resources/icon_16.png" class="icon">.</li>
+					<li>Apri il menu contestuale facendo clic destro sul pulsante di SingleFile <img
+							src="../resources/icon_16.png" class="icon"> nella barra delle estensioni o sulla pagina. Ti
+						permette di salvare: <ul>
+							<li>la scheda corrente,</li>
+							<li>oppure il contenuto selezionato,</li>
+							<li>oppure il riquadro (frame) selezionato.</li>
+						</ul>
+					</li>
+					<li>Puoi anche elaborare più schede con un solo clic e salvare: <ul>
+							<li id="selectableTabsMenu">le schede selezionate,</li>
+							<li>oppure le schede non appuntate,</li>
+							<li>oppure tutte le schede,</li>
+							<li>oppure le schede del gruppo della scheda corrente.</li>
+						</ul>
+					</li>
+					<li>Puoi anche salvare più schede in un solo file, o costruire un file così in più passaggi: vedi <a
+							href="#multi-page-archives">Archivi con più pagine</a>.</li>
+					<li id="autoSaveMenu">Il menu contestuale permette anche di attivare il salvataggio automatico di: <ul>
+							<li>la scheda corrente,</li>
+							<li>oppure le schede non appuntate,</li>
+							<li>oppure tutte le schede.</li>
+						</ul>
+					</li>
+					<li>Puoi evidenziare il testo, aggiungere note, formattare e togliere contenuti prima di salvare la pagina con l'<a
+							href="#annotation-editor">Editor delle annotazioni</a>, scegliendo "Annota e salva la pagina..."
+						nel menu contestuale</li>
+					<li id="autoSaveHint">Con il salvataggio automatico attivo, le pagine vengono salvate da sole ogni volta
+						che finiscono di caricarsi (oppure prima
+						di essere chiuse, in caso contrario). Il contenuto che una pagina carica mentre scorri viene salvato solo se
+						ci sei arrivato scorrendo.</li>
+					<li>Scegli "Salva selezione" nel menu contestuale senza aver selezionato nulla per far comparire un
+						selettore che ti aiuta a scegliere il contenuto passandoci sopra con il mouse.</li>
+					<li>Puoi personalizzare le voci dei menu e il loro ordine nella sezione "Menu" della
+						pagina delle opzioni.</li>
+					<li>Fai clic destro sul pulsante di SingleFile e scegli "Opzioni" per aprire la pagina delle opzioni.</li>
+					<li id="saveToGDriveHint">Attiva l'opzione "Destinazione &gt; carica su Google Drive" per caricare
+						le pagine su Google Drive</li>
+					<li id="shortcutsSection">Puoi usare la scorciatoia personalizzabile Ctrl+Maiusc+Y per salvare la scheda corrente
+						o le schede evidenziate. Se nella pagina c'è del testo selezionato, questa scorciatoia salva solo
+						il contenuto selezionato invece della pagina intera.
+						Per salvare sempre la pagina intera, assegna una scorciatoia al comando "Salva le schede selezionate
+						(pagine intere)", che non ha una scorciatoia predefinita.
+						In Firefox vai in about:addons e scegli "Gestisci scorciatoie estensioni" nel menu con l'ingranaggio per
+						cambiarla. In Chrome vai in chrome://extensions/shortcuts.</li>
+					<li>La cartella di salvataggio predefinita è la cartella dei download impostata nel browser: vedi about:preferences
+						in Firefox, chrome://settings in Chrome e Impostazioni > Generali > Posizione dei file scaricati in
+						Safari.</li>
+				</ul>
+			</li>
+			<li><a id="options">Descrizione delle opzioni</a>
+				<p>Puoi personalizzare SingleFile dalla pagina delle opzioni. Fai clic destro sul pulsante di SingleFile <img
+						src="../resources/icon_16.png" class="icon"> nella barra del browser e scegli "Opzioni"/"Gestisci
+					estensione" nel menu contestuale per aprire la pagina delle opzioni.</p>
+				<p>Profili</p>
+				<ul>
+					<li>
+						<p>Un profilo è un insieme di opzioni scelte dall'utente, associato a un nome unico.</p>
+						<p>L'elenco a discesa in alto a destra nella pagina delle opzioni ti permette di scegliere un profilo e
+							modificarne le opzioni. I pulsanti accanto all'elenco servono
+							rispettivamente a creare, eliminare e rinominare un profilo. </p>
+					</li>
+					<li>
+						<p>Puoi scegliere il profilo predefinito dal menu contestuale di SingleFile. La scelta
+							resta valida e vale per tutte le schede. </p>
+					</li>
+					<li>
+						<p>Puoi anche scavalcare il profilo predefinito associando un profilo a un indirizzo completo o parziale.
+							Vedi la descrizione delle <a href="#auto-settings-rules">Regole di impostazione automatica</a>
+							per saperne di più. </p>
+					</li>
+				</ul>
+				<p>Interfaccia utente</p>
+				<ul>
+					<li data-options-label="addMenuEntryLabel"> <span class="option">Opzione: aggiungi la voce nel menu
+							contestuale della pagina</span>
+						<p>Spunta questa opzione per mostrare una voce di SingleFile nel menu contestuale della pagina. Il
+							menu contestuale del pulsante di SingleFile <img src="../resources/icon_16.png" class="icon"> nella
+							barra delle estensioni compare comunque, che l'opzione sia spuntata o no. </p>
+						<p>Le voci dei menu si possono personalizzare nella sezione "Menu" della pagina delle opzioni, vedi <a
+								href="#menus">Menu</a>.</p>
+						<p class="notice">Si consiglia di <u>spuntare</u> questa opzione</p>
+					</li>
+					<li data-options-label="shadowEnabledLabel"> <span class="option">Opzione: copri la pagina con un'ombra
+							durante l'elaborazione</span>
+						<p>Spunta questa opzione per coprire la pagina con un'ombra mentre SingleFile recupera le risorse
+							della pagina. Ti ricorda che non devi chiudere la scheda. </p>
+						<p class="notice">Si consiglia di <u>spuntare</u> questa opzione</p>
+					</li>
+					<li data-options-label="openSavedPageLabel" id="openSavedPageOption"> <span class="option">Opzione:
+							apri le pagine salvate in una nuova scheda</span>
+						<p>Spunta questa opzione per mostrare la pagina salvata in una nuova scheda. Può essere utile, per
+							esempio, per controllare che la pagina sia stata salvata bene.</p>
+					</li>
+					<li data-options-label="autoCloseLabel" id="autoCloseOption"> <span class="option">Opzione:
+							chiudi la scheda dopo il
+							salvataggio della pagina</span>
+						<p>Spunta questa opzione per chiudere da sola la scheda dopo aver salvato la pagina che contiene. </p>
+					</li>
+					<li data-options-label="buttonSaveSelectionLabel"> <span class="option">Opzione: salva la
+							selezione, se c'è, quando si fa clic sul pulsante di SingleFile</span>
+						<p>Spunta questa opzione per salvare solo il contenuto selezionato quando fai clic sul pulsante di SingleFile
+							mentre nella pagina c'è qualcosa di selezionato. Se non c'è nulla di selezionato, viene salvata
+							la pagina intera. Le voci del menu contestuale non dipendono da questa opzione.</p>
+					</li>
+					<li data-options-label="customShortcutLabel">
+						<span class="option">Opzione: comando della scorciatoia da tastiera</span>
+						<p>Usa questa opzione per scegliere quale comando di scorciatoia personalizzata (definito nella pagina
+							delle scorciatoie delle estensioni del browser) attiva il profilo corrente. Quando qui è
+							assegnata una scorciatoia, usandola la pagina viene salvata con le impostazioni di questo profilo. A differenza
+							di Ctrl+Maiusc+Y, i comandi di scorciatoia personalizzati salvano sempre la pagina intera, anche quando nella pagina
+							c'è del testo selezionato.</p>
+					</li>
+				</ul>
+				<p>Nome file</p>
+				<ul>
+					<li data-options-label="filenameTemplateLabel"> <span class="option">Opzione: modello</span>
+						<p>Il modello ti permette di personalizzare il nome dei file delle pagine salvate. Puoi usare qualsiasi
+							carattere valido e "/" per creare sottocartelle (con l'opzione "salva le pagine in background" attiva).
+							Puoi anche usare in qualsiasi punto del modello le variabili di <a href="#template-variables">questo elenco</a> e
+							le funzioni di <a href="#template-functions">questo elenco</a>.</p>
+						<p>I caratteri non validi vengono trasformati da soli e ridotti a trattini bassi. I nomi dei file
+							non possono superare i 192 caratteri e, se sono più lunghi, vengono accorciati. I caratteri non validi sono:
+							<code>[</code> <code>~</code> <code>+</code> <code>\</code> <code>?</code> <code>%</code>
+							<code>*</code> <code>:</code> <code>|</code> <code>"</code> <code>&lt;</code>
+							<code>&gt;</code> e i caratteri di controllo da 0 a 31 della tabella ASCII. Quando vuoi
+							personalizzare la barra informativa, puoi far precedere i caratteri speciali <code>%</code>,
+							<code>&lt;</code>, <code>&gt;</code>, <code>{</code>, <code>}</code>, <code>|</code>,
+							<code>[</code> e <code>]</code> da <code>\</code> (per esempio <code>\&gt;</code>) per tenerli nel
+							testo della barra informativa.
+						</p>
+						<p>Esempi di modello:</p>
+						<ul>
+							<li><code>{page-title} ({date-iso} {time-locale}).html</code> produce nomi di file come
+								"Introduzione a SingleFile (2018-09-15 23：06：03).html" per una pagina che ha
+								come titolo "Introduzione a SingleFile".</li>
+							<li><code>archives/{url-last-segment} - {date-iso}</code> produce nomi di file come
+								"welcome - 2018-09-15" per una pagina che si trova su https://example.com/welcome.html. I file
+								vengono salvati nella sottocartella "archives".</li>
+							<li><code>archives/{year-locale}/{month-locale}/{day-locale}/{page-title}.html</code>
+								produce nomi di file come "Introduzione a SingleFile.html" messi in 3 sottocartelle
+								dentro la cartella "archives", una per ogni parte della data di salvataggio (per esempio
+								"2018/9/15/Introduzione a SingleFile.html").</li>
+						</ul>
+					</li>
+					<li data-options-label="filenameMaxLengthLabel"> <span class="option">Opzione: lunghezza massima</span>
+						<p>Scrivi la lunghezza massima del nome del file (senza l'estensione) e la sua unità (byte o
+							caratteri).</p>
+					</li>
+					<li data-options-label="filenameReplacementCharacterLabel"> <span class="option">Opzione: carattere di
+							sostituzione</span>
+						<p>Scrivi il carattere usato al posto dei caratteri non validi nel nome del file.</p>
+					</li>
+					<li data-options-label="filenameReplacementsLabel">
+						<span class="option">Opzione: caratteri sostituiti nei nomi dei file</span>
+						<p>Ogni riga della tabella sostituisce un carattere del nome del file con un altro. Modifica la
+							seconda colonna per cambiare ciò che diventa un carattere, lasciala vuota per usare il carattere
+							di sostituzione qui sopra, ed elimina una riga per lasciare il carattere com'è. La prima colonna
+							accetta anche un intervallo di caratteri (per esempio <code>\x00-\x1f</code>) e le sequenze
+							da <code>\x00</code> a <code>\xff</code>. Scrivi un nome di file nel campo di prova per vedere il
+							risultato.</p>
+					</li>
+					<li data-options-label="replaceEmojisInFilenameLabel">
+						<span class="option">Opzione: sostituisci le emoji con il testo</span>
+						<p>Spunta questa opzione per sostituire le emoji nel nome del file con la loro descrizione testuale Unicode.
+						</p>
+					</li>
+					<li data-options-label="saveFilenameTemplateDataLabel">
+						<span class="option">Opzione: salvare i dati del modello del nome del file nella pagina</span>
+						<p>Spunta questa opzione per salvare nella pagina i dati del modello del nome del file. Ti permette di recuperare
+							i dati del modello usati quando la pagina è stata salvata e, per esempio, di fare in modo che il file
+							venga salvato nella stessa cartella del file originale quando salvi di nuovo la pagina.
+						</p>
+					</li>
+					<li data-options-label="confirmFilenameLabel" id="confirmFilenameOption"> <span
+							class="option">Opzione: apri la finestra di dialogo "Salva come"
+							per confermare il nome del file</span>
+						<p>Spunta questa opzione per mostrare la finestra "Salva come" e confermare il nome del file prima
+							di salvare la pagina. Se l'opzione "salva le pagine in background" non è spuntata, al posto della
+							finestra "Salva come" compare una semplice richiesta del nome. </p>
+					</li>
+					<li data-options-label="filenameConflictActionLabel" id="filenameConflictActionOption"> <span
+							class="option">Opzione: risoluzione
+							conflitto nome file</span>
+						<p>Scegli cosa fare quando il nome del file della pagina salvata è uguale a quello di file
+							già presenti sul disco. L'azione "salta i file doppi" riconosce i doppioni solo
+							tra i file scaricati durante la sessione di navigazione in corso.</p>
+					</li>
+				</ul>
+				<p>Formato del file</p>
+				<ul>
+					<li data-options-label="fileFormatSelectLabel">
+						<span class="option">Opzione: formato</span>
+						<p>Scegli il formato del file salvato:
+						</p>
+						<ul>
+							<li><code>"HTML"</code>: file HTML (formato predefinito). Questo formato produce file HTML che
+								non hanno bisogno di JavaScript per essere aperti.
+							</li>
+							<li><code>"ZIP autoestraente (universale)"</code>: file ZIP autoestraente che si può
+								aprire su qualsiasi piattaforma. Questo formato produce file più piccoli del formato "HTML" ma
+								richiede che JavaScript sia attivo per aprire il file.
+							</li>
+							<li><code>"ZIP autoestraente"</code>: file ZIP autoestraente che si può
+								aprire su qualsiasi piattaforma da HTTP ma, in alcuni browser (per esempio
+								quelli basati su Chromium o WebKit), non dal disco se SingleFile non è installato. Questo formato
+								produce file più piccoli (circa l'1%) del formato "ZIP autoestraente (universale)".
+							</li>
+							<li><code>"ZIP"</code>: file ZIP. Questo formato produce file ZIP che non si possono aprire in un
+								browser ma si possono aprire nell'editor delle annotazioni.
+							</li>
+						</ul>
+					</li>
+					<li data-options-label="passwordLabel">
+						<span class="option">Opzione: password</span>
+						<p>Scrivi una password per cifrare il file ZIP con AES-256 (compatibile con WinZip). Attenzione: se
+							perdi la password, non potrai più aprire il file. Attivare questa opzione
+							aumenta il lavoro del processore e il tempo necessario per salvare o leggere una pagina.</p>
+					</li>
+					<li data-options-label="insertEmbeddedImageLabel">
+						<span class="option">Opzione: immagine incorporata</span>
+						<p>Spunta una delle opzioni per incorporare un'immagine quando salvi la pagina come file ZIP
+							(autoestraente o no). Ti permette di vedere la pagina salvata come immagine PNG quando
+							cambi l'estensione del nome del file in ".png".
+						</p>
+					</li>
+					<li data-options-label="createRootDirectoryLabel">
+						<span class="option">Opzione: crea una cartella principale</span>
+						<p>Spunta questa opzione per creare una cartella principale nel file ZIP. Il nome della cartella è formato da
+							un'indicazione di data e ora e dall'identificativo della scheda in cui è mostrata la pagina salvata.
+						</p>
+					</li>
+					<li data-options-label="archiveDedupPagesLabel">
+						<span class="option">Opzione: memorizza una sola volta i file condivisi dalle pagine di un archivio
+							multipagina</span>
+						<p>Spunta questa opzione per memorizzare una sola volta i file che più pagine di un <a
+								href="#multi-page-archives">archivio multipagina</a> hanno in comune (per esempio immagini, caratteri,
+							fogli di stile). L'archivio è più piccolo quando le sue pagine vengono dallo stesso sito. Nel file
+							ZIP, ogni file doppio è sostituito da un collegamento simbolico al file memorizzato. Gli
+							strumenti che non gestiscono i collegamenti simbolici nei file ZIP (per esempio Esplora file di Windows)
+							estraggono un piccolo file di testo al posto del file doppio.
+						</p>
+					</li>
+					<li data-options-label="archiveTableOfContentsLabel">
+						<span class="option">Opzione: aggiungi un indice agli archivi multipagina</span>
+						<p>Togli la spunta a questa opzione per salvare un <a href="#multi-page-archives">archivio multipagina</a> senza
+							il suo indice. L'archivio si apre allora sulla prima pagina, e le altre pagine si possono
+							raggiungere solo attraverso i link delle pagine salvate.
+						</p>
+					</li>
+					<li data-options-label="archiveMarkUnarchivedLinksLabel">
+						<span class="option">Opzione: contrassegna i link alle pagine non presenti nell'archivio
+							multipagina</span>
+						<p>Spunta questa opzione per mostrare una piccola freccia dopo ogni link che porta a una pagina che
+							non è stata salvata nell'<a href="#multi-page-archives">archivio multipagina</a>. Un link così apre
+							il sito originale. La freccia viene aggiunta quando l'archivio viene mostrato, le pagine salvate
+							non vengono modificate.
+						</p>
+					</li>
+					<li data-options-label="archivePageTransitionsLabel">
+						<span class="option">Opzione: transizioni tra le pagine negli archivi multipagina</span>
+						<p>Scegli la transizione mostrata quando si passa da una pagina di un <a
+								href="#multi-page-archives">archivio multipagina</a> a un'altra:
+						</p>
+						<ul>
+							<li><code>"quando le pagine salvate lo richiedono"</code>: la transizione compare solo quando
+								la pagina che si lascia la chiede nei suoi fogli di stile (predefinito).</li>
+							<li><code>"dissolvenza"</code>: compare sempre una dissolvenza.</li>
+							<li><code>"nessuna"</code>: non compare nessuna transizione.</li>
+						</ul>
+						<p>Non compare nessuna transizione quando il sistema è impostato per ridurre le animazioni.</p>
+					</li>
+					<li data-options-label="disableCompressionLabel">
+						<span class="option">Opzione: disabilita la compressione</span>
+						<p>Spunta questa opzione per non comprimere il file ZIP. Può ridurre il lavoro del
+							processore e il tempo necessario per salvare una pagina, ma aumenta la dimensione del
+							file ottenuto.</p>
+					</li>
+					<li data-options-label="preventAppendedDataLabel">
+						<span class="option">Opzione: non aggiungere dati dopo i dati ZIP</span>
+						<p>Spunta questa opzione per togliere i dati aggiunti dopo i dati ZIP. Il file ottenuto può essere
+							più facile da aprire con alcuni programmi per archivi che non gestiscono i file ZIP con dati aggiunti.
+							Attivare questa opzione aumenta il tempo necessario per salvare una pagina.
+						</p>
+					</li>
+					<li data-options-label="insertTextBodyLabel">
+						<span class="option">Opzione: rendi il testo ricercabile</span>
+						<p>Spunta questa opzione per inserire il testo della pagina salvata nel file ZIP
+							autoestraente. Così, per esempio, si possono cercare le pagine partendo dal testo. Se
+							il formato scelto è "ZIP autoestraente (universale)", il testo è
+							codificato in UTF-8 ma la pagina è dichiarata in ISO-8859-1.
+						</p>
+					</li>
+				</ul>
+				<p>Contenuto HTML</p>
+				<ul>
+					<li data-options-label="compressHTMLLabel"> <span class="option">Opzione: comprimi il contenuto
+							HTML</span>
+						<p>Spunta questa opzione per togliere tutti i commenti HTML e i tag, gli spazi, le virgolette e
+							i caratteri vuoti che non servono. Aiuta a ridurre la dimensione del file senza
+							alterare il documento.</p>
+						<p class="notice">Si consiglia di <u>spuntare</u> questa opzione</p>
+					</li>
+					<li data-options-label="removeHiddenElementsLabel"> <span class="option">Opzione: rimuovi gli elementi
+							nascosti</span>
+						<p>Spunta questa opzione per togliere tutti gli elementi nascosti. Può aiutare a ridurre la
+							dimensione del file senza alterare il documento. Può anche aumentare il lavoro del processore e
+							il tempo necessario per salvare una pagina.</p>
+						<p class="notice">Si consiglia di <u>spuntare</u> questa opzione</p>
+					</li>
+					<li data-options-label="removedElementsSelectorLabel"> <span class="option">Opzione: rimuovi elementi
+							specifici</span>
+						<p>Usa questa opzione per togliere elementi dalla pagina indicando un elenco di selettori CSS
+							separati da virgole.</p>
+					</li>
+					<li data-options-label="insertMetaCSPLabel"> <span class="option">Opzione: imposta i criteri di sicurezza
+							dei contenuti</span>
+						<p>Spunta questa opzione per aggiungere un tag meta con un criterio che impedisce il caricamento di qualsiasi
+							risorsa esterna.</p>
+						<p class="notice">Si consiglia di <u>spuntare</u> questa opzione</p>
+					</li>
+					<li data-options-label="insertCanonicalLinkLabel"> <span class="option">Opzione: salva il link canonico
+							della pagina</span>
+						<p>Spunta questa opzione per inserire un elemento link che punta all'indirizzo da cui è stata salvata la pagina,
+							così la copia salvata dichiara ancora da dove viene. Un link canonico già presente nella
+							pagina viene lasciato com'è, e non viene inserito nulla quando la pagina non è salvata da un indirizzo
+							HTTP(S).</p>
+					</li>
+					<li data-options-label="removeFramesLabel"> <span class="option">Opzione: rimuovi i riquadri (frame)</span>
+						<p>Spunta questa opzione per togliere tutti gli elementi frame e iframe. Può
+							ridurre molto la dimensione del file, e il più delle volte senza alterare il documento. Può
+							anche ridurre il tempo necessario per salvare una pagina.</p>
+					</li>
+					<li data-options-label="saveOriginalURLsLabel"> <span class="option">Opzione: salva gli indirizzi originali
+							delle risorse incorporate</span>
+						<p>Spunta questa opzione per salvare gli indirizzi (URL) delle risorse incorporate nella pagina salvata. Per i
+							contenuti HTML gli indirizzi sono memorizzati in attributi il cui nome comincia con "data-sf-original-" ed è seguito dal
+							nome dell'attributo originale (per esempio "data-sf-original-src", "data-sf-original-href").
+							Per i contenuti CSS, gli indirizzi sono memorizzati come commenti che cominciano con "original URL:".</p>
+					</li>
+					<li data-options-label="removeInfobarSavedDateLabel">
+						<span class="option">Opzione: non includere la data di salvataggio</span>
+						<p>Spunta questa opzione per togliere la data di salvataggio inclusa nella pagina salvata e mostrata nella
+							barra informativa. Quando la pagina è salvata come file ZIP o ZIP autoestraente, i file al suo interno hanno la data del 1° gennaio 1980 e nemmeno l'ora del salvataggio viene registrata nel file: salvando due volte la stessa pagina senza modifiche si ottiene lo stesso file, a meno che sia protetto da una password.</p>
+					</li>
+					<li data-options-label="saveRawPageLabel"> <span class="option">Opzione: salva la pagina grezza</span>
+						<p>Spunta questa opzione per salvare il file HTML grezzo ricevuto dal browser. Con questa opzione
+							spuntata, la pagina viene salvata come se JavaScript fosse disattivato. Può
+							alterare il documento.</p>
+						<p class="notice">Si consiglia di <u>non spuntare</u> questa opzione</p>
+					</li>
+				</ul>
+				<p>Barra informativa</p>
+				<ul>
+					<li data-options-label="displayInfobarLabel" id="displayInfobarOption"> <span class="option">Opzione:
+							mostra una barra informativa quando
+							si guarda una pagina salvata</span>
+						<p>Spunta questa opzione per mostrare il pulsante ℹ in alto a destra quando guardi una pagina
+							salvata. Facendo clic su questo pulsante puoi avere più informazioni sulla data di salvataggio e aprire
+							l'indirizzo originale.</p>
+						<p class="notice">Si consiglia di <u>spuntare</u> questa opzione</p>
+						<p class="notice">In Firefox 153 e successivi, la barra informativa compare solo se il permesso
+							"Accedere ai file locali del computer" è attivo in "Permessi e dati" nella pagina dell'estensione
+							in about:addons. Nei browser basati su Chromium deve essere attiva l'opzione "Consenti l'accesso agli URL
+							dei file" nella pagina dell'estensione.</p>
+					</li>
+					<li data-options-label="infobarTemplateLabel"> <span class="option">Opzione: modello del contenuto della
+							barra informativa</span>
+						<p>Il modello ti permette di personalizzare il contenuto mostrato nella barra informativa. Puoi usare qualsiasi
+							carattere valido, <code>\n</code> per andare a capo o <code>\t</code> per le tabulazioni. Puoi anche usare
+							in qualsiasi punto del modello le variabili di <a href="#template-variables">questo elenco</a>. Se
+							il modello o il contenuto ottenuto è vuoto, la barra informativa mostra la data di
+							salvataggio. </p>
+						<p>Esempi di modello:</p>
+						<ul>
+							<li><code>{url-href} ({date-iso})</code> produce contenuti come "https://www.example.com
+								(2018-09-15 23 06 03)".</li>
+							<li><code>Titolo: {page-title}</code> produce contenuti come "Titolo: Example Domain" per
+								una pagina che ha come titolo "Example Domain".</li>
+						</ul>
+					</li>
+					<li data-options-label="confirmInfobarLabel"> <span class="option">Opzione: apri una finestra per
+							modificare il contenuto della barra informativa</span>
+						<p>Spunta questa opzione per mostrare una finestra in cui confermare il contenuto della barra informativa prima
+							di salvare la pagina. Il contenuto si può scrivere su più righe: premi Invio per aggiungere una
+							riga, e Ctrl+Invio o il pulsante "OK" per confermare. Sui dispositivi touch compare invece la finestra
+							del browser e un a capo si scrive <code>\n</code>.</p>
+					</li>
+					<li data-options-label="includeInfobarLabel"> <span class="option">Opzione: includi la barra informativa nella
+							pagina salvata</span>
+						<p>Spunta questa opzione per mostrare il pulsante ℹ in alto a destra quando guardi una pagina
+							salvata in un browser in cui SingleFile non è installato.</p>
+					</li>
+					<li data-options-label="openInfobarLabel"> <span class="option">Opzione: tieni aperta la barra
+							informativa</span>
+						<p>Spunta questa opzione per tenere aperta la barra informativa quando guardi una pagina salvata.</p>
+					</li>
+					<li data-options-label="animateInfobarLabel"> <span class="option">Opzione: anima la barra
+							informativa</span>
+						<p>Spunta questa opzione per far lampeggiare la barra informativa e mostrare un anello che si allarga quando si apre
+							una pagina salvata. L'animazione si ferma quando la barra informativa viene aperta, e non parte quando il sistema
+							è impostato per ridurre le animazioni.</p>
+					</li>
+				</ul>
+				<p>Fogli di stile</p>
+				<ul>
+					<li data-options-label="removeUnusedStylesLabel"> <span class="option">Opzione: rimuovi gli stili non
+							usati</span>
+						<p>Spunta questa opzione per togliere tutte le regole e gli stili CSS che non corrispondono a nessun elemento della
+							pagina salvata. Non altera il documento e può ridurre molto la
+							dimensione del file. Aumenta anche il lavoro del processore e il tempo necessario per salvare una
+							pagina.</p>
+						<p class="notice">Si consiglia di <u>spuntare</u> questa opzione</p>
+					</li>
+					<li data-options-label="removeAlternativeMediasLabel"> <span class="option">Opzione: rimuovi i
+							fogli di stile per dispositivi diversi dallo schermo</span>
+						<p>Spunta questa opzione per togliere i fogli di stile che non servono per lo schermo, come
+							quelli per l'anteprima di stampa e per la sintesi vocale. Può aiutare a
+							ridurre la dimensione del file.</p>
+					</li>
+					<li data-options-label="applyPrintStylesheetsLabel"> <span class="option">Opzione: applica i
+							fogli di stile di stampa (salva la pagina come verrebbe stampata)</span>
+						<p>Spunta questa opzione per salvare la pagina con l'impaginazione che il sito prevede per la stampa. Sui
+							siti che ne hanno una, questa impaginazione di solito mostra l'articolo senza la navigazione e
+							la pubblicità. I fogli di stile scritti per la stampa vengono applicati quando la pagina salvata è
+							mostrata sullo schermo, e quelli scritti solo per lo schermo vengono tolti. Con
+							questa opzione spuntata, l'opzione "rimuovi gli elementi nascosti" viene ignorata, perché
+							l'impaginazione di stampa può mostrare elementi nascosti sullo schermo. Il file può quindi
+							essere più grande. Questa opzione non ha effetto su un sito che non ha un foglio di stile per la stampa.</p>
+						<p class="notice">Si consiglia di <u>non spuntare</u> questa opzione</p>
+					</li>
+					<li data-options-label="groupDuplicateStylesheetsLabel"> <span class="option">Opzione: raggruppa
+							i fogli di stile doppi</span>
+						<p>Spunta questa opzione per raggruppare tutti i fogli di stile interni doppi. Non dovrebbe
+							alterare il documento e può ridurre molto la dimensione del file. Questa
+							opzione viene ignorata con i formati di archivio basati su file ZIP. Per funzionare bene, questa opzione
+							richiede che JavaScript sia attivo.</p>
+						<p class="notice">Si consiglia di <u>non spuntare</u> questa opzione</p>
+					</li>
+					<li data-options-label="moveStylesInHeadLabel"> <span class="option">Opzione: sposta nell'elemento head
+							gli stili che si trovano fuori</span>
+						<p>
+							Spunta questa opzione per spostare dentro l'elemento head tutti gli elementi style che si trovano
+							fuori. Può servire a evitare un FOUC ("lampo di contenuto senza stile") quando
+							si apre una pagina salvata.</p>
+						<p class="notice">Si consiglia di <u>non spuntare</u> questa opzione</p>
+					</li>
+					<li data-options-label="customStylesheetLabel"> <span class="option">Opzione: applica un foglio di stile
+							personalizzato prima di salvare la pagina</span>
+						<p>Usa questa opzione per inserire regole CSS nella pagina, e nei suoi riquadri, subito prima del
+							salvataggio. Vengono inserite come ultimo foglio di stile, quindi prevalgono sugli stili della
+							pagina, e valgono già quando SingleFile individua gli elementi nascosti, quindi possono anche
+							mantenere un elemento che la pagina nasconde. Per esempio, un sito di chat può tagliare le domande a poche
+							righe; una regola che toglie il taglio fa vedere per intero nella pagina salvata. Il foglio di stile viene
+							salvato con la pagina.</p>
+					</li>
+				</ul>
+				<p>Immagini</p>
+				<ul>
+					<li data-options-label="groupDuplicateImagesLabel"> <span class="option">Opzione: raggruppa le immagini
+							doppie</span>
+						<p>Spunta questa opzione per non salvare più volte le immagini doppie. Nei browser moderni non dovrebbe
+							alterare il documento e può ridurre molto la dimensione del
+							file. Questa opzione viene ignorata con i formati di archivio basati su file ZIP.</p>
+						<p class="notice">Si consiglia di <u>spuntare</u> questa opzione</p>
+					</li>
+					<li data-options-label="loadDeferredContentLabel"> <span class="option">Opzione: salva il contenuto caricato durante
+							lo scorrimento</span>
+						<p>Spunta questa opzione per salvare tutto il contenuto differito (immagini, riquadri e i messaggi che una pagina
+							toglie mentre scorri) che non è ancora mostrato.
+							Può aiutare a salvare tutte le immagini senza scorrere la pagina. Questa funzione fa del suo
+							meglio ma non è garantito che funzioni su tutti i siti. Aumenta anche il tempo necessario per
+							salvare una pagina.
+						</p>
+						<p>Questa opzione non ha effetto sul salvataggio automatico, che salva la pagina com'è mostrata. Per
+							salvare in automatico una pagina con tutto il suo contenuto, scorrila prima che venga salvata.
+						</p>
+						<p class="notice">Si consiglia di <u>spuntare</u> questa opzione</p>
+					</li>
+					<li data-options-label="loadDeferredContentMaxIdleTimeLabel"> <span class="option">Opzione: tempo massimo
+							di inattività (ms)</span>
+						<p>Scrivi il tempo massimo di attesa per il contenuto differito. Puoi aumentare questo valore se,
+							per esempio, la rete o il computer sono lenti. Altrimenti puoi anche diminuirlo.</p>
+					</li>
+					<li data-options-label="loadDeferredContentDispatchScrollEventLabel"> <span class="option">Opzione: simula
+							lo scorrimento</span>
+						<p>Spunta questa opzione per inviare l'<a
+								href="https://developer.mozilla.org/docs/Web/API/Document/scroll_event"
+								target="_blank">evento
+								"scroll"</a> mentre si aspetta il contenuto differito. Alcuni siti mostrano il loro contenuto solo da un
+							gestore dello scorrimento e senza non caricano nulla, ma su altri siti può anche causare problemi di scorrimento
+							inattesi.</p>
+						<p class="notice">Si consiglia di <u>spuntare</u> questa opzione</p>
+					</li>
+					<li data-options-label="loadDeferredContentKeepZoomLevelLabel"> <span class="option">Opzione: rimpicciolisci la pagina durante
+							la cattura</span>
+						<p>Spunta questa opzione per salvare tutto il contenuto di una pagina rimpicciolendola. Può aiutare
+							a salvare, per esempio, le pagine con elenchi virtuali infiniti. </p>
+						<p class="notice">Si consiglia di <u>non spuntare</u> questa opzione</p>
+					</li>
+					<li data-options-label="loadDeferredContentKeepEmulatedScreenSizeLabel"> <span class="option">Opzione: mantieni la
+							dimensione simulata dello schermo durante la cattura</span>
+						<p>Mentre carica il contenuto differito, SingleFile fa credere alla pagina che lo schermo sia alto quanto
+							tutto il documento, poi ripristina la dimensione vera prima di salvare. Spunta questa opzione per mantenere la
+							dimensione simulata finché la pagina non è stata salvata. Aiuta a salvare le pagine che tengono sullo schermo
+							solo il contenuto a cui sei arrivato scorrendo (per esempio le bacheche dei social network), ma gli elementi
+							dimensionati sull'altezza dello schermo (per esempio le immagini a tutto schermo) vengono salvati alla dimensione simulata.</p>
+						<p class="notice">Si consiglia di <u>non spuntare</u> questa opzione</p>
+					</li>
+					<li data-options-label="loadDeferredContentBeforeFramesLabel"> <span class="option">Opzione: carica prima nei
+							riquadri</span>
+						<p>Spunta questa opzione per caricare il contenuto differito dei riquadri prima di salvarne il contenuto.
+							Aumenta il tempo necessario per salvare una pagina.
+						</p>
+						<p class="notice">Si consiglia di <u>non spuntare</u> questa opzione</p>
+					</li>
+					<li data-options-label="imageReductionFactorLabel"> <span class="option">Opzione: fattore di riduzione
+							della dimensione</span>
+						<p>
+							Riduce la dimensione delle immagini incorporate nella pagina salvata. Il valore è un divisore.
+							Per esempio, con il valore 2 le dimensioni delle immagini vengono dimezzate; con
+							4 diventano un quarto, e così via. Vale solo per le immagini PNG, JPEG e WEBP.
+							Può aiutare a ridurre la dimensione del file, ma può anche peggiorare la qualità delle immagini. Il
+							valore predefinito è 1 (nessuna riduzione). Le immagini la cui dimensione non è fissata dalla pagina (per esempio icone, loghi)
+							vengono mostrate più piccole.
+						</p>
+					</li>
+					<li data-options-label="imageQualityLabel"> <span class="option">Opzione: qualità delle immagini ridimensionate</span>
+						<p>Qualità delle immagini JPEG e WEBP ridimensionate con il fattore di riduzione, tra 0 e 1. Un
+							valore più basso dà un file più piccolo e un'immagine meno nitida. Con 1 le immagini WEBP vengono salvate senza
+							perdita. Questa opzione non ha effetto sulle immagini PNG, o quando il fattore di riduzione è 1. Il
+							valore predefinito è 0.8.</p>
+					</li>
+					<li data-options-label="removeAlternativeImagesLabel"> <span class="option">Opzione: rimuovi le immagini
+							per risoluzioni dello schermo alternative</span>
+						<p>Spunta questa opzione per togliere le immagini alternative, a risoluzione più bassa o più alta,
+							rispetto a quelle mostrate di solito. Può ridurre molto la dimensione del
+							file, e rende il salvataggio più veloce perché le immagini alternative non vengono scaricate.</p>
+					</li>
+				</ul>
+				<p>Caratteri</p>
+				<ul>
+					<li data-options-label="removeUnusedFontsLabel"> <span class="option">Opzione: rimuovi i caratteri
+							non usati</span>
+						<p>Spunta questa opzione per togliere tutte le regole CSS dei caratteri che non corrispondono a nessun contenuto.
+							Non dovrebbe alterare il documento e può ridurre molto la dimensione del file.</p>
+						<p class="notice">Si consiglia di <u>spuntare</u> questa opzione</p>
+					</li>
+					<li data-options-label="removeUnusedGlyphsLabel"> <span class="option">Opzione: rimuovi i glifi
+							non usati</span>
+						<p>Spunta questa opzione per togliere dai caratteri incorporati i glifi che non compaiono nella
+							pagina. Questa opzione è sperimentale. Vale per i caratteri TrueType e WOFF, e per i caratteri WOFF2
+							quando il browser riesce a decomprimerli e comprimerli (Firefox 147 e successivi). Un carattere resta
+							com'è quando il risultato non è più piccolo o quando il browser non riesce a caricarlo.</p>
+						<p class="notice">Si consiglia di <u>non spuntare</u> questa opzione</p>
+					</li>
+					<li data-options-label="removeAlternativeFontsLabel"> <span class="option">Opzione: rimuovi i
+							caratteri alternativi</span>
+						<p>Spunta questa opzione per togliere i caratteri alternativi a quelli usati. Non dovrebbe
+							alterare il documento e può ridurre molto la dimensione del file.</p>
+						<p class="notice">Si consiglia di <u>spuntare</u> questa opzione</p>
+					</li>
+				</ul>
+				<p>Destinazione</p>
+				<ul>
+					<li data-options-label="saveToFilesystemLabel"> <span class="option">Opzione: salva sul
+							disco</span>
+						<p>Spunta questa opzione per salvare la pagina scaricata sul disco del tuo computer.</p>
+						<p class="notice">Si consiglia di <u>spuntare</u> questa opzione</p>
+					</li>
+					<li data-options-label="sharePageLabel" id="sharePageInput"> <span class="option">Opzione: condividi la
+							pagina</span>
+						<p>Spunta questa opzione per condividere la pagina con altre applicazioni. Questa opzione c'è solo nei
+							browser che supportano la <a href="https://web.dev/web-share/" target="_blank">Web Share
+								API</a>.</p>
+						<p class="notice">Si consiglia di <u>non spuntare</u> questa opzione</p>
+					</li>
+					<li data-options-label="saveToClipboardLabel" id="saveToClipboardOption"> <span
+							class="option">Opzione: copia negli appunti</span>
+						<p>Spunta questa opzione per copiare la pagina negli appunti. Questa opzione non funziona con i
+							formati di archivio basati su file ZIP.</p>
+						<p class="notice">Si consiglia di <u>non spuntare</u> questa opzione</p>
+					</li>
+					<li data-options-label="saveToGitHubLabel"> <span class="option">Opzione: carica su GitHub</span>
+						<p>Spunta questa opzione per salvare la pagina su GitHub. Vedi la <a
+								href="https://github.com/gildas-lormeau/SingleFile/wiki/How-to-publish-saved-pages-with-SingleFile-on-GitHub"
+								target="_blank">pagina di documentazione</a> (in inglese) per sapere come impostare SingleFile per salvare
+							le pagine su GitHub. Attenzione: una volta salvata una pagina su GitHub, è complicato cancellarla, vedi
+							la <a
+								href="https://docs.github.com/github/authenticating-to-github/keeping-your-account-and-data-secure/removing-sensitive-data-from-a-repository"
+								target="_blank">pagina di documentazione</a> di GitHub per saperne di più.</p>
+						<p class="notice">Si consiglia di <u>non spuntare</u> questa opzione</p>
+					</li>
+					<li data-options-label="githubTokenLabel"> <span class="option">Opzione: token di accesso</span>
+						<p>Scrivi il tuo token di accesso personale di GitHub, vedi la <a
+								href="https://docs.github.com/github/authenticating-to-github/keeping-your-account-and-data-secure/creating-a-personal-access-token"
+								target="_blank">pagina di documentazione</a> di GitHub per saperne di più.</p>
+					</li>
+					<li data-options-label="githubUserLabel"> <span class="option">Opzione: nome utente</span>
+						<p>Scrivi il tuo nome utente su GitHub.</p>
+					</li>
+					<li data-options-label="githubRepositoryLabel"> <span class="option">Opzione: nome del repository</span>
+						<p>Scrivi il nome del repository su GitHub in cui archiviare le pagine salvate, vedi
+							la <a
+								href="https://docs.github.com/github/creating-cloning-and-archiving-repositories/creating-a-repository-on-github/creating-a-new-repository"
+								target="_blank">pagina di documentazione</a> di GitHub per sapere come creare un
+							repository.
+						</p>
+					</li>
+					<li data-options-label="githubBranchLabel"> <span class="option">Opzione: nome del ramo</span>
+						<p>Scrivi il nome del ramo del repository in cui archiviare le pagine. Il ramo
+							<strong>deve</strong> esistere su GitHub, vedi la <a
+								href="https://docs.github.com/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site"
+								target="_blank">pagina di documentazione</a> di GitHub per sapere come pubblicare
+							il ramo su github.io.
+						</p>
+					</li>
+					<li data-options-label="saveWithWebDAVLabel"> <span class="option">Opzione: carica su un server
+							WebDAV</span>
+						<p>Spunta questa opzione per salvare la pagina su un server WebDAV.</p>
+						<p class="notice">Si consiglia di <u>non spuntare</u> questa opzione</p>
+					</li>
+					<li data-options-label="webDAVURLLabel"> <span class="option">Opzione: indirizzo</span>
+						<p>Scrivi l'indirizzo (URL) del server WebDAV.</p>
+					</li>
+					<li data-options-label="webDAVUserLabel"> <span class="option">Opzione: identificativo utente</span>
+						<p>Scrivi il tuo identificativo utente sul server WebDAV.</p>
+					</li>
+					<li data-options-label="webDAVPasswordLabel"> <span class="option">Opzione: password</span>
+						<p>Scrivi la tua password.</p>
+					</li>
+					<li data-options-label="saveWithMCPLabel"> <span class="option">Opzione: salva con un server MCP</span>
+						<p>Spunta questa opzione per salvare la pagina tramite un server Model Context Protocol (MCP).</p>
+						<p>MCP è un protocollo aperto che stabilisce in modo standard come le applicazioni forniscono contesto ai modelli di IA.
+							Con l'opzione attiva, SingleFile manda le pagine salvate a un server MCP che offre gli
+							strumenti del file system (write_file, get_file_info).</p>
+						<p class="notice">Si consiglia di <u>non spuntare</u> questa opzione, a meno che tu abbia un server MCP
+							in funzione</p>
+					</li>
+					<li data-options-label="mcpServerUrlLabel"> <span class="option">Opzione: indirizzo del server</span>
+						<p>Scrivi l'indirizzo del tuo server MCP (per esempio <code>http://localhost:3000/mcp</code>).</p>
+						<p>Il server deve offrire il trasporto HTTP come previsto dal protocollo MCP e gli strumenti
+							<code>write_file</code> e <code>get_file_info</code>.</p>
+						<p>Gli archivi compressi vengono mandati in base64 attraverso l'argomento <code>encoding</code> di
+							<code>write_file</code>, che il server deve accettare, come fa il server incluso nella
+							cartella <code>tools/mcp-server</code> del repository di SingleFile. I server che non lo accettano possono
+							ricevere solo pagine non compresse.</p>
+					</li>
+					<li data-options-label="mcpAuthTokenLabel"> <span class="option">Opzione: token di autenticazione</span>
+						<p>Scrivi il token di autenticazione Bearer del tuo server MCP (facoltativo).</p>
+						<p>Se il tuo server MCP richiede l'autenticazione, il token viene mandato nell'intestazione
+							<code>Authorization: Bearer &lt;token&gt;</code> a ogni richiesta.
+						</p>
+					</li>
+					<li data-options-label="saveToGDriveLabel" id="saveToGDriveOption"> <span class="option">Opzione:
+							carica su Google Drive</span>
+						<p>Spunta questa opzione per salvare la pagina su Google Drive.</p>
+						<p>I permessi chiesti da SingleFile gli danno accesso solo ai file e alle cartelle che
+							ha creato. Quando togli la spunta, SingleFile revoca da solo il suo accesso al
+							tuo account Google Drive.</p>
+						<p class="notice">Si consiglia di <u>non spuntare</u> questa opzione</p>
+					</li>
+					<li data-options-label="saveToS3Label" id="saveToS3Option"> <span class="option">Opzione: carica su
+							Amazon S3</span>
+						<p>Spunta questa opzione per salvare la pagina su Amazon S3. Devi impostare i criteri del bucket in modo che
+							includano il permesso <code>s3:PutObject</code>, e <code>s3:HeadObject</code> oppure
+							<code>s3:ListObjects</code>, oppure <code>s3:GetObject</code> se non vuoi sovrascrivere o
+							saltare i file esistenti quando c'è un conflitto di nomi.
+						</p>
+						<p class="notice">Si consiglia di <u>non spuntare</u> questa opzione</p>
+					</li>
+					<li data-options-label="S3DomainLabel"> <span class="option">Opzione: dominio</span>
+						<p>Scrivi il dominio del server Amazon S3 (per esempio <code>s3.amazonaws.com</code>).</p>
+					</li>
+					<li data-options-label="S3RegionLabel"> <span class="option">Opzione: regione</span>
+						<p>Scrivi la regione del server Amazon S3 (per esempio <code>us-east-1</code>).</p>
+					</li>
+					<li data-options-label="S3BucketLabel"> <span class="option">Opzione: nome del bucket</span>
+						<p>Scrivi il nome del bucket su Amazon S3 in cui archiviare le pagine salvate. Le pagine vengono
+							caricate su <code>&lt;nome del bucket&gt;.&lt;dominio&gt;</code></p>.
+					</li>
+					<li data-options-label="S3AccessKeyLabel"> <span class="option">Opzione: chiave di accesso</span>
+						<p>Scrivi la tua chiave di accesso di Amazon S3 (per esempio <code>AKDO525K84LJTH4SFAKE</code>).</p>
+					</li>
+					<li data-options-label="S3SecretKeyLabel"> <span class="option">Opzione: chiave segreta</span>
+						<p>Scrivi la tua chiave segreta di Amazon S3.</p>
+					</li>
+					<li data-options-label="saveToDropboxLabel" id="saveToDropboxOption"> <span class="option">Opzione:
+							carica su Dropbox</span>
+						<p>Spunta questa opzione per salvare la pagina su Dropbox.</p>
+						<p>I permessi chiesti da SingleFile gli danno accesso solo ai file e alle cartelle che
+							ha creato.</p>
+						<p class="notice">Si consiglia di <u>non spuntare</u> questa opzione</p>
+					</li>
+					<li data-options-label="saveWithCompanionLabel" id="saveWithCompanionOption"> <span
+							class="option">Opzione: salva con
+							SingleFile Companion</span>
+						<p>Spunta questa opzione per affidare il salvataggio a SingleFile Companion. È un programma
+							che funziona fuori dal browser e può rendere il salvataggio più trasparente.
+							Permette anche di salvare le pagine in una cartella diversa da quella dei download. Trovi
+							più informazioni <a href="https://github.com/gildas-lormeau/single-file-companion"
+								target="_blank">qui</a> (in inglese)</p>
+						<p class="notice">Si consiglia di <u>non spuntare</u> questa opzione</p>
+					</li>
+					<li data-options-label="saveToRestFormApiLabel"> <span class="option">Opzione: carica su una REST Form
+							API</span>
+						<p>Spunta questa opzione per salvare la pagina su un indirizzo di API che accetta dati di modulo (form data).</p>
+						<p>Se l'API risponde con un oggetto JSON che ha una proprietà <code>url</code> con un indirizzo
+							HTTP(S), questo indirizzo viene mostrato quando è spuntata l'opzione "apri le pagine salvate in una nuova scheda",
+							e usato dall'opzione "collega il nuovo segnalibro alla pagina salvata".</p>
+						<p class="notice">Si consiglia di <u>non spuntare</u> questa opzione</p>
+					</li>
+					<li data-options-label="saveToRestFormApiUrlLabel"> <span class="option">Opzione: indirizzo</span>
+						<p>Scrivi l'indirizzo (URL) dell'API.</p>
+					</li>
+					<li data-options-label="saveToRestFormApiTokenLabel"> <span class="option">Opzione: token di
+							autorizzazione</span>
+						<p>Scrivi il valore del token "Bearer" per autenticare la richiesta.</p>
+					</li>
+					<li data-options-label="saveToRestFormApiFileFieldNameLabel"> <span class="option">Opzione: nome del campo
+							dei dati dell'archivio</span>
+						<p>Scrivi il nome del campo che conterrà i dati della pagina salvata.</p>
+					</li>
+					<li data-options-label="saveToRestFormApiUrlFieldNameLabel"> <span class="option">Opzione: nome del campo
+							dell'indirizzo dell'archivio</span>
+						<p>Scrivi il nome del campo che conterrà l'indirizzo della pagina salvata.</p>
+					</li>
+				</ul>
+				<p>Rete</p>
+				<ul>
+					<li data-options-label="blockResourcesLabel"> <span class="option">Opzione: risorse bloccate</span>
+						<p>
+							Spunta le opzioni qui sotto per bloccare lo scaricamento dei tipi di risorse corrispondenti.
+						</p>
+					</li>
+					<li data-options-label="linkBlockedImagesLabel"> <span class="option">Opzione: carica le immagini bloccate
+							dal sito originale</span>
+						<p>
+							Questa opzione richiede che le immagini siano bloccate. Spuntala per tenere nella pagina salvata gli indirizzi delle
+							immagini invece di toglierli. La pagina salvata è molto più piccola e
+							mostra le sue immagini prendendole dal sito originale. Questo vuol dire che la pagina salvata non è
+							autonoma: quando la apri, il browser contatta il sito originale, che può
+							vedere che la pagina viene letta, e le immagini non compaiono quando sei offline, quando
+							il sito le toglie o quando si rifiuta di mandarle alle pagine salvate.
+						</p>
+					</li>
+					<li data-options-label="blockMixedContentLabel"> <span class="option">Opzione: blocca i contenuti
+							misti</span>
+						<p>Spunta questa opzione per bloccare i contenuti attivi serviti in HTTP quando guardi una pagina in HTTPS.
+							Trovi più informazioni sulle pagine con contenuti misti <a
+								href="https://developer.mozilla.org/docs/Web/Security/Mixed_content"
+								target="_blank">qui</a>.</p>
+					</li>
+					<li data-options-label="acceptHeadersLabel"> <span class="option">Opzione: intestazioni "Accept"</span>
+						<p>
+							Scrivi qui sotto i valori dell'<a href="https://developer.mozilla.org/docs/Web/HTTP/Headers/Accept"
+								target="_blank">intestazione HTTP
+								"Accept"</a> per regolare il supporto dei tipi di risorse corrispondenti.
+						</p>
+						<p class="notice">Si consiglia di lasciare questi valori <u>come sono</u></p>
+					</li>
+					<li data-options-label="setMaxResourceSizeLabel"> <span class="option">Opzione: imposta la dimensione massima
+							(MB)</span>
+						<p>Spunta questa opzione per togliere dalla pagina salvata le risorse incorporate (cioè immagini, fogli di stile,
+							script e iframe) che superano una certa dimensione.</p>
+					</li>
+					<li data-options-label="maxResourceSizeLabel"> <span class="option">Opzione: dimensione massima (MB)</span>
+						<p>Scrivi la dimensione massima in megabyte.</p>
+					</li>
+					<li data-options-label="setMaxResourceDelayLabel"> <span class="option">Opzione: imposta il tempo massimo
+							di scaricamento (s)</span>
+						<p>Spunta questa opzione per togliere dalla pagina salvata le risorse incorporate (cioè immagini, fogli di stile,
+							script e iframe) che superano un certo tempo di scaricamento.</p>
+					</li>
+					<li data-options-label="maxResourceDelayLabel"> <span class="option">Opzione: tempo massimo di scaricamento
+							(s)</span>
+						<p>Scrivi il tempo massimo di scaricamento in secondi.</p>
+					</li>
+					<li data-options-label="passReferrerOnErrorLabel" id="passReferrerOnErrorOption"> <span
+							class="option">Opzione: passa l'intestazione "Referer"
+							sugli errori
+							tra origini diverse</span>
+						<p>Spunta questa opzione per passare l'intestazione HTTP "Referer" con il criterio "origin" dopo un errore HTTP 401,
+							403 o 404 durante lo scaricamento di una risorsa di un'altra origine. Attiva questa
+							opzione se non riesci a scaricare risorse bloccate da una protezione contro i link diretti (hotlink).</p>
+						<p class="notice">Si consiglia di <u>non spuntare</u> questa opzione</p>
+					</li>
+				</ul>
+				<p>Editor delle annotazioni</p>
+				<ul>
+					<li data-options-label="defaultEditorModeLabel"> <span class="option">Opzione: modalità predefinita</span>
+						<p>Scegli la modalità predefinita all'apertura dell'editor delle annotazioni. Le scelte possibili sono:
+						<ul>
+							<li><code>normale</code>: valore predefinito</li>
+							<li><code>modifica la pagina</code>: attiva il pulsante <img
+									src="../resources/button_note_edit.png" class="icon button"></li>
+							<li><code>formatta la pagina</code>: attiva il pulsante <img
+									src="../resources/button_note_format.png" class="icon button"> se la pagina si può
+								formattare</li>
+							<li><code>rimuovi elementi</code>: attiva il pulsante <img
+									src="../resources/button_cut_inner.png" class="icon button"></li>
+							<li><code>rimuovi elementi esterni</code>: attiva il pulsante <img
+									src="../resources/button_cut_outer.png" class="icon button"></li>
+						</ul>
+						</p>
+					</li>
+					<li data-options-label="applySystemThemeLabel"> <span class="option">Opzione: applica il tema di sistema
+							quando si formatta una pagina nell'editor delle annotazioni</span>
+						<p>Togli la spunta a questa opzione se non vuoi applicare il tema del sistema operativo o del
+							browser (per esempio scuro o chiaro) quando fai clic sul pulsante "Formatta la pagina per una migliore
+							leggibilità" nell'editor delle annotazioni.</p>
+					</li>
+					<li data-options-label="contentWidthLabel"> <span class="option">Opzione: larghezza del contenuto quando
+							si formatta una pagina (em)</span>
+						<p>Scrivi la larghezza del contenuto in em da usare quando fai clic sul pulsante "Formatta la pagina per una migliore
+							leggibilità" nell'editor delle annotazioni.</p>
+					</li>
+					<li data-options-label="warnUnsavedPageLabel"> <span class="option">Opzione: avvisa se si lascia la pagina
+							con modifiche non salvate</span>
+						<p>Spunta questa opzione per mostrare una finestra bloccante quando lasci l'editor delle annotazioni (per esempio
+							chiudendo la scheda) senza salvare le modifiche.</p>
+						<p class="notice">Si consiglia di <u>spuntare</u> questa opzione</p>
+					</li>
+					<li data-options-label="openEditorLabel"> <span class="option">Opzione: modifica la pagina prima di
+							salvarla</span>
+						<p>Spunta questa opzione per aprire l'editor delle annotazioni prima di salvare qualsiasi pagina. Con questa opzione
+							spuntata, la voce "Annota e salva la pagina..." sparisce dal menu contestuale.</p>
+						<p class="notice">Si consiglia di <u>non spuntare</u> questa opzione</p>
+					</li>
+					<li data-options-label="autoOpenEditorLabel" id="autoOpenEditorOption"> <span class="option">Opzione:
+							apri l'editor delle annotazioni quando si guarda una pagina salvata con SingleFile</span>
+						<p>Spunta questa opzione per aprire l'editor delle annotazioni quando si mostra una pagina salvata da SingleFile.
+						</p>
+						<p class="notice">Si consiglia di <u>non spuntare</u> questa opzione</p>
+					</li>
+					<li data-options-label="displayInfobarInEditorLabel"> <span class="option">Opzione:
+							mostra la barra informativa</span>
+						<p>Spunta questa opzione per mostrare la barra informativa quando si mostra una pagina nell'editor delle annotazioni.</p>
+						<p class="notice">Si consiglia di <u>non spuntare</u> questa opzione</p>
+					</li>
+				</ul>
+				<p id="bookmarksSection">Segnalibri</p>
+				<ul id="bookmarksOptions">
+					<li data-options-label="saveCreatedBookmarksLabel"> <span class="option">Opzione: salva la pagina di un
+							segnalibro appena creato</span>
+						<p>Spunta questa opzione per salvare le pagine che aggiungi ai segnalibri. Se la pagina da
+							salvare non è già aperta in una scheda, SingleFile apre per un momento una nuova scheda per
+							salvarla. </p>
+						<p class="notice">Si consiglia di <u>non spuntare</u> questa opzione</p>
+					</li>
+					<li data-options-label="replaceBookmarkURLLabel"> <span class="option">Opzione: collega il nuovo segnalibro
+							alla pagina salvata</span>
+						<p>Spunta questa opzione per sostituire l'indirizzo della pagina aggiunta ai segnalibri con l'indirizzo del file
+							della pagina salvata sul tuo disco. </p>
+						<p class="notice">Si consiglia di <u>non spuntare</u> questa opzione</p>
+					</li>
+					<li data-options-label="ignoredBookmarkFoldersLabel"> <span class="option">Opzione: cartelle
+							ignorate</span>
+						<p>Scrivi un elenco di nomi di cartelle dei segnalibri da ignorare. I nomi devono essere separati da
+							virgole. SingleFile ignora i segnalibri aggiunti nelle cartelle che contengono questi nomi.
+						</p>
+					</li>
+					<li data-options-label="allowedBookmarkFoldersLabel"> <span class="option">Opzione: cartelle
+							consentite</span>
+						<p>Scrivi un elenco di nomi di cartelle dei segnalibri da consentire. I nomi devono essere separati da
+							virgole. SingleFile salva solo le pagine aggiunte nelle cartelle che contengono questi nomi.
+						</p>
+					</li>
+				</ul>
+				<p id="autoSaveSection">Salvataggio automatico</p>
+				<ul id="autoSaveOptions">
+					<li data-options-label="autoSaveLoadOrUnloadLabel"> <span class="option">Opzione: salvataggio automatico dopo
+							il caricamento o alla chiusura della pagina</span>
+						<p>Spunta questa opzione per salvare in automatico le pagine dopo il caricamento. Se passi a un'altra pagina prima
+							che la pagina sia caricata del tutto, la pagina viene salvata subito prima di essere chiusa. Con questa
+							opzione attiva hai la garanzia che le pagine vengano sempre salvate. Il contenuto di alcuni riquadri può
+							mancare (se hai spuntato "rimuovi i riquadri") quando le pagine vengono salvate prima di essere chiuse. </p>
+					</li>
+					<li data-options-label="autoSaveLoadLabel"> <span class="option">Opzione: salvataggio automatico dopo il
+							caricamento della pagina</span>
+						<p>Spunta questa opzione per salvare in automatico le pagine dopo il caricamento.</p>
+					</li>
+					<li data-options-label="autoSaveUnloadLabel"> <span class="option">Opzione: salvataggio automatico alla
+							chiusura della pagina</span>
+						<p>Spunta questa opzione per salvare in automatico le pagine prima che vengano chiuse invece che dopo
+							il caricamento. Con questa opzione attiva hai la garanzia che le pagine vengano sempre salvate, ma
+							il contenuto di alcuni riquadri può mancare (se hai spuntato "rimuovi i riquadri"). </p>
+					</li>
+					<li data-options-label="autoSaveDiscardLabel"> <span class="option">Opzione: salvataggio automatico quando la scheda
+							viene sospesa</span>
+						<p>Spunta questa opzione per salvare in automatico le pagine quando una scheda viene sospesa. Il contenuto di alcuni riquadri può
+							mancare (se hai spuntato "rimuovi i riquadri"). </p>
+					</li>
+					<li data-options-label="autoSaveRemoveLabel"> <span class="option">Opzione: salvataggio automatico alla chiusura
+							della scheda</span>
+						<p>Spunta questa opzione per salvare in automatico le pagine quando chiudi una scheda. Il contenuto di alcuni riquadri può mancare
+							(se hai spuntato "rimuovi i riquadri"). </p>
+					</li>
+					<li data-options-label="autoSaveDelayLabel"> <span class="option">Opzione: attesa prima del salvataggio automatico
+							dopo il caricamento (s)</span>
+						<p>Scrivi quanti secondi aspettare prima di salvare una pagina quando è spuntata l'opzione "salvataggio automatico dopo il caricamento
+							o alla chiusura della pagina" o "salvataggio automatico dopo il caricamento della pagina". </p>
+					</li>
+					<li data-options-label="autoSaveRepeatLabel"> <span class="option">Opzione: salvataggio automatico
+							periodico</span>
+						<p>Spunta questa opzione per salvare in automatico le pagine a intervalli regolari dopo il caricamento.</p>
+					</li>
+					<li data-options-label="autoSaveRepeatDelayLabel"> <span class="option">Opzione: intervallo (s)</span>
+						<p>Scrivi quanti secondi aspettare prima di ogni salvataggio della pagina quando è spuntata l'opzione "salvataggio automatico
+							periodico". </p>
+					</li>
+					<li data-options-label="autoSaveExternalSaveLabel"> <span class="option">Opzione: salva la pagina con
+							SingleFile Companion</span>
+						<p>Spunta questa opzione per affidare la cattura e il salvataggio a SingleFile Companion. È
+							un programma che funziona fuori dal browser e può rendere il salvataggio più
+							trasparente. Permette anche di salvare le pagine in una cartella diversa da quella dei
+							download. Trovi più informazioni <a
+								href="https://github.com/gildas-lormeau/single-file-companion" target="_blank">qui</a> (in inglese)
+						</p>
+					</li>
+				</ul>
+				<p>Varie</p>
+				<ul>
+					<li data-options-label="addProofLabel"> <span class="option">Opzione: aggiungi una prova di esistenza</span>
+						<p>Spunta questa opzione per creare una prova di esistenza, valida in tutto il mondo, della pagina che vuoi salvare.
+						</p>
+						<ul>
+							<li> <strong>Che cos'è una prova di esistenza (ancoraggio dei dati)?</strong><br> L'ancoraggio dei dati
+								consiste nel costruire una prova di esistenza con data e ora per un dato, collegandolo a una
+								blockchain con data e ora che non si può manomettere. L'ancoraggio dei dati si basa sulla
+								solidità e immutabilità della blockchain di Bitcoin per offrire il miglior livello di
+								sicurezza possibile </li>
+							<li> <strong>Come protegge i miei dati?</strong><br> Il meccanismo di ancoraggio tratta solo
+								le impronte dei dati. I tuoi dati restano dove si calcolano le impronte, cioè
+								nel browser. La loro riservatezza è del tutto preservata. </li>
+							<li> <strong>Come ottengo la prova?</strong><br> La prova è un file chiamato ricevuta
+								della prova. SingleFile non la salva con la pagina. Devi scaricarla tu,
+								gratis, da <a href="https://gildas-lormeau.github.io/singlefile-woleet/index.html"
+									target="_blank">gildas-lormeau.github.io/singlefile-woleet/index.html</a>. La
+								ricevuta è disponibile qualche ora dopo il salvataggio della pagina. Per sicurezza aspetta il giorno
+								dopo. </li>
+							<li> <strong>Perché dovrei scaricare la ricevuta della prova?</strong><br> Finché non la scarichi,
+								la ricevuta è conservata solo sui server di Woleet. Se il servizio chiude, una ricevuta
+								non scaricata va persa e la pagina non si può più provare. Una volta scaricata,
+								la ricevuta si può verificare senza Woleet. Tienila nella stessa cartella della pagina
+								salvata. Non modificare la pagina salvata: la ricevuta vale solo per il file esatto che
+								è stato salvato. </li>
+						</ul>
+						<p> Più informazioni su <a href="https://doc.woleet.io" target="_blank">doc.woleet.io</a> (in inglese) </p>
+					</li>
+					<li data-options-label="proofMethodLabel"> <span class="option">Opzione: metodo della prova</span>
+						<p>Scegli il servizio che crea la prova di esistenza.</p>
+						<ul>
+							<li> <strong>Woleet</strong><br> L'impronta della pagina viene mandata a Woleet, che conserva la
+								ricevuta della prova sui suoi server. Le spiegazioni qui sopra sulla ricevuta della prova valgono per
+								questo metodo. </li>
+							<li> <strong>OpenTimestamps</strong><br> Un'impronta ricavata dalla pagina viene mandata ai server pubblici <a
+									href="https://opentimestamps.org" target="_blank">OpenTimestamps</a>, che
+								sono gratuiti e vivono di donazioni. La pagina in sé non viene mandata. SingleFile salva la prova
+								in un secondo file accanto alla pagina, con lo stesso nome seguito da <code>.ots</code>.
+								Tieni insieme i due file e non modificare la pagina salvata: la prova vale solo
+								per il file esatto che è stato salvato. </li>
+							<li> <strong>Quando è completa una prova OpenTimestamps?</strong><br> Al momento del salvataggio la
+								prova è in attesa: dipende dai server che hanno ricevuto l'impronta. Qualche ora dopo,
+								quando l'impronta è in un blocco di Bitcoin, la prova si può completare e verificare con gli
+								strumenti di OpenTimestamps (vedi <a href="https://opentimestamps.org"
+									target="_blank">opentimestamps.org</a>), senza SingleFile. </li>
+							<li> <strong>Dove viene salvata la prova OpenTimestamps?</strong><br> Il file della prova viene
+								salvato accanto alla pagina quando la pagina viene salvata sul disco in background.
+								Quando è spuntata l'opzione "apri la finestra di dialogo "Salva come" per confermare il nome del file", compare una
+								seconda finestra per il file della prova. SingleFile tiene anche una copia di ogni
+								prova, tranne che per le pagine salvate nelle finestre anonime. Con un'altra destinazione, o
+								quando l'opzione "salva le pagine in background" non è spuntata, questa copia è l'unica.
+							</li>
+							<li> <strong>Che cos'è la pagina "Prove di esistenza"?</strong><br> Questa pagina elenca le
+								prove conservate da SingleFile. Quando si apre, chiede ai server di completare le
+								prove in attesa fatte più di un'ora prima, al massimo una volta all'ora per una prova
+								dell'ultimo giorno e una volta al giorno per una più vecchia. Il pulsante "Verifica ora" lo chiede per
+								tutte le prove in attesa. Un server che non risponde tre volte non viene più interpellato durante la stessa verifica. La pagina permette di scaricare una prova, esportare tutte le prove in un file ZIP e
+								trovare la prova di una pagina salvata scegliendone il file. Per aprirla, scegli la voce "Mostra
+								le prove di esistenza..." nei menu di SingleFile. Questa voce compare quando un
+								profilo aggiunge prove con OpenTimestamps, o quando SingleFile conserva una prova. Se hai
+								personalizzato i menu, aggiungila con l'editor dei menu. Le prove conservate da
+								SingleFile vanno perse quando si rimuove l'estensione: esportale per tenerle.
+							</li>
+						</ul>
+					</li>
+					<li data-options-label="woleetKeyLabel" hidden> <span class="option">Opzione: token di accesso</span>
+						<p>Scrivi il tuo token di accesso personale di Woleet, vedi la <a href="http://app.woleet.io/"
+								target="_blank">pagina di registrazione</a> di Woleet per saperne di più.</p>
+					</li>
+					<li data-options-label="backgroundSaveLabel" id="backgroundSaveOption"> <span class="option">Opzione:
+							salva le pagine in
+							background</span>
+						<p>Togli la spunta a questa opzione se, salvando le pagine, ottieni nomi di file non validi come
+							"37bec68b-446a-46a5-8642-19a89c231b46.html" o scaricamenti interrotti. Puoi
+							togliere la spunta anche se vuoi che la finestra "Salva come" ricordi l'ultima cartella
+							usata. Senza questa opzione non si possono usare sottocartelle nei modelli del nome del file.</p>
+						<p class="notice">Si consiglia di <u>spuntare</u> questa opzione</p>
+					</li>
+					<li data-options-label="displayStatsLabel"> <span class="option">Opzione: mostra le statistiche nella
+							console dopo l'elaborazione</span>
+						<p>Spunta questa opzione per mostrare le statistiche dell'elaborazione negli strumenti per sviluppatori JavaScript del
+							browser. Può aumentare il lavoro del processore e il tempo necessario per salvare una
+							pagina. </p>
+						<p class="notice">Si consiglia di <u>non spuntare</u> questa opzione</p>
+					</li>
+				</ul>
+				<p>API di cattura esterna</p>
+				<ul>
+					<li data-options-label="externalCaptureAllowedIdsLabel"> <span class="option">Opzione: estensioni
+							consentite, una per riga</span>
+						<p>Estensioni autorizzate a catturare pagine attraverso l'API di cattura esterna (vedi "Integrazione con
+							altre estensioni"), una per riga, indicate con il loro ID. Un'estensione viene aggiunta qui quando
+							approvi la sua prima richiesta. Cancella la sua riga per revocare il permesso. Un'estensione
+							consentita può catturare qualsiasi scheda, non solo quella attiva.</p>
+					</li>
+					<li data-options-label="externalCaptureDeniedIdsLabel"> <span class="option">Opzione: estensioni
+							bloccate, una per riga</span>
+						<p>Estensioni le cui richieste di cattura vengono rifiutate senza chiedere, una per riga, indicate con
+							il loro ID. Un'estensione viene aggiunta qui quando blocchi la sua prima richiesta. Cancella la sua riga perché
+							ti venga chiesto di nuovo alla sua prossima richiesta.</p>
+					</li>
+				</ul>
+				<p id="auto-settings-rules">Regole di impostazione automatica</p>
+				<ul>
+					<li>Le regole di impostazione automatica ti permettono di associare un indirizzo completo o parziale a un profilo. Permettono
+						anche di associare un profilo specifico al salvataggio automatico, o di disattivarlo (spunta "mostra la colonna
+						'Profilo per il salvataggio automatico'"). Quando due o più regole corrispondono all'indirizzo di una pagina da salvare, viene
+						scelta la regola con l'indirizzo più lungo. Il profilo speciale "-" vuol dire il profilo corrente. </li>
+					<li>Puoi usare il valore speciale "*" come indirizzo per creare una regola che vale per tutti gli indirizzi</li>
+					<li>Puoi usare le espressioni regolari facendo precedere l'indirizzo da "regexp:" (per esempio "regexp:.*\.com" per
+						tutti gli indirizzi che contengono ".com"). Quando nessuna o più regole basate sugli indirizzi e una o più regole
+						basate su espressioni regolari corrispondono a un indirizzo, viene scelta la regola più lunga basata su espressioni
+						regolari. </li>
+					<li data-options-label="showAllProfilesLabel"> <span class="option">Opzione: mostra tutti i
+							profili</span>
+						<p>Spunta questa opzione per mostrare le regole di tutti i profili invece delle sole regole associate
+							al profilo scelto. Il pulsante "Elimina tutte le regole" cancella allora le regole di tutti
+							i profili.</p>
+					</li>
+					<li data-options-label="showAutoSaveProfileLabel"> <span class="option">Opzione: mostra la colonna 'Profilo
+							per il salvataggio automatico'</span>
+						<p>Spunta questa opzione per mostrare la colonna in cui si associa a ogni regola il profilo usato dal salvataggio
+							automatico, o la sua disattivazione.</p>
+					</li>
+				</ul>
+				<p id="auto-saved-tabs">Schede salvate in automatico</p>
+				<ul>
+					<li>Questa sezione ti permette di salvare in automatico le schede di alcuni gruppi di schede e, in Firefox, di alcuni
+						contenitori. Le schede dei gruppi e dei contenitori spuntati vengono salvate in automatico in aggiunta alle
+						schede scelte nel menu del salvataggio automatico. Queste impostazioni valgono per tutti i profili. Una
+						regola di impostazione automatica che disattiva il salvataggio automatico per un indirizzo resta valida.</li>
+					<li data-options-label="autoSaveTabGroupsLabel"> <span class="option">Opzione: gruppi di schede</span>
+						<p>Spunta i gruppi di schede le cui schede vanno salvate in automatico. Per leggere i nomi dei gruppi di schede
+							serve un permesso: fai clic sul pulsante che permette all'estensione di leggere i gruppi di schede per
+							darlo. Un gruppo è riconosciuto dal suo nome: un gruppo senza nome non si può scegliere,
+							i gruppi con lo stesso nome vengono scelti insieme, e un gruppo che viene rinominato va
+							spuntato di nuovo. Il nome di un gruppo spuntato che non è aperto resta nell'elenco, in grigio.</p>
+					</li>
+					<li data-options-label="autoSaveContainersLabel"> <span class="option">Opzione: contenitori</span>
+						<p>Spunta i contenitori le cui schede vanno salvate in automatico (solo Firefox). "Schede senza
+							contenitore" sceglie le schede che non sono in un contenitore. Un contenitore compare con il suo
+							identificativo (per esempio "firefox-container-1") quando una delle sue schede è aperta, e
+							l'elenco viene aggiornato ogni volta che apri questa sezione. L'identificativo di un contenitore spuntato
+							che non ha schede aperte resta nell'elenco, in grigio.</p>
+					</li>
+				</ul>
+				<p id="menus">Menu</p>
+				<ul>
+					<li data-options-label="menusEditorLabel" id="menusOption"> <span class="option">Opzione: scegli le
+							voci mostrate nei menu e il loro ordine</span>
+						<p>L'editor dei menu ti permette di scegliere quali voci compaiono nel menu contestuale della pagina, nel
+							menu del pulsante di SingleFile <img src="../resources/icon_16.png" class="icon"> e nel
+							menu delle schede, e in che ordine. Queste impostazioni valgono per tutti i profili.
+							L'opzione "aggiungi la voce nel menu contestuale della pagina" di ogni profilo decide comunque se
+							il menu compare.</p>
+						<p>Scegli il menu da modificare, poi aggiungi le voci con l'elenco "Aggiungi". Trascina una voce per spostarla o
+							per metterla in un sottomenu, fai doppio clic su un'etichetta per rinominarla, premi Canc per toglierla. I
+							dettagli della voce scelta compaiono sotto l'elenco.</p>
+						<p>Alcune voci non fanno parte dei menu predefiniti e si possono aggiungere con l'elenco "Aggiungi", per
+							esempio "Annota e salva la selezione...", che apre il contenuto selezionato
+							nell'editor delle annotazioni.</p>
+						<p>Una voce si può legare a un profilo per salvare con quel profilo in un clic, qualunque sia il profilo
+							corrente. Su Windows e Linux, una "&amp;" prima di una lettera di un'etichetta personalizzata la rende la
+							scorciatoia da tastiera.</p>
+						<p>Le voci in grigio non vengono mostrate dal browser, per esempio le voci legate ai profili
+							quando c'è un solo profilo, o una voce i cui contesti non corrispondono al contesto scelto.
+						</p>
+						<p>Il browser limita il numero di voci di primo livello nel menu del pulsante di SingleFile.
+							L'editor mostra questo limite e può spostare le voci in più in un sottomenu.</p>
+						<p>La disposizione si può modificare come JSON per copiarla o condividerla. "Ripristina predefiniti" rimette i
+							menu predefiniti. La disposizione è inclusa quando si esportano le opzioni.</p>
+					</li>
+				</ul>
+				<p>Pulsanti in fondo</p>
+				<ul>
+					<li data-options-label="synchronizeLabel"><span class="option">sincronizza le opzioni</span>
+						<p>Spunta questa opzione per sincronizzare le opzioni e averle in tutte le copie del
+							browser in cui hai fatto l'accesso, su dispositivi diversi.</p>
+					</li>
+					<li><span class="option">Ripristina</span>
+						<p>Riporta tutte le opzioni ai valori predefiniti.</p>
+					</li>
+				</ul>
+			</li>
+			<li><a id="multi-page-archives">Archivi con più pagine</a>
+				<p>Un archivio con più pagine (multipagina) è un solo file che contiene più pagine salvate. Si apre su un indice
+					che elenca le pagine. In una pagina dell'archivio, un link a un'altra pagina dell'archivio apre la
+					copia salvata invece del sito originale.</p>
+				<p>Salvare più schede in un archivio</p>
+				<ul>
+					<li>Apri il menu contestuale del pulsante di SingleFile <img src="../resources/icon_16.png"
+							class="icon">, poi "Salva schede", e scegli: <ul>
+							<li id="selectableTabsArchiveMenu">"Salva schede selezionate in un unico archivio",</li>
+							<li>oppure "Salva schede sbloccate in un unico archivio",</li>
+							<li>oppure "Salva tutte le schede in un unico archivio",</li>
+							<li>oppure "Salva gruppo di schede in un unico archivio", che salva le schede del gruppo della
+								scheda corrente.</li>
+						</ul>
+					</li>
+					<li>Le pagine sono nell'ordine delle schede. Il file prende il nome e la destinazione della
+						prima scheda.</li>
+					<li>Una scheda che non si può salvare resta fuori dall'archivio. Quando l'archivio viene salvato, un messaggio
+						di errore elenca le schede mancanti.</li>
+				</ul>
+				<p>Costruire un archivio in più passaggi</p>
+				<ul>
+					<li>Nel menu "Salva schede", scegli: <ul>
+							<li>"Aggiungi la scheda all'archivio in corso",</li>
+							<li id="selectableTabsAddMenu">oppure "Aggiungi le schede selezionate all'archivio in corso",</li>
+							<li>oppure "Aggiungi il gruppo di schede all'archivio in corso", che aggiunge le schede del gruppo
+								della scheda corrente.</li>
+						</ul>
+						La pagina viene salvata e tenuta in SingleFile. A questo punto non viene scritto nessun file.
+					</li>
+					<li>Per aggiungere dei link, scegli "Salvataggio batch di URL..." o "Salva link selezionati" nel menu contestuale, poi
+						fai clic su "Aggiungi all'archivio in corso" nella pagina che elenca gli indirizzi.</li>
+					<li>Scegli "Mostra l'archivio in corso..." nel menu "Salva schede" per vedere le pagine
+						aggiunte. Puoi rinominare una pagina, cambiare l'ordine delle pagine e togliere pagine. Scegli il
+						nome del file e il profilo, poi fai clic su "Salva l'archivio".</li>
+					<li>Una pagina che non si è potuta salvare compare nell'elenco come "non salvata". Non viene scritta
+						nell'archivio, e resta nell'elenco finché non la togli.</li>
+					<li>Le pagine restano nell'elenco anche dopo il salvataggio dell'archivio, finché non le togli. Puoi aggiungere
+						altre pagine e salvare di nuovo l'archivio.</li>
+					<li>Su un link, "Aggiungi la scheda all'archivio in corso" aggiunge la pagina del link invece della
+						pagina corrente, se questa voce è stata aggiunta al menu contestuale delle pagine nella sezione "Menu"
+						della pagina delle opzioni.</li>
+					<li>Puoi assegnare scorciatoie da tastiera ad "Aggiungi la scheda all'archivio in corso" e ad
+						"Archivio in corso" nella pagina delle scorciatoie delle estensioni del browser. Non hanno una scorciatoia
+						predefinita.</li>
+					<li>Le schede di una finestra anonima non si possono aggiungere all'archivio in corso.</li>
+				</ul>
+				<p>Formato dell'archivio</p>
+				<ul>
+					<li>Il formato è quello dell'opzione "Formato del file &gt; formato". Con il formato "HTML", l'archivio
+						viene salvato come file "ZIP autoestraente (universale)", perché un file HTML non può
+						contenere più pagine.</li>
+					<li>Un archivio salvato nel formato "ZIP" non si può aprire in un browser ma si può aprire
+						nell'editor delle annotazioni.</li>
+					<li>Un archivio multipagina non si può proteggere con una password.</li>
+				</ul>
+			</li>
+			<li><a id="annotation-editor">Editor delle annotazioni</a>
+				<p>L'editor delle annotazioni si apre scegliendo "Annota e salva la pagina..." nel menu contestuale o
+					attivando l'opzione "Editor delle annotazioni &gt; modifica la pagina prima di salvarla". Ti permette di:
+				<ul>
+					<li>aggiungere note facendo clic su uno di questi pulsanti: <img src="../resources/button_note_yellow.png"
+							class="icon button"> <img src="../resources/button_note_pink.png" class="icon button"> <img
+							src="../resources/button_note_blue.png" class="icon button"> <img
+							src="../resources/button_note_green.png" class="icon button"></li>
+					<li>nascondere o mostrare le note facendo clic sul pulsante <img src="../resources/button_note_visible.png"
+							class="icon button"></li>
+					<li>evidenziare il testo facendo clic su uno di questi pulsanti: <img
+							src="../resources/button_highlighter_yellow.png" class="icon button"> <img
+							src="../resources/button_highlighter_pink.png" class="icon button"> <img
+							src="../resources/button_highlighter_blue.png" class="icon button"> <img
+							src="../resources/button_highlighter_green.png" class="icon button"></li>
+					<li>nascondere o mostrare il testo evidenziato facendo clic sul pulsante <img
+							src="../resources/button_highlighter_visible.png" class="icon button"></li>
+					<li>togliere l'evidenziazione facendo clic sul pulsante <img
+							src="../resources/button_highlighter_delete.png" class="icon button"></li>
+					<li>modificare la pagina facendo clic sul pulsante <img src="../resources/button_note_edit.png"
+							class="icon button"> </li>
+					<li>formattare la pagina per renderla più leggibile (quando è possibile) facendo clic sul pulsante <img
+							src="../resources/button_note_format.png" class="icon button"> </li>
+					<li>togliere contenuti facendo clic sul pulsante <img src="../resources/button_cut_inner.png"
+							class="icon button"> (elementi interni) o <img src="../resources/button_cut_outer.png"
+							class="icon button"> (elementi esterni). Il contorno tratteggiato che segue il mouse mostra
+						l'elemento sotto il puntatore: rosso quando questo elemento verrà tolto, verde quando questo elemento verrà
+						tenuto e tutto il resto tolto. Premi <code>Tab</code> per spostare il contorno sull'elemento che lo
+						contiene senza muovere il mouse, poi fai clic (o premi <code>Spazio</code>) per confermare</li>
+					<li>annullare le rimozioni facendo clic sul pulsante <img src="../resources/button_undo_cut.png"
+							class="icon button"> o sul pulsante <img src="../resources/button_undo_all_cut.png"
+							class="icon button"> (annulla tutto)</li>
+					<li>rifare le rimozioni facendo clic sul pulsante <img src="../resources/button_redo_cut.png"
+							class="icon button"></li>
+					<li>stampare la pagina facendo clic sul pulsante <img src="../resources/button_print.png"
+							class="icon button"> o premendo <code>Ctrl-P</code></li>
+					<li>salvare la pagina facendo clic sul pulsante <img src="../resources/button_download.png"
+							class="icon button"> o premendo <code>Ctrl-S</code></li>
+				</ul>
+				</p>
+				<br>
+				<p>
+					Quando togli contenuti con <img
+						src="../resources/button_cut_inner.png" class="icon button"> o <img
+						src="../resources/button_cut_outer.png" class="icon button"> puoi usare queste scorciatoie da tastiera:
+				<ul>
+					<li><code>Tab</code>: allarga la selezione</li>
+					<li><code>Maiusc-Tab</code>: restringe la selezione</li>
+					<li><code>Spazio</code>: toglie l'elemento selezionato</li>
+					<li><code>Ctrl-Z</code>: annulla l'ultima rimozione</li>
+					<li><code>Ctrl-Maiusc-Z</code>: rifà l'ultima rimozione</li>
+					<li><code>Ctrl</code>: seleziona o deseleziona più elementi; rilasciando il tasto <code>Ctrl</code>
+						si conferma la selezione</li>
+					<li><code>Maiusc</code>: inverte per un momento il tipo di rimozione (cioè rimozione degli elementi interni o
+						degli elementi esterni) sull'ultimo elemento selezionato e azzera gli altri elementi selezionati, se
+						ce ne sono</li>
+					<li><code>Esc</code>: azzera gli elementi selezionati</li>
+				</ul>
+				</p>
+			</li>
+			<li><a id="template-variables">Variabili del modello</a>
+				<p>Le variabili del modello servono a personalizzare il contenuto della barra informativa o il nome del file di una pagina salvata.
+					Aiutano a inserire valori che cambiano, come la data di salvataggio o il titolo della pagina.</p>
+				<p> Puoi limitare la lunghezza di un valore aggiungendo <code>[<em>maxByteSize</em>]</code> o
+					<code>[<em>maxCharSize</em>ch]</code> subito dopo il nome della variabile. Il valore <code>maxByteSize</code>
+					è la lunghezza massima in byte (per esempio `{page-title}[20]` per limitare il titolo a 20
+					byte). Il valore <code>maxCharSize</code> è la lunghezza massima in caratteri (per esempio
+					`{page-title}[10ch]` per limitare il titolo a 10 caratteri). Per scrivere un numero tra parentesi quadre subito dopo una
+					variabile senza limitarne la lunghezza, fai precedere la parentesi da <code>\</code> (per esempio
+					`{page-title}\[2024]`).
+				</p>
+				<ul>
+					<li><code>{navigator-language}</code>: la lingua del browser</li>
+					<li><code>{page-title}</code>: il titolo della pagina</li>
+					<li><code>{page-heading}</code>: il contenuto del tag H1 della pagina</li>
+					<li><code>{page-language}</code>: la lingua della pagina</li>
+					<li><code>{page-description}</code>: la descrizione della pagina</li>
+					<li><code>{page-author}</code>: l'autore della pagina</li>
+					<li><code>{page-creator}</code>: il creatore della pagina</li>
+					<li><code>{page-publisher}</code>: l'editore della pagina</li>
+					<li><code>{datetime-iso}</code>: data e ora del salvataggio nel formato ISO, in UTC (per esempio
+						"2018-09-15T22:38:26.317Z")</li>
+					<li><code>{datetime-utc}</code>: data e ora del salvataggio nel formato UTC (per esempio "Sat, 15 Sep 2018
+						22:38:26 GMT")</li>
+					<li><code>{datetime-locale}</code>: data e ora nel formato della lingua (per esempio "16_9_2018,
+						00:54:31")</li>
+					<li><code>{date-iso}</code>: la data del salvataggio nel formato ISO, in UTC (per esempio "2018-09-15")</li>
+					<li><code>{date-locale}</code>: la data del salvataggio nel formato della lingua (per esempio "16_09_2018")</li>
+					<li><code>{time-iso}</code>: l'ora del salvataggio nel formato ISO, in UTC (per esempio "22:38:26.317")</li>
+					<li><code>{time-locale}</code>: l'ora del salvataggio nel formato della lingua (per esempio "00:38:26")</li>
+					<li><code>{time-ms}</code>: l'ora del salvataggio in millisecondi dall'epoca Unix (per esempio 1563582018000)</li>
+					<li><code>{day-utc}</code>: il giorno della data di salvataggio in UTC (per esempio "15")</li>
+					<li><code>{day-locale}</code>: il giorno nel formato della lingua (per esempio "15")</li>
+					<li><code>{month-utc}</code>: il mese della data di salvataggio in UTC (per esempio "09")</li>
+					<li><code>{month-locale}</code>: il mese nel formato della lingua (per esempio "09")</li>
+					<li><code>{year-utc}</code>: l'anno della data di salvataggio in UTC (per esempio "2018")</li>
+					<li><code>{year-locale}</code>: l'anno nel formato della lingua (per esempio "2018")</li>
+					<li><code>{hours-utc}</code>: l'ora della data di salvataggio in UTC (per esempio "20")</li>
+					<li><code>{hours-locale}</code>: l'ora nel formato della lingua (per esempio "22")</li>
+					<li><code>{minutes-utc}</code>: i minuti della data di salvataggio in UTC (per esempio "38")</li>
+					<li><code>{minutes-locale}</code>: i minuti nel formato della lingua (per esempio "38")</li>
+					<li><code>{seconds-utc}</code>: i secondi della data di salvataggio in UTC (per esempio "31")</li>
+					<li><code>{seconds-locale}</code>: i secondi nel formato della lingua (per esempio "31")</li>
+					<li><code>{weekday-locale}</code>: il nome del giorno della settimana della data di salvataggio, nella lingua (per esempio
+						"sabato")</li>
+					<li><code>{weekday-short-locale}</code>: il nome breve del giorno della settimana della data di salvataggio, nella lingua
+						(per esempio "sab")</li>
+					<li><code>{weekday-utc}</code>: il nome del giorno della settimana della data di salvataggio in UTC, nella lingua (per esempio
+						"sabato")</li>
+					<li><code>{weekday-short-utc}</code>: il nome breve del giorno della settimana della data di salvataggio in
+						UTC, nella lingua (per esempio "sab")</li>
+					<li><code>{visit-datetime-iso}</code>: data e ora della visita nel formato ISO, in UTC (per esempio
+						"2018-09-15T22:38:26.317Z")</li>
+					<li><code>{visit-datetime-utc}</code>: data e ora della visita nel formato UTC (per esempio "Sat, 15 Sep 2018
+						22:38:26 GMT")</li>
+					<li><code>{visit-datetime-locale}</code>: data e ora della visita nel formato della lingua (per esempio "16_9_2018,
+						00:54:31")</li>
+					<li><code>{visit-date-iso}</code>: la data della visita nel formato ISO, in UTC (per esempio "2018-09-15")</li>
+					<li><code>{visit-date-locale}</code>: la data della visita nel formato della lingua (per esempio "16_09_2018")</li>
+					<li><code>{visit-time-iso}</code>: l'ora della visita nel formato ISO, in UTC (per esempio "22:38:26.317")</li>
+					<li><code>{visit-time-locale}</code>: l'ora della visita nel formato della lingua (per esempio "00:38:26")</li>
+					<li><code>{visit-time-ms}</code>: l'ora della visita in millisecondi dall'epoca Unix (per esempio 1563582018000)
+					</li>
+					<li><code>{visit-day-utc}</code>: il giorno della data della visita in UTC (per esempio "15")</li>
+					<li><code>{visit-day-locale}</code>: il giorno nel formato della lingua (per esempio "15")</li>
+					<li><code>{visit-month-utc}</code>: il mese della data della visita in UTC (per esempio "09")</li>
+					<li><code>{visit-month-locale}</code>: il mese nel formato della lingua (per esempio "09")</li>
+					<li><code>{visit-year-utc}</code>: l'anno della data della visita in UTC (per esempio "2018")</li>
+					<li><code>{visit-year-locale}</code>: l'anno nel formato della lingua (per esempio "2018")</li>
+					<li><code>{visit-hours-utc}</code>: l'ora della data della visita in UTC (per esempio "20")</li>
+					<li><code>{visit-hours-locale}</code>: l'ora nel formato della lingua (per esempio "22")</li>
+					<li><code>{visit-minutes-utc}</code>: i minuti della data della visita in UTC (per esempio "38")</li>
+					<li><code>{visit-minutes-locale}</code>: i minuti nel formato della lingua (per esempio "38")</li>
+					<li><code>{visit-seconds-utc}</code>: i secondi della data della visita in UTC (per esempio "31")</li>
+					<li><code>{visit-seconds-locale}</code>: i secondi nel formato della lingua (per esempio "31")</li>
+					<li><code>{visit-weekday-locale}</code>: il nome del giorno della settimana della data della visita, nella lingua (per esempio
+						"sabato")</li>
+					<li><code>{visit-weekday-short-locale}</code>: il nome breve del giorno della settimana della data della visita, nella lingua
+						(per esempio "sab")</li>
+					<li><code>{visit-weekday-utc}</code>: il nome del giorno della settimana della data della visita in UTC, nella lingua
+						(per esempio "sabato")</li>
+					<li><code>{visit-weekday-short-utc}</code>: il nome breve del giorno della settimana della data della visita
+						in UTC, nella lingua (per esempio "sab")</li>
+					<li><code>{url-href}</code>: l'indirizzo della pagina (per esempio "http://example.com/category/index.html")
+					</li>
+					<li><code>{url-href-digest-sha-1}</code>: l'impronta SHA-1 dell'indirizzo della pagina (per esempio
+						4b826844d9f5c128533e4ff14d746334f3ac9e00) <strong>(nota: funziona solo nel nome del file, non nella
+							barra informativa)</strong></li>
+					<li><code>{url-href-flat}</code>: l'indirizzo della pagina con le barre sostituite (per esempio
+						"http__example.com_category_index.html")</li>
+					<li><code>{url-pathname}</code>: il percorso dell'indirizzo (per esempio "category/index.html")</li>
+					<li><code>{url-pathname-flat}</code>: il percorso dell'indirizzo con le barre sostituite (per esempio
+						"category_index.html")</li>
+					<li><code>{url-last-segment}</code>: l'ultima parte del percorso (senza l'estensione) o, se non c'è,
+						il nome del sito (per esempio "index")</li>
+					<li><code>{url-filename}</code>: il nome del file dell'indirizzo (per esempio "index.html")</li>
+					<li><code>{url-protocol}</code>: il protocollo dell'indirizzo con i due punti (per esempio "https:")</li>
+					<li><code>{url-host}</code>: il nome del sito + la porta dell'indirizzo (per esempio "example.com_8080")</li>
+					<li><code>{url-hostname}</code>: il nome del sito dell'indirizzo (per esempio "example.com")</li>
+					<li><code>{url-hostname-suffix}</code>: il suffisso del nome del sito (per esempio "com")</li>
+					<li><code>{url-hostname-domain}</code>: il dominio del nome del sito (per esempio "example")</li>
+					<li><code>{url-hostname-root}</code>: la radice del nome del sito (per esempio "example.com")</li>
+					<li><code>{url-hostname-subdomains}</code>: i sottodomini del nome del sito (per esempio
+						"sub" per "sub.example.com"), "www" viene ignorato</li>
+					<li><code>{url-port}</code>: la porta dell'indirizzo (per esempio "8080")</li>
+					<li><code>{url-username}</code>: il nome utente dell'indirizzo (per esempio "john_doe")</li>
+					<li><code>{url-password}</code>: la password dell'indirizzo (per esempio "qwerty123")</li>
+					<li><code>{url-search}</code>: la parte di ricerca dell'indirizzo (per esempio "order=ascending")</li>
+					<li><code>{url-hash}</code>: la parte dopo il cancelletto dell'indirizzo (per esempio "chapter-2")</li>
+					<li><code>{url-referrer}</code>: l'indirizzo della pagina che ha portato alla pagina (per esempio
+						"http://example.com")</li>
+					<li><code>{url-referrer-flat}</code>: l'indirizzo della pagina che ha portato alla pagina, con le barre
+						sostituite (per esempio "http_example.com")</li>
+					<li><code>{url-original}</code>: l'indirizzo originale della pagina (per esempio
+						"http://example.com/index.html")</li>
+					<li><code>{bookmark-pathname}</code>: il percorso del segnalibro appena creato (per esempio "I miei
+						segnalibri/Mese scorso") quando è attiva l'opzione "Segnalibri &gt; salva la pagina di un
+						segnalibro appena creato"</li>
+					<li><code>{bookmark-pathname-flat}</code>: il percorso del segnalibro appena creato con le barre
+						sostituite (per esempio "I miei segnalibri_Mese scorso") quando è attiva l'opzione "Segnalibri &gt; salva la pagina di un
+						segnalibro appena creato"</li>
+					<li><code>{tab-id}</code>: l'identificativo unico della scheda (per esempio "326")</li>
+					<li><code>{tab-index}</code>: la posizione della scheda nella finestra (per esempio "1")</li>
+					<li><code>{digest-sha-256}</code>: l'impronta SHA-256 di tutto il contenuto della pagina (per esempio
+						e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855) <strong>(nota: funziona solo
+							nel nome del file, non nella barra informativa)</strong></li>
+					<li><code>{digest-sha-384}</code>: l'impronta SHA-384 di tutto il contenuto della pagina <strong>(nota:
+							funziona solo nel nome del file, non nella barra informativa)</strong></li>
+					<li><code>{digest-sha-512}</code>: l'impronta SHA-512 di tutto il contenuto della pagina <strong>(nota:
+							funziona solo nel nome del file, non nella barra informativa)</strong></li>
+					<li><code>{profile-name}</code>: il nome del profilo usato per salvare la pagina</li>
+					<li><code>{filename-extension}</code>: l'estensione del nome del file secondo il formato del file
+						(cioè "html", "u.zip.html", "zip.html", "zip")</li>
+					<li><code>{save-action}</code>: l'azione usata per salvare la pagina (cioè "page", "selection")</li>
+					<li><code>{singlefile-name}</code>: il nome dell'applicazione usata per salvare la pagina (cioè
+						"SingleFile")</li>
+					<li><code>{singlefile-version}</code>: la versione dell'applicazione usata per salvare la pagina (per esempio
+						"1.43.0")</li>
+					<li><code>{singlefile-url}</code>: l'indirizzo del sito di SingleFile (cioè
+						"https://www.getsinglefile.com")</li>
+					<li><code>{options-json}</code>: le opzioni usate per salvare la pagina, in JSON. Ogni
+						nome di proprietà è scritto in camel case (per esempio "blockScripts")</li>
+					<li><code>{options-text}</code>: le opzioni usate per salvare la pagina, come testo. Il
+						testo è un elenco di opzioni e dei loro valori separati da un a capo
+						(per esempio "saveRawPage: false\includeInfobar: true...")</li>
+				</ul>
+			</li>
+			<li><a id="template-functions" href="#template-functions">Funzioni del modello</a>
+				<p>Le funzioni del modello servono a formattare i valori nel modello o a inserire valori che dipendono da
+					parametri.</p>
+				<p>La sintassi di una chiamata di funzione è <code>%<em>nome-funzione</em>&lt;<em>parametro</em>&gt;</code>.
+					Puoi passare più parametri separati dal carattere barra verticale (per esempio
+					"%<em>nome-funzione</em>&lt;<em>parametro1</em>|<em>parametro2</em>&gt;"). Come per le variabili
+					del modello, puoi limitare la lunghezza di un valore aggiungendo <code>[<em>maxByteSize</em>]</code>
+					o <code>[<em>maxCharSize</em>ch]</code> subito dopo il nome della funzione.
+				</p>
+				<ul>
+					<li><code>%if-empty&lt;value|default&gt;</code>: restituisce il valore <code>default</code> se
+						<code>value</code> è vuoto (per esempio "%if-empty&lt;{page-title}|Senza titolo&gt;" restituisce "Senza titolo"
+						se il titolo della pagina è vuoto).
+						Puoi anche passare più valori separati dalla barra verticale (per esempio
+						"%if-empty&lt;{page-title}|{page-heading}|Senza titolo&gt;" restituisce il titolo della pagina se non è vuoto,
+						l'intestazione della pagina se il titolo è vuoto, oppure "Senza titolo" se sono vuoti tutti e due).
+					</li>
+					<li><code>%if-not-empty&lt;value|default&gt;</code>: restituisce il valore <code>default</code> se
+						<code>value</code> non è vuoto (per esempio "%if-not-empty&lt;{page-title}|({page-title})&gt;" restituisce
+						il titolo della pagina tra parentesi se il titolo non è vuoto).
+						Puoi anche passare più valori separati come con la funzione <code>%if-empty</code>.
+					</li>
+					<li><code>%if-equals&lt;value|expected|trueValue|falseValue&gt;</code>: restituisce
+						<code>trueValue</code> se <code>value</code> è uguale a <code>expected</code>, altrimenti
+						<code>falseValue</code> (per esempio
+						"%if-equals&lt;{page-title}|Senza titolo|{page-heading}|{page-title}&gt;"
+						restituisce l'intestazione della pagina se il titolo è "Senza titolo", altrimenti il titolo).
+					</li>
+					<li><code>%if-not-equals&lt;value|expected|trueValue|falseValue&gt;</code>: restituisce
+						<code>trueValue</code> se <code>value</code> non è uguale a <code>expected</code>, altrimenti
+						<code>falseValue</code> (per esempio
+						"%if-not-equals&lt;{page-title}|Senza titolo|{page-title}|{page-heading}&gt;"
+						restituisce il titolo della pagina se non è "Senza titolo", altrimenti l'intestazione
+						della pagina).
+					</li>
+					<li><code>%switch&lt;value|case1|result1|case2|result2|...|default&gt;</code>: confronta
+						<code>value</code> con ogni <code>case</code> e restituisce il <code>result</code> del primo
+						uguale, oppure il valore <code>default</code> se nessuno è uguale (per esempio
+						"%switch&lt;{url-hostname-domain}|bbc|BBC|imdb|IMDb|%capitalize&lt;{url-hostname-domain}&gt;&gt;"
+						restituisce "BBC" quando il dominio è "bbc", "IMDb" quando è "imdb", altrimenti il dominio con la
+						prima lettera maiuscola).
+					</li>
+					<li><code>%if-contains&lt;value|expected|trueValue|falseValue&gt;</code>: restituisce
+						<code>trueValue</code> se <code>value</code> contiene <code>expected</code>, altrimenti
+						<code>falseValue</code> (per esempio
+						"%if-contains&lt;{page-title}|Senza titolo|{page-heading}|{page-title}&gt;"
+						restituisce l'intestazione della pagina se il titolo contiene "Senza titolo", altrimenti il titolo).
+					</li>
+					<li><code>%if-not-contains&lt;value|expected|trueValue|falseValue&gt;</code>: restituisce
+						<code>trueValue</code> se <code>value</code> non contiene <code>expected</code>, altrimenti
+						<code>falseValue</code> (per esempio
+						"%if-not-contains&lt;{page-title}|Senza titolo|{page-title}|{page-heading}&gt;"
+						restituisce il titolo della pagina se non contiene "Senza titolo", altrimenti l'intestazione
+						della pagina).
+					</li>
+					<li><code>%substring&lt;value|start|end&gt;</code>: restituisce una parte di <code>value</code>
+						(per esempio "%substring&lt;{page-title}|0|20&gt;" restituisce i primi 20 caratteri del
+						titolo, "%substring&lt;{page-title}|5&gt;" restituisce il titolo senza i primi 5
+						caratteri).
+					</li>
+					<li><code>%lowercase&lt;value&gt;</code>: restituisce <code>value</code> in minuscolo (per esempio
+						"%lowercase&lt;{page-title}&gt;" restituisce il titolo della pagina in minuscolo).
+					</li>
+					<li><code>%uppercase&lt;value&gt;</code>: restituisce <code>value</code> in maiuscolo (per esempio
+						"%uppercase&lt;{page-title}&gt;" restituisce il titolo della pagina in maiuscolo).
+					</li>
+					<li><code>%capitalize&lt;value&gt;</code>: restituisce <code>value</code> con la prima lettera
+						maiuscola (per esempio "%capitalize&lt;{page-title}&gt;" restituisce il titolo della pagina con la prima lettera
+						maiuscola).
+					</li>
+					<li><code>%titlecase&lt;value&gt;</code>: restituisce <code>value</code> con la prima lettera di
+						ogni parola maiuscola, le altre lettere restano come sono (per esempio
+						"%titlecase&lt;%lowercase&lt;{page-title}&gt;&gt;" restituisce il titolo con tutte le parole che cominciano con la maiuscola).
+					</li>
+					<li><code>%replace&lt;value|search|replacement&gt;</code>: restituisce <code>value</code> con
+						tutti i valori <code>search</code> sostituiti da <code>replacement</code> (per esempio
+						"%replace&lt;{page-title}| |_&gt;" sostituisce tutti gli spazi del titolo con trattini bassi).
+					</li>
+					<li><code>%repeat&lt;value|count&gt;</code>: restituisce <code>value</code> ripetuto
+						<code>count</code> volte (per esempio "%repeat&lt;{page-title}|3&gt;" ripete il titolo 3
+						volte).
+					</li>
+					<li><code>%index-of&lt;value|search|fromIndex&gt;</code>: restituisce la posizione della prima occorrenza
+						di <code>search</code> in <code>value</code> (per esempio "%index-of&lt;{page-title}|"Titolo"&gt;"
+						restituisce la posizione della prima occorrenza della parola "Titolo" in <code>page-title</code>).
+					</li>
+					<li><code>%last-index-of&lt;value|search|fromIndex&gt;</code>: restituisce la posizione dell'ultima
+						occorrenza di <code>search</code> in <code>value</code> (per esempio
+						"%last-index-of&lt;{page-title}|"Titolo"&gt;" restituisce la posizione dell'ultima occorrenza della
+						parola "Titolo" in <code>page-title</code>).
+					</li>
+					<li><code>%length&lt;value&gt;</code>: restituisce la lunghezza di <code>value</code> (per esempio
+						"%length&lt;{page-title}&gt;" restituisce la lunghezza del titolo della pagina).
+					</li>
+					<li><code>%trim&lt;value&gt;</code>: restituisce <code>value</code> senza gli spazi all'inizio e
+						alla fine (per esempio "%trim&lt;{page-title}&gt;" toglie gli spazi all'inizio e alla fine
+						del titolo della pagina).
+					</li>
+					<li><code>%trim-left&lt;value&gt;</code>: restituisce <code>value</code> senza gli spazi
+						all'inizio (per esempio "%trim-left&lt;{page-title}&gt;" toglie gli spazi all'inizio del
+						titolo della pagina).
+					</li>
+					<li><code>%trim-right&lt;value&gt;</code>: restituisce <code>value</code> senza gli spazi
+						alla fine (per esempio "%trim-right&lt;{page-title}&gt;" toglie gli spazi alla fine del
+						titolo della pagina).
+					</li>
+					<li><code>%pad-left&lt;value|length|pad&gt;</code>: restituisce <code>value</code> con
+						<code>pad</code> aggiunto a sinistra fino a portare la lunghezza di <code>value</code>
+						a <code>length</code> (per esempio "%pad-left&lt;{page-title}|20|_&gt;" aggiunge trattini bassi a
+						sinistra del titolo fino a una lunghezza di 20).
+					</li>
+					<li><code>%pad-right&lt;value|length|pad&gt;</code>: restituisce <code>value</code> con
+						<code>pad</code> aggiunto a destra fino a portare la lunghezza di <code>value</code>
+						a <code>length</code> (per esempio "%pad-right&lt;{page-title}|20|_&gt;" aggiunge trattini bassi a
+						destra del titolo fino a una lunghezza di 20).
+					</li>
+					<li><code>%url-search-name&lt;index&gt;</code>: il nome del parametro di ricerca nella posizione
+						indicata (per esempio "%url-search-name&lt;0&gt;" per il nome del primo parametro di ricerca)
+					</li>
+					<li><code>%url-search-value&lt;index&gt;</code>: il valore del parametro di ricerca nella posizione
+						indicata (per esempio "%url-search-value&lt;0&gt;" per il valore del primo parametro di ricerca)
+					</li>
+					<li><code>%url-search-named-value&lt;name&gt;</code>: il valore del parametro di ricerca con il
+						nome indicato (per esempio "%url-search-named-value&lt;id&gt;" per il valore del parametro di ricerca
+						"id")
+					</li>
+					<li><code>%url-segment&lt;index&gt;</code>: la parte del percorso nella posizione indicata,
+						contando da 1; l'ultima parte è data senza estensione (per esempio
+						"%url-segment&lt;1&gt;" per la prima parte del percorso)
+					</li>
+					<li><code>%url-hostname-subdomain&lt;index&gt;</code>: il sottodominio del nome del sito nella
+						posizione indicata (per esempio "%url-hostname-subdomain&lt;0&gt;" per il primo sottodominio del
+						nome del sito)
+					</li>
+					<li><code>%stringify&lt;value&gt;</code>: il valore indicato trasformato in testo (per esempio
+						"%stringify&lt;{page-title}&gt;" per il titolo della pagina come testo)
+					</li>
+					<li><code>%encode-uri&lt;value&gt;</code>: il valore indicato codificato come URI
+						(per esempio "%encode-uri&lt;{page-title}&gt;" per il titolo della pagina codificato come URI)
+					</li>
+					<li><code>%decode-uri&lt;value&gt;</code>: il valore indicato decodificato da URI
+						(per esempio "%decode-uri&lt;{page-title}&gt;" per il titolo della pagina decodificato da URI)
+					</li>
+					<li><code>%encode-uri-component&lt;value&gt;</code>: il valore indicato codificato come componente
+						di URI (per esempio "%encode-uri-component&lt;{page-title}&gt;" per il titolo della pagina codificato
+						come componente di URI)
+					</li>
+					<li><code>%decode-uri-component&lt;value&gt;</code>: il valore indicato decodificato da componente
+						di URI (per esempio "%decode-uri-component&lt;{page-title}&gt;" per il titolo della pagina decodificato
+						da componente di URI)
+					</li>
+					<li><code>%encode-base64&lt;value&gt;</code>: il valore indicato codificato in base64
+						(per esempio "%encode-base64&lt;{page-title}&gt;" per il titolo della pagina codificato in
+						base64)
+					</li>
+					<li><code>%decode-base64&lt;value&gt;</code>: il valore indicato decodificato da base64
+						(per esempio "%decode-base64&lt;{page-title}&gt;" per il titolo della pagina decodificato da
+						base64)
+					</li>
+					<li><code>%page-element-text&lt;selector&gt;</code>: il testo del primo elemento che corrisponde
+						al selettore indicato (per esempio "%page-element-text&lt;h1&gt;" per il testo del primo elemento
+						H1). Una barra rovesciata messa prima di una parentesi nel selettore va scritta due volte (per esempio
+						"%page-element-text&lt;.w-\\[10px\\]&gt;" per il selettore ".w-\[10px\]")
+					</li>
+					<li><code>%page-element-attribute&lt;selector|attribute&gt;</code>: il valore dell'attributo
+						indicato del primo elemento che corrisponde al selettore indicato (per esempio
+						"%page-element-attribute&lt;h1|class&gt;" per l'attributo class del primo elemento H1)
+					</li>
+					<li><code>%date-locale&lt;locales&gt;</code>: la data nel formato della lingua indicata (per esempio
+						"%date-locale&lt;it-IT&gt;" per la data nel formato italiano)
+					</li>
+					<li><code>%time-locale&lt;locales&gt;</code>: l'ora nel formato della lingua indicata (per esempio
+						"%time-locale&lt;it-IT&gt;" per l'ora nel formato italiano)
+					</li>
+					<li><code>%datetime-locale&lt;locales&gt;</code>: data e ora nel formato della lingua indicata (per esempio
+						"%datetime-locale&lt;it-IT&gt;" per data e ora nel formato italiano)
+					</li>
+					<li><code>%datetime-custom&lt;locale|year|month|day|weekday|hour|minute|second|hour12|time-zone|fractional-seconds-digits|time-zone-name|day-period|era|locale-matcher&gt;</code>:
+						data e ora formattate secondo la lingua e le opzioni indicate. Più sotto trovi
+						l'elenco delle opzioni. Puoi passare <code> </code> (uno spazio) come valore per usare il valore
+						predefinito di un'opzione. Puoi anche omettere le opzioni alla fine dell'elenco. Per esempio, per formattare
+						data e ora nel formato inglese americano con anno, giorno e ora, puoi usare
+						"%datetime-custom&lt;en-US|numeric| |numeric| |numeric&gt;".
+						<ul>
+							<li><code>locale</code>: la lingua da usare, come codice BCP 47 (per esempio "it-IT")</li>
+							<li><code>year</code>: il formato dell'anno (cioè "numeric", "2-digit")</li>
+							<li><code>month</code>: il formato del mese (cioè "numeric", "2-digit", "narrow", "short",
+								"long")
+							</li>
+							<li><code>day</code>: il formato del giorno (cioè "numeric", "2-digit")</li>
+							<li><code>weekday</code>: il formato del giorno della settimana (cioè "narrow", "short", "long")</li>
+							<li><code>hour</code>: il formato dell'ora (cioè "numeric", "2-digit")</li>
+							<li><code>minute</code>: il formato dei minuti (cioè "numeric", "2-digit")</li>
+							<li><code>second</code>: il formato dei secondi (cioè "numeric", "2-digit")</li>
+							<li><code>hour12</code>: se usare l'ora nel formato a 12 ore (cioè "true", "false"). Di base si usa il formato a 24 ore, a meno che sia impostato <code>day-period</code>.</li>
+							<li><code>time-zone</code>: il fuso orario del database IANA (per esempio "UTC", "GMT",
+								"Europe/Rome", "America/New_York")</li>
+							<li><code>fractional-seconds-digits</code>: il numero di cifre dei decimi di secondo (cioè
+								da "1" a "3")</li>
+							<li><code>time-zone-name</code>: il formato del nome del fuso orario (cioè "short", "long",
+								"shortOffset", "longOffset", "shortGeneric", "longGeneric")</li>
+							<li><code>day-period</code>: la parte del giorno (cioè "narrow", "short", "long")</li>
+							<li><code>era</code>: l'era (cioè "narrow", "short", "long")</li>
+							<li><code>locale-matcher</code>: il criterio di scelta della lingua (per esempio "lookup", "best fit")</li>
+						</ul>
+						Trovi più informazioni sulle opzioni nella documentazione del <a
+							href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Intl/DateTimeFormat/DateTimeFormat#parameters"
+							target="_blank">costruttore DateTimeFormat</a>.
+					</li>
+					<li><code>%option-value&lt;key&gt;</code>: il valore dell'opzione indicata (per esempio
+						"%option-value&lt;displayInfobar&gt;" per il valore dell'opzione "displayInfobar")
+					</li>
+				</ul>
+			</li>
+			<li>
+				<a id="external-messages">Integrazione con altre estensioni</a>
+				<p>SingleFile può ricevere messaggi da altre estensioni. I messaggi vanno mandati all'ID dell'estensione
+					SingleFile. Così altre estensioni possono integrarsi con SingleFile e chiedere catture HTML
+					senza far partire scaricamenti del browser.
+				</p>
+				<p>Per eseguire una delle azioni di salvataggio previste, manda un testo con uno di questi valori:</p>
+				<ul>
+					<li>
+						<code>"save-page"</code>: salva la pagina corrente
+					</li>
+					<li>
+						<code>"edit-and-save-page"</code>: apre la pagina corrente nell'editor delle annotazioni e la salva
+					</li>
+					<li>
+						<code>"save-selected-links"</code>: salva tutti i link del contenuto selezionato
+					</li>
+					<li>
+						<code>"save-selected-content"</code>: salva il contenuto selezionato
+					</li>
+					<li>
+						<code>"save-selected-tabs"</code>: salva le schede selezionate
+					</li>
+					<li>
+						<code>"save-unpinned-tabs"</code>: salva le schede non appuntate
+					</li>
+					<li>
+						<code>"save-all-tabs"</code>: salva tutte le schede
+					</li>
+					<li>
+						<code>"save-tab-group"</code>: salva le schede del gruppo della scheda corrente
+					</li>
+					<li>
+						<code>"save-selected-tabs-in-archive"</code>: salva le schede selezionate in un unico archivio
+					</li>
+					<li>
+						<code>"save-unpinned-tabs-in-archive"</code>: salva le schede non appuntate in un unico archivio
+					</li>
+					<li>
+						<code>"save-all-tabs-in-archive"</code>: salva tutte le schede in un unico archivio
+					</li>
+					<li>
+						<code>"save-tab-group-in-archive"</code>: salva le schede del gruppo della scheda corrente
+						in un unico archivio
+					</li>
+					<li>
+						<code>"add-tab-to-archive"</code>: aggiunge la scheda corrente all'archivio in corso
+					</li>
+					<li>
+						<code>"add-selected-tabs-to-archive"</code>: aggiunge le schede selezionate all'archivio in corso
+					</li>
+					<li>
+						<code>"add-tab-group-to-archive"</code>: aggiunge le schede del gruppo della scheda corrente
+						all'archivio in corso
+					</li>
+				</ul>
+				<p>Per catturare la pagina corrente e ricevere l'HTML salvato, manda un messaggio oggetto con
+					<code>{ method: "capture-page" }</code>. La promessa si risolve con i dati della pagina catturata, compreso
+					<code>content</code>, senza far partire uno scaricamento del browser. Aggiungi <code>tabId</code> per catturare una
+					scheda precisa. Aggiungi <code>config</code> per passare opzioni di SingleFile per quella richiesta di cattura,
+					per esempio <code>{ method: "capture-page", config: { removeFrames: true } }</code>. Vengono considerate solo
+					le opzioni che definiscono il contenuto della pagina catturata, le altre vengono ignorate:
+					la destinazione, la conferma del nome del file, i tempi di attesa e le credenziali vengono sempre dalle
+					impostazioni dell'utente.
+				</p>
+				<p>La prima richiesta di cattura di un'estensione apre la pagina delle opzioni, così l'utente può approvare o
+					bloccare le future richieste di cattura di quell'estensione. Le estensioni approvate vengono memorizzate con il loro ID
+					e il nome visibile; quelle bloccate vengono rifiutate senza chiedere di nuovo. I due elenchi si possono modificare
+					nella sezione "API di cattura esterna" della pagina delle opzioni. Approvare un'estensione le permette di
+					catturare qualsiasi scheda, non solo quella attiva, finché non viene tolta dall'elenco delle consentite.
+				</p>
+				<p>Le richieste di un'estensione né consentita né bloccata restano in attesa finché l'utente non risponde;
+					chiudere la scheda dell'approvazione o non rispondere fa rifiutare la richiesta.
+				</p>
+			</li>
+			<li><a id="notes">Note tecniche</a>
+				<ul>
+					<li>Tutte le immagini vengono convertite in <a href="https://it.wikipedia.org/wiki/Base64"
+							target="_blank">base64</a>. </li>
+					<li>Tutte le risorse, tranne il contenuto dei riquadri, vengono inserite nel documento con lo <a
+							href="https://en.wikipedia.org/wiki/Data_URI_scheme" target="_blank">schema data URI</a>.
+					</li>
+					<li>Il contenuto dei riquadri viene inserito come testo nel documento con l'attributo srcdoc. </li>
+				</ul>
+			</li>
+			<li><a id="known-issues">Problemi noti</a>
+				<ul>
+					<li>Tutti i browser
+						<ul>
+							<li>Per motivi di sicurezza, non si possono salvare le pagine che si trovano su https://chrome.google.com,
+								https://addons.mozilla.org e alcuni altri domini di Mozilla. Quando succede, sopra l'icona di
+								SingleFile compare 🚫.</li>
+							<li>Per motivi di sicurezza, a volte SingleFile non riesce a salvare l'immagine dei
+								canvas e i fotogrammi degli elementi video.</li>
+							<li>Di base non si può ricordare l'ultima cartella usata. Per aggirare questo limite,
+								disattiva l'opzione "Varie &gt; salva le pagine in background".</li>
+							<li>Nei nomi dei file questi caratteri vengono sostituiti dai loro equivalenti a larghezza piena:
+								~, +, ?, %, *, :, |, ", &lt;, &gt;, \. I caratteri sostitutivi sono
+								rispettivamente: ～, ＋, ？, ％, ＊, ：, ｜, ＂, ＜, ＞, ＼. Gli altri caratteri non validi vengono sostituiti da
+								_. Serve a restare compatibili con i vari sistemi operativi e file system. Se
+								non ti serve questo livello di compatibilità e sai quello che fai, puoi cambiare
+								l'elenco dei caratteri vietati e dei caratteri sostitutivi nelle <a
+									href="https://github.com/gildas-lormeau/SingleFile/wiki/Hidden-options">opzioni
+									nascoste</a> (in inglese).
+							</li>
+						</ul>
+					</li>
+					<li>Browser basati su Chromium
+						<ul>
+							<li>Devi attivare l'opzione "Consenti l'accesso agli URL dei file" nella pagina dell'estensione per mostrare
+								la barra informativa quando guardi una pagina salvata, e per salvare o annotare una pagina che si trova
+								sul disco.</li>
+							<li>Se il nome del file di una pagina salvata è simile a "56833935-156b-4d8c-a00f-19599c6513d3",
+								disattiva l'opzione "Varie &gt; salva le pagine in background". Anche reinstallare il browser
+								può risolvere il problema.</li>
+							<li>Disattivare l'opzione 'Nome file &gt; apri la finestra di dialogo "Salva come" per confermare il nome del file'
+								funziona solo se in chrome://settings/downloads è disattivato "Chiedi dove salvare il file prima di
+								scaricarlo"</li>
+						</ul>
+					</li>
+					<li>Firefox
+						<ul>
+							<li>Da Firefox 153 devi attivare il permesso "Accedere ai file locali del computer"
+								in "Permessi e dati" nella pagina dell'estensione in about:addons per mostrare la barra informativa
+								quando guardi una pagina salvata, e per salvare o annotare una pagina che si trova sul disco.</li>
+							<li>L'opzione "Nome file &gt; risoluzione conflitto nome file" non funziona se è impostata su
+								"chiedi un nome".
+							</li>
+							<li>A volte SingleFile non riesce a salvare il contenuto degli iframe isolati (sandbox).</li>
+							<li>Quando si elabora una pagina che si trova sul disco, le risorse esterne (per esempio immagini,
+								fogli di stile, caratteri ecc.) non vengono incorporate nella pagina salvata.</li>
+						</ul>
+					</li>
+				</ul>
+			</li>
+			<li><a id="unknown-issues">Risolvere problemi sconosciuti</a>
+				<p>Se trovi un problema sconosciuto, segui questi passaggi:</p>
+				<ul>
+					<li>Salva la pagina in una finestra anonima.</li>
+					<li>Se salvare la pagina in una finestra anonima non risolve il problema, ripristina le opzioni.</li>
+					<li>Se ripristinare le opzioni non risolve il problema, riavvia il browser.</li>
+					<li>Se riavviare il browser non risolve il problema, prova a disattivare tutte le altre estensioni per vedere se
+						c'è un conflitto.</li>
+					<li>Se c'è un conflitto, prova a capire con quale estensione (o quali).</li>
+					<li>Segnala il problema <a href="https://github.com/gildas-lormeau/SingleFile/issues"
+							target="_blank">qui</a>
+						con una breve descrizione di come riprodurlo.</li>
+				</ul>
+				<p>I suggerimenti sono benvenuti :)</p>
+			</li>
+			<li><a id="contributors">Collaboratori</a>
+				<ul>
+					<li>Traduzione araba di moamen-ui (<a href="https://github.com/moamen-ui"
+							target="_blank">profilo GitHub</a>)</li>
+					<li>Traduzione azera di Hajiagha_Sadikhov (<a
+							href="https://github.com/Hajiagha-Sadikhov" target="_blank">profilo GitHub</a>)</li>
+					<li>Traduzione cinese di yfdyh000 (<a href="https://github.com/yfdyh000"
+							target="_blank">profilo GitHub</a>), Liu8Can (<a href="https://github.com/Liu8Can"
+							target="_blank">profilo GitHub</a>), KrasnayaPloshchad (<a
+							href="https://github.com/KrasnayaPloshchad" target="_blank">profilo
+							GitHub</a>), frostblazergit (<a href="https://github.com/frostblazergit"
+							target="_blank">profilo GitHub</a>), NightSharp (<a href="https://github.com/NightSharp"
+							target="_blank">profilo GitHub</a>), dnknn (<a href="https://github.com/dnknn"
+							target="_blank">profilo GitHub</a>), lqzhgood (<a href="https://github.com/lqzhgood"
+							target="_blank">profilo GitHub</a>) </li>
+					<li>Traduzione cinese tradizionale di frostblazergit (<a
+							href="https://github.com/frostblazergit" target="_blank">profilo GitHub</a>), lqzhgood (<a
+							href="https://github.com/lqzhgood" target="_blank">profilo GitHub</a>), notlin4 (<a
+							href="https://github.com/notlin4" target="_blank">profilo GitHub</a>)</li>
+					<li>Traduzione olandese di jooleer (<a href="https://github.com/jooleer" target="_blank">profilo
+							GitHub</a>)</li>
+					<li>Traduzione tedesca di womotroll (<a href="https://github.com/womotroll"
+							target="_blank">profilo GitHub</a>), bannmann (<a href="https://github.com/bannmann"
+							target="_blank">profilo GitHub</a>) </li>
+					<li>Traduzione italiana di Fastbyte01 (<a href="https://github.com/Fastbyte01"
+							target="_blank">profilo GitHub</a>)</li>
+					<li>Traduzione giapponese di Shitennouji （四天王寺) (<a href="https://github.com/Shitennouji"
+							target="_blank">profilo GitHub</a>)</li>
+					<li>Traduzione polacca di xesarni (<a href="https://github.com/xesarni" target="_blank">profilo
+							GitHub</a>)
+					</li>
+					<li>Traduzione portoghese di @Blackspirits (<a href="https://github.com/Blackspirits"
+							target="_blank">profilo GitHub</a>)
+					</li>
+					<li>Traduzione portoghese brasiliana di @mezysinc, Blackspirits (<a
+							href="https://github.com/Blackspirits" target="_blank">profilo GitHub</a>)
+					</li>
+					<li>Traduzione russa di rstp14 (<a href="https://github.com/rstp14" target="_blank">profilo
+							GitHub</a>), kramola-RU (<a href="https://github.com/kramola-RU" target="_blank">profilo
+							GitHub</a>), solokot (<a href="https://github.com/solokot" target="_blank">profilo
+							GitHub</a>), TotalCaesar659 (<a href="https://github.com/TotalCaesar659" target="_blank">profilo
+							GitHub</a>)</li>
+					<li>Traduzione spagnola di strel (<a href="https://github.com/strel" target="_blank">profilo
+							GitHub</a>)</li>
+					<li>Traduzione svedese di NickWick13 (<a href="https://github.com/NickWick13"
+							target="_blank">profilo GitHub</a>)</li>
+					<li>Traduzione turca di hbaklan943 (<a href="https://github.com/hbaklan943"
+							target="_blank">profilo GitHub</a>)</li>
+					<li>Traduzione ucraina di perdolka (<a href="https://github.com/perdolka"
+							target="_blank">profilo GitHub</a>)</li>
+					<li>Traduzione vietnamita di dinhkarate (<a href="https://github.com/dinhkarate"
+							target="_blank">profilo GitHub</a>)</li>
+				</ul>
+			</li>
+			<li><a id="icons">Icone</a>
+				<ul>
+					<li>Icona creata da <a href="https://www.flaticon.com/authors/kiranshastry" title="Kiranshastry"
+							target="_blank" s>Kiranshastry</a> di <a href="https://www.flaticon.com/" title="Flaticon"
+							target="_blank">www.flaticon.com</a>, con licenza <a
+							href="http://creativecommons.org/licenses/by/3.0/" title="Creative Commons BY 3.0"
+							target="_blank">CC 3.0 BY</a> </li>
+				</ul>
+			</li>
+		</ol>
+	</div>
+	<script type="module" src="../bg/ui-help.js"></script>
+</body>
+
+</html>
