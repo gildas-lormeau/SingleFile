@@ -219,24 +219,21 @@ async function initAutoSavePage(message) {
 	}
 }
 
-// the "load" event may never be dispatched when the loading of the page is stopped, while document.readyState
-// becomes "complete", and some pages never end their loading (slow advertisements...): they are saved as they are
-// after AUTO_SAVE_LOAD_TIMEOUT
 function waitForDocumentComplete() {
 	return new Promise(resolve => {
-		const timeout = setTimeout(done, AUTO_SAVE_LOAD_TIMEOUT);
+		let timeoutReached;
+		const timeout = setTimeout(() => {
+			timeoutReached = true;
+			onReadyStateChange();
+		}, AUTO_SAVE_LOAD_TIMEOUT);
 		document.addEventListener("readystatechange", onReadyStateChange);
 
 		function onReadyStateChange() {
-			if (document.readyState == "complete") {
-				done();
+			if (document.readyState == "complete" || (timeoutReached && document.readyState == "interactive")) {
+				clearTimeout(timeout);
+				document.removeEventListener("readystatechange", onReadyStateChange);
+				setTimeout(resolve);
 			}
-		}
-
-		function done() {
-			clearTimeout(timeout);
-			document.removeEventListener("readystatechange", onReadyStateChange);
-			resolve();
 		}
 	});
 }

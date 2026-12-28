@@ -286,7 +286,6 @@ async function saveContent(message, tab) {
 				}
 			}
 		} catch (error) {
-			// the save is not visible: the error is displayed on the button of the tab and logged
 			saveError = error;
 			console.error("SingleFile: auto-save failed", options.url, error); // eslint-disable-line no-console
 		} finally {
