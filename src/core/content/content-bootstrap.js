@@ -169,7 +169,6 @@ async function onFetchResponse(message) {
 			pendingResponses.delete(message.requestId);
 		} else {
 			if (message.truncated) {
-				// blocks are received as Uint8Array (see fetch/bg/fetch.js) and joined once at the end
 				if (!pendingResponse.blocks) {
 					pendingResponse.blocks = [];
 				}

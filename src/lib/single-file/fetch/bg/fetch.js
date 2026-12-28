@@ -26,8 +26,6 @@
 const referrers = new Map();
 let referrerInjectionEnabled = false;
 const REQUEST_ID_HEADER_NAME = "x-single-file-request-id";
-// Firefox passes extension messages by structured clone, so the bytes are sent as a Uint8Array (1 byte each)
-// instead of an Array of numbers (8 bytes each)
 const MAX_CONTENT_SIZE = 8 * (1024 * 1024);
 const DEFAULT_COOKIE_STORE_ID = "firefox-default";
 
@@ -76,7 +74,6 @@ async function sendResponse(tabId, requestId, response) {
 		message.truncated = response.array.length > MAX_CONTENT_SIZE;
 		if (message.truncated) {
 			message.finished = (blockIndex + 1) * MAX_CONTENT_SIZE > response.array.length;
-			// slice, not subarray: a view would carry the whole buffer in every message
 			message.array = response.array.slice(blockIndex * MAX_CONTENT_SIZE, (blockIndex + 1) * MAX_CONTENT_SIZE);
 		} else {
 			message.array = response.array;

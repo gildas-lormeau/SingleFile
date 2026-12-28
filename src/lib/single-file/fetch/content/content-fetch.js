@@ -76,7 +76,6 @@ async function onFetchResponse(message) {
 			pendingResponses.delete(message.requestId);
 		} else {
 			if (message.truncated) {
-				// blocks are kept apart and joined once at the end (no Array.concat copies)
 				if (!pendingResponse.blocks) {
 					pendingResponse.blocks = [];
 				}
@@ -252,7 +251,6 @@ async function frameFetch(url, options) {
 	};
 }
 
-// the background sends a Uint8Array, an Array of numbers is still accepted
 function toArrayBuffer(array) {
 	if (array instanceof Uint8Array && array.byteOffset == 0 && array.byteLength == array.buffer.byteLength) {
 		return array.buffer;
