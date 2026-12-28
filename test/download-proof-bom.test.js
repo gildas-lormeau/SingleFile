@@ -54,7 +54,7 @@ async function save(options) {
 	sentMessages.length = 0;
 	blobs.length = 0;
 	await download.downloadPage({ content: CONTENT, filename: "page.html", mimeType: "text/html", hash: sha256(CONTENT) }, { backgroundSave: true, addProof: true, ...options });
-	return { hash: sentMessages.find(message => message.method == "downloads.end").hash, content: blobs[0] };
+	return { hash: sentMessages.find(message => message.method == "downloads.download").hash, content: blobs[0] };
 }
 
 test("the proof of a page saved with a BOM is the hash of the file with its BOM", async () => {
@@ -73,5 +73,5 @@ test("control: without a BOM the hash is the one the page came with", async () =
 test("control: a page without a hash gets none", async () => {
 	sentMessages.length = 0;
 	await download.downloadPage({ content: CONTENT, filename: "page.html", mimeType: "text/html" }, { backgroundSave: true, includeBOM: true });
-	assert.equal(sentMessages.find(message => message.method == "downloads.end").hash, undefined);
+	assert.equal(sentMessages.find(message => message.method == "downloads.download").hash, undefined);
 });
