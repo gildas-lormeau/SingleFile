@@ -39,6 +39,7 @@ const REFERRER_POLICIES = ["no-referrer", "no-referrer-when-downgrade", "origin"
 const fetch = window.fetch.bind(window);
 
 const backgroundOrigins = new Set();
+const urlsRefusedToFrame = new Set();
 
 let requestId = 0, pendingResponses = new Map(), hostFetchSupported;
 
@@ -151,7 +152,8 @@ async function fetchResource(url, options = {}) {
 	const useHostFetch = !options.referrer || USE_HOST_FETCH;
 	const backgroundOrigin = getBackgroundOrigin(url, options);
 	let refusedResponse, documentFetchFailed, backgroundResponse, backgroundError;
-	if (backgroundOrigins.has(backgroundOrigin)) {
+	const refusedToFrame = urlsRefusedToFrame.delete(url);
+	if (refusedToFrame || backgroundOrigins.has(backgroundOrigin)) {
 		try {
 			backgroundResponse = await backgroundFetch(url, options);
 			if (backgroundResponse.status < MIN_ERROR_STATUS) {
@@ -207,6 +209,15 @@ function getBackgroundOrigin(url, options) {
 	}
 }
 
+function testBackgroundFirst(url) {
+	try {
+		const { protocol, origin } = new URL(url);
+		return !USE_HOST_FETCH && HTTP_PROTOCOLS.includes(protocol) && origin != globalThis.location.origin;
+	} catch {
+		return false;
+	}
+}
+
 async function documentFetch(url, fetchOptions, useHostFetch) {
 	if (useHostFetch) {
 		try {
@@ -228,7 +239,11 @@ async function backgroundFetch(url, options) {
 }
 
 async function frameFetch(url, options) {
-	const response = await sendMessage({ method: "singlefile.fetchFrame", url, frameId: options.frameId, referrer: options.referrer, headers: options.headers, cache: options.cache });
+	const response = await browser.runtime.sendMessage({ method: "singlefile.fetchFrame", url, frameId: options.frameId, referrer: options.referrer, headers: options.headers, cache: options.cache });
+	if (response && response.error && testBackgroundFirst(url)) {
+		urlsRefusedToFrame.add(url);
+	}
+	checkResponse(response);
 	return {
 		status: response.status,
 		url: response.url,
@@ -270,9 +285,12 @@ function getHeaders(headers) {
 
 async function sendMessage(message) {
 	const response = await browser.runtime.sendMessage(message);
+	checkResponse(response);
+	return response;
+}
+
+function checkResponse(response) {
 	if (!response || response.error) {
 		throw new Error(response && response.error && response.error.toString());
-	} else {
-		return response;
 	}
 }
