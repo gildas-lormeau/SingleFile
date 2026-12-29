@@ -32,6 +32,7 @@ import {
 	testCharacters
 } from "./../common/filename-replacement.js";
 
+const REGEXP_RULE_PREFIX = "regexp:";
 const EXTERNAL_CAPTURE_PING_DELAY = 15000;
 const TAB_GROUPS_PERMISSION = "tabGroups";
 const DEFAULT_CONTAINER_ID = "firefox-default";
@@ -515,6 +516,9 @@ rulesDeleteAllButton.addEventListener("click", async event => {
 }, false);
 createURLElement.onsubmit = async event => {
 	event.preventDefault();
+	if (await alertInvalidRule(ruleUrlInput)) {
+		return;
+	}
 	try {
 		await browser.runtime.sendMessage({ method: "config.addRule", url: ruleUrlInput.value, profileName: ruleProfileInput.value, autoSaveProfileName: ruleAutoSaveProfileInput.value });
 		// eslint-disable-next-line no-unused-vars
@@ -1222,6 +1226,11 @@ async function refresh(profileName) {
 			const ruleProfileElement = ruleElement.querySelector(".rule-profile");
 			const ruleAutoSaveProfileElement = ruleElement.querySelector(".rule-autosave-profile");
 			ruleUrlElement.textContent = ruleUrlElement.title = rule.url;
+			const ruleError = getRuleError(rule.url);
+			if (ruleError) {
+				ruleUrlElement.classList.add("rule-invalid");
+				ruleUrlElement.title = ruleError;
+			}
 			ruleProfileElement.textContent = ruleProfileElement.title = getProfileText(rule.profile);
 			ruleAutoSaveProfileElement.textContent = ruleAutoSaveProfileElement.title = getProfileText(rule.autoSaveProfile);
 			ruleElement.hidden = false;
@@ -1249,6 +1258,9 @@ async function refresh(profileName) {
 					ruleEditUrlInput.focus();
 					editURLElement.onsubmit = async event => {
 						event.preventDefault();
+						if (await alertInvalidRule(ruleEditUrlInput)) {
+							return;
+						}
 						rulesElement.appendChild(editURLElement);
 						await browser.runtime.sendMessage({ method: "config.updateRule", url: rule.url, newUrl: ruleEditUrlInput.value, profileName: ruleEditProfileInput.value, autoSaveProfileName: ruleEditAutoSaveProfileInput.value });
 						await refresh();
@@ -2045,6 +2057,25 @@ async function confirm(message, positionY) {
 			resolve(value);
 		}
 	});
+}
+
+function getRuleError(url) {
+	if (url.toLowerCase().startsWith(REGEXP_RULE_PREFIX)) {
+		try {
+			new RegExp(url.substring(REGEXP_RULE_PREFIX.length));
+		} catch (error) {
+			return browser.i18n.getMessage("optionsInvalidRuleError") + " " + error.message;
+		}
+	}
+}
+
+async function alertInvalidRule(inputElement) {
+	const ruleError = getRuleError(inputElement.value);
+	if (ruleError) {
+		await alert(ruleError, Math.max(inputElement.getBoundingClientRect().top - 100, 0));
+		inputElement.focus();
+	}
+	return Boolean(ruleError);
 }
 
 async function alert(message, positionY) {

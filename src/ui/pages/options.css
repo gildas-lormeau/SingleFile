@@ -264,6 +264,20 @@ h3 a {
     align-self: center;
 }
 
+.rules-table .rule-invalid {
+    color: #d70022;
+}
+
+@media (prefers-color-scheme: dark) {
+    .rules-table .rule-invalid {
+        color: #ff848b;
+    }
+}
+
+.rules-table .rule-invalid::before {
+    content: "⚠ ";
+}
+
 .rules-table .td:first-of-type {
     padding-inline-end: 8px;
 }

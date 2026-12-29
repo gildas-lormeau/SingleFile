@@ -1117,6 +1117,10 @@
 		"message": "Không thể nhập cài đặt, cài đặt hiện tại vẫn được giữ nguyên.",
 		"description": "Options error: 'The settings could not be imported, the current settings are unchanged.'"
 	},
+	"optionsInvalidRuleError": {
+		"message": "The regular expression of this rule is not valid.",
+		"description": "Options error: 'The regular expression of this rule is not valid.', followed by the explanation of the browser"
+	},
 	"logPanelDeferredContent": {
 		"message": "Nội dung tải sau",
 		"description": "Label 'Deferred content' in the log panel"
