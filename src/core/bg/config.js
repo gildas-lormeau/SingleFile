@@ -412,7 +412,7 @@ async function getRule(url, ignoreWildcard) {
 	await pendingUpgradePromise;
 	const { rules } = await configStorage.get(["rules"]);
 	const regExpRules = rules.filter(rule => testRegExpRule(rule));
-	let rule = regExpRules.sort(sortRules).find(rule => url && url.match(new RegExp(rule.url.split(REGEXP_RULE_PREFIX)[1])));
+	let rule = regExpRules.sort(sortRules).find(rule => url && matchRegExpRule(rule, url));
 	if (!rule) {
 		const normalRules = rules.filter(rule => !testRegExpRule(rule));
 		rule = normalRules.sort(sortRules).find(rule => (!ignoreWildcard && rule.url == "*") || (url && url.includes(rule.url)));
@@ -538,6 +538,14 @@ function sortRules(ruleLeft, ruleRight) {
 
 function testRegExpRule(rule) {
 	return rule.url.toLowerCase().startsWith(REGEXP_RULE_PREFIX);
+}
+
+function matchRegExpRule(rule, url) {
+	try {
+		return new RegExp(rule.url.substring(REGEXP_RULE_PREFIX.length)).test(url);
+	} catch {
+		return false;
+	}
 }
 
 async function onMessage(message) {
