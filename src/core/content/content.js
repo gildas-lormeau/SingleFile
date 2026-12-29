@@ -21,12 +21,12 @@
  *   Source.
  */
 
-/* global browser, document, location, navigator, setTimeout, addEventListener, URL, setInterval, clearInterval */
+/* global browser, document, location, navigator, setTimeout, clearTimeout, addEventListener, URL, setInterval, clearInterval */
 
 import * as download from "./../common/download.js";
 import { fetch, frameFetch } from "./../../lib/single-file/fetch/content/content-fetch.js";
 import * as ui from "./../../ui/content/content-ui.js";
-import { onError, getOpenFileBar, openFile, setLabels } from "./../../ui/common/common-content-ui.js";
+import { onError, getOpenFileBar, getPendingResourcesBar, openFile, setLabels } from "./../../ui/common/common-content-ui.js";
 import * as yabson from "./../../lib/yabson/yabson.js";
 
 const singlefile = globalThis.singlefile;
@@ -38,14 +38,17 @@ const SHARE_PAGE_BUTTON_MESSAGE = browser.i18n.getMessage("topPanelSharePageButt
 const SHARE_SELECTION_BUTTON_MESSAGE = browser.i18n.getMessage("topPanelShareSelectionButton");
 const ERROR_TITLE_MESSAGE = browser.i18n.getMessage("topPanelError");
 const COPY_DETAILS_BUTTON_MESSAGE = browser.i18n.getMessage("topPanelCopyDetailsButton");
+const PENDING_RESOURCES_MESSAGE = browser.i18n.getMessage("topPanelPendingResources");
+const SKIP_PENDING_RESOURCES_BUTTON_MESSAGE = browser.i18n.getMessage("topPanelSkipPendingResourcesButton");
 
 const SINGLE_FILE_PREFIX = "single-file-";
 const FILE_PROTOCOL = "file:";
 const SAVED_PAGE_URL_REGEXP = /^ url: (.*?) *$/;
 const WAIT_FOR_USERSCRIPT_PROPERTY_NAME = "_singleFile_waitForUserScript";
 const ON_INIT_CAPTURE_EVENT_NAME = SINGLE_FILE_PREFIX + "on-init-capture";
+const PENDING_RESOURCES_DELAY = 10000;
 
-let processor, processing, downloadParser, openFileInfobar, scrollY, transform, overflow, lastStep;
+let processor, processing, downloadParser, openFileInfobar, pendingResourcesWatcher, scrollY, transform, overflow, lastStep;
 
 setLabels({
 	EMBEDDED_IMAGE_BUTTON_MESSAGE,
@@ -95,6 +98,9 @@ async function onMessage(message) {
 				if (openFileInfobar) {
 					openFileInfobar.cancel();
 					openFileInfobar = null;
+				}
+				if (pendingResourcesWatcher) {
+					pendingResourcesWatcher.stop();
 				}
 				browser.runtime.sendMessage({ method: "ui.processCancelled" });
 			}
@@ -213,6 +219,49 @@ async function savePage(message) {
 	}
 	clearInterval(pingInterval);
 	return taskEnded;
+}
+
+function getPendingResourcesWatcher(processor) {
+	const pendingResourcesBar = getPendingResourcesBar({ message: PENDING_RESOURCES_MESSAGE, buttonLabel: SKIP_PENDING_RESOURCES_BUTTON_MESSAGE });
+	let started, timeoutId;
+	return {
+		start() {
+			started = true;
+			wait();
+		},
+		onProgress() {
+			if (started) {
+				wait();
+			}
+		},
+		stop
+	};
+
+	function wait() {
+		clearTimeout(timeoutId);
+		pendingResourcesBar.hide();
+		timeoutId = setTimeout(onTimeout, PENDING_RESOURCES_DELAY);
+	}
+
+	function stop() {
+		started = false;
+		clearTimeout(timeoutId);
+		pendingResourcesBar.hide();
+	}
+
+	async function onTimeout() {
+		if (processor.getPendingResourcesCount()) {
+			const closed = await pendingResourcesBar.display();
+			if (closed) {
+				stop();
+			} else {
+				wait();
+				processor.skipPendingResources();
+			}
+		} else {
+			wait();
+		}
+	}
 }
 
 function getSavedPageURL() {
@@ -335,11 +384,13 @@ async function getPage(options) {
 	options.applicationName = manifest.name;
 	options.applicationVersion = manifest.version;
 	processor = new singlefile.SingleFile(options);
+	pendingResourcesWatcher = getPendingResourcesWatcher(processor);
 	const preInitializationPromises = [];
 	let index = 0, maxIndex = 0, initializing;
 	options.onprogress = async event => {
 		const { options } = event.detail;
 		if (!processor.cancelled) {
+			pendingResourcesWatcher.onProgress();
 			if (event.type == event.RESOURCES_INITIALIZING) {
 				if (!initializing && options.insertEmbeddedScreenshotImage && options.compressContent) {
 					initializing = true;
@@ -482,7 +533,14 @@ async function getPage(options) {
 		options.doc = document;
 	}
 	if (!processor.cancelled) {
-		await processor.run();
+		try {
+			if (!options.silent) {
+				pendingResourcesWatcher.start();
+			}
+			await processor.run();
+		} finally {
+			pendingResourcesWatcher.stop();
+		}
 	}
 	if (framesSessionId) {
 		frames.cleanup(framesSessionId);

@@ -31,6 +31,7 @@ const SINGLE_FILE_UI_ELEMENT_CLASS = singlefile.helper.SINGLE_FILE_UI_ELEMENT_CL
 const ERROR_BAR_TAGNAME = "singlefile-error-bar";
 const OPEN_FILE_BAR_TAGNAME = "singlefile-open-file-bar";
 const SHARE_PAGE_BAR_TAGNAME = "singlefile-share-page-bar";
+const PENDING_RESOURCES_BAR_TAGNAME = "singlefile-pending-resources-bar";
 let EMBEDDED_IMAGE_BUTTON_MESSAGE, SHARE_PAGE_BUTTON_MESSAGE, SHARE_SELECTION_BUTTON_MESSAGE, ERROR_TITLE_MESSAGE, COPY_DETAILS_BUTTON_MESSAGE;
 
 const CSS_PROPERTIES = new Set(Array.from(getComputedStyle(document.documentElement)));
@@ -48,6 +49,7 @@ export {
 	openFile,
 	getOpenFileBar,
 	getSharePageBar,
+	getPendingResourcesBar,
 	onError
 };
 
@@ -114,6 +116,20 @@ function getSharePageBar() {
 			this.hide();
 			if (resolvePromise) {
 				resolvePromise(true);
+			}
+		}
+	};
+}
+
+function getPendingResourcesBar({ message, buttonLabel }) {
+	return {
+		display: function () {
+			return new Promise(resolve => displayBar(PENDING_RESOURCES_BAR_TAGNAME, message, { buttonLabel, buttonOnclick: resolve }));
+		},
+		hide: function () {
+			const barElement = document.querySelector(PENDING_RESOURCES_BAR_TAGNAME);
+			if (barElement) {
+				barElement.remove();
 			}
 		}
 	};
@@ -213,9 +229,12 @@ function displayBar(tagName, message, { link, details, buttonLabel, buttonOnclic
 					padding: 2px;
 					font-family: Arial;
 				}
-				.singlefile-open-file-bar.container, .singlefile-share-page-bar.container {
+				.singlefile-open-file-bar.container, .singlefile-share-page-bar.container, .singlefile-pending-resources-bar.container {
 					background-color: gainsboro;
 					border-block-end: gray 1px solid;
+				}
+				.singlefile-pending-resources-bar.container {
+					color: #1c1b22;
 				}
 				.text {
 					flex: 1;
@@ -247,7 +266,7 @@ function displayBar(tagName, message, { link, details, buttonLabel, buttonOnclic
 					font-size: 13px;
 					align-self: center;
 				}
-				.singlefile-open-file-bar button, .singlefile-share-page-bar button{
+				.singlefile-open-file-bar button, .singlefile-share-page-bar button, .singlefile-pending-resources-bar button{
 					background-color: dimgrey;
 				}
 				.details-button {
@@ -259,18 +278,21 @@ function displayBar(tagName, message, { link, details, buttonLabel, buttonOnclic
 				.details-button:hover {
 					background-color: #ffe8d6;
 				}
-				.singlefile-open-file-bar .close-button, .singlefile-share-page-bar .close-button{
+				.singlefile-open-file-bar .close-button, .singlefile-share-page-bar .close-button, .singlefile-pending-resources-bar .close-button{
 					filter: invert(1);
 				}
 				@media (prefers-color-scheme: dark) {
-					.singlefile-open-file-bar.container, .singlefile-share-page-bar.container {
+					.singlefile-open-file-bar.container, .singlefile-share-page-bar.container, .singlefile-pending-resources-bar.container {
 						background-color: #1c1b22;
 						border-block-end: #4a4a55 1px solid;
+					}
+					.singlefile-pending-resources-bar.container {
+						color: white;
 					}
 					.singlefile-open-file-bar a, .singlefile-share-page-bar a {
 						color: #8ab4f8;
 					}
-					.singlefile-open-file-bar .close-button, .singlefile-share-page-bar .close-button {
+					.singlefile-open-file-bar .close-button, .singlefile-share-page-bar .close-button, .singlefile-pending-resources-bar .close-button {
 						filter: none;
 					}
 				}

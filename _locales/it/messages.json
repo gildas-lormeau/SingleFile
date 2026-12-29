@@ -1157,6 +1157,14 @@
 		"message": "Copia dettagli",
 		"description": "Button label 'Copy details' in the top panel next to an error message"
 	},
+	"topPanelPendingResources": {
+		"message": "SingleFile is still waiting for some resources of this page.",
+		"description": "Message in the top panel when the download of some resources of the page does not end"
+	},
+	"topPanelSkipPendingResourcesButton": {
+		"message": "Continue without them",
+		"description": "Top panel button 'Continue without them' next to the message about the resources that are still downloaded"
+	},
 	"topPanelEmbeddedImageButton": {
 		"message": "Apri immagine...",
 		"description": "Top panel button 'Open image...' when embedding an image"
