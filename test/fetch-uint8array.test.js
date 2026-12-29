@@ -9,12 +9,11 @@ import assert from "node:assert/strict";
 
 const BLOCK_SIZE = 8 * 1024 * 1024;
 
-test("the background sends the bytes as Uint8Array blocks with their own buffer", async () => {
-	const size = 2 * BLOCK_SIZE + 10;
+async function sendFromBackground(size, getBrowserInfo) {
 	const listeners = [];
 	const sentMessages = [];
 	globalThis.browser = {
-		runtime: { onMessage: { addListener: listener => listeners.push(listener) } },
+		runtime: { getBrowserInfo, onMessage: { addListener: listener => listeners.push(listener) } },
 		tabs: { sendMessage: async (tabId, message) => sentMessages.push(message) }
 	};
 	globalThis.XMLHttpRequest = class {
@@ -33,6 +32,11 @@ test("the background sends the bytes as Uint8Array blocks with their own buffer"
 	};
 	await import("../src/lib/single-file/fetch/bg/fetch.js?" + Math.random());
 	await listeners[0]({ method: "singlefile.fetch", url: "https://example.com/a.png", requestId: 1 }, { tab: { id: 1 } });
+	return sentMessages;
+}
+
+test("the background sends the bytes as Uint8Array blocks with their own buffer", async () => {
+	const sentMessages = await sendFromBackground(2 * BLOCK_SIZE + 10, () => { });
 	assert.equal(sentMessages.length, 3);
 	sentMessages.forEach(message => {
 		assert.ok(message.array instanceof Uint8Array);
@@ -43,6 +47,13 @@ test("the background sends the bytes as Uint8Array blocks with their own buffer"
 	assert.deepEqual(sentMessages.map(message => message.finished), [false, false, true]);
 	assert.equal(sentMessages[1].array[0], 2);
 	assert.equal(sentMessages[2].array[9], 3);
+});
+
+test("the background sends Arrays of numbers when the messages are passed as JSON (Safari)", async () => {
+	const sentMessages = await sendFromBackground(BLOCK_SIZE + 10);
+	const blocks = sentMessages.map(message => JSON.parse(JSON.stringify(message)).array);
+	assert.deepEqual(blocks.map(block => [Array.isArray(block), block.length]), [[true, BLOCK_SIZE], [true, 10]]);
+	assert.deepEqual([blocks[0][0], blocks[1][0], blocks[1][9]], [1, 2, 3]);
 });
 
 async function loadContentFetch(sendBlocks) {

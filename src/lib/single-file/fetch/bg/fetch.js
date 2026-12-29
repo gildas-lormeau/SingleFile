@@ -28,6 +28,7 @@ let referrerInjectionEnabled = false;
 const REQUEST_ID_HEADER_NAME = "x-single-file-request-id";
 const MAX_CONTENT_SIZE = 8 * (1024 * 1024);
 const DEFAULT_COOKIE_STORE_ID = "firefox-default";
+const TYPED_ARRAY_MESSAGES_SUPPORTED = Boolean(browser.runtime.getBrowserInfo);
 
 export {
 	REQUEST_ID_HEADER_NAME,
@@ -77,6 +78,9 @@ async function sendResponse(tabId, requestId, response) {
 			message.array = response.array.slice(blockIndex * MAX_CONTENT_SIZE, (blockIndex + 1) * MAX_CONTENT_SIZE);
 		} else {
 			message.array = response.array;
+		}
+		if (!TYPED_ARRAY_MESSAGES_SUPPORTED) {
+			message.array = Array.from(message.array);
 		}
 		await browser.tabs.sendMessage(tabId, message);
 	}

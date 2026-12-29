@@ -34,6 +34,7 @@ const DOWNGRADE_EMPTY_POLICIES = ["no-referrer-when-downgrade", "strict-origin",
 const NO_REFERRER_POLICY = "no-referrer";
 const REFUSED_STATUSES = [401, 403, 404];
 const MIN_ERROR_STATUS = 400;
+const TYPED_ARRAY_MESSAGES_SUPPORTED = Boolean(window.wrappedJSObject);
 const REFERRER_POLICIES = ["no-referrer", "no-referrer-when-downgrade", "origin", "origin-when-cross-origin", "same-origin", "strict-origin", "strict-origin-when-cross-origin", "unsafe-url"];
 
 const fetch = window.fetch.bind(window);
@@ -55,11 +56,12 @@ browser.runtime.onMessage.addListener(message => {
 async function onFetchFrame(message) {
 	try {
 		const response = await fetch(message.url, { cache: message.cache || "force-cache", headers: message.headers, referrerPolicy: "strict-origin-when-cross-origin" });
+		const array = new Uint8Array(await response.arrayBuffer());
 		return {
 			status: response.status,
 			url: response.url,
 			headers: [...response.headers],
-			array: new Uint8Array(await response.arrayBuffer())
+			array: TYPED_ARRAY_MESSAGES_SUPPORTED ? array : Array.from(array)
 		};
 	} catch (error) {
 		return {
