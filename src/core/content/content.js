@@ -21,7 +21,7 @@
  *   Source.
  */
 
-/* global browser, document, location, navigator, setTimeout, clearTimeout, addEventListener, URL, setInterval, clearInterval */
+/* global browser, document, location, navigator, setTimeout, clearTimeout, addEventListener, removeEventListener, URL, setInterval, clearInterval */
 
 import * as download from "./../common/download.js";
 import { fetch, frameFetch } from "./../../lib/single-file/fetch/content/content-fetch.js";
@@ -181,7 +181,7 @@ async function savePage(message) {
 		browser.runtime.sendMessage({ method: "ping" }).then(() => { });
 	}, 15000);
 	const options = message.options;
-	let selectionFound, taskEnded = true;
+	let selectionFound, downloading, taskEnded = true;
 	if (options.selected || options.optionallySelected) {
 		selectionFound = await ui.markSelection(options.optionallySelected);
 	}
@@ -195,6 +195,7 @@ async function savePage(message) {
 				bootstrap.pageInfo.processing = true;
 			}
 			processing = true;
+			addEventListener("pagehide", onPageHide);
 			try {
 				const pageData = await processPage(options);
 				if (pageData) {
@@ -202,6 +203,7 @@ async function savePage(message) {
 					if (savedPageURL) {
 						pageData.url = savedPageURL;
 					}
+					downloading = true;
 					await download.downloadPage(pageData, options);
 					taskEnded = false;
 				}
@@ -214,6 +216,7 @@ async function savePage(message) {
 					onError(errorMessage, undefined, errorDetails);
 				}
 			} finally {
+				removeEventListener("pagehide", onPageHide);
 				ui.onEndPage();
 			}
 		} else {
@@ -226,6 +229,15 @@ async function savePage(message) {
 	}
 	clearInterval(pingInterval);
 	return taskEnded;
+
+	function onPageHide() {
+		if (processor && !downloading) {
+			processor.cancel();
+		}
+		browser.runtime.sendMessage({ method: "downloads.pageLeft", taskId: options.taskId }).catch(() => {
+			// ignored
+		});
+	}
 }
 
 function getPendingResourcesWatcher(processor, { taskId, skipPendingResources }) {
