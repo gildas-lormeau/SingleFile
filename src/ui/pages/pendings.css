@@ -114,7 +114,15 @@ body>header button {
 }
 
 .result-status {
-    min-width: 120px;
+    width: 170px;
+    flex-shrink: 0;
+}
+
+.result-status button {
+    margin-top: 5px;
+    padding: 3px;
+    padding-inline-start: 6px;
+    padding-inline-end: 6px;
 }
 
 .result-cancel {
@@ -134,6 +142,10 @@ body>header button {
 
 html.side-panel body {
     margin: 0;
+}
+
+.side-panel .result-status {
+    width: 120px;
 }
 
 html.side-panel,

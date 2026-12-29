@@ -1345,6 +1345,14 @@
 		"message": "avbryts",
 		"description": "Value of 'status' for cancelled saves"
 	},
+	"pendingsWaitingStatus": {
+		"message": "waiting for the page",
+		"description": "Value of 'status' for the saves waiting for a page or a resource that does not finish loading, followed by the number of seconds"
+	},
+	"pendingsContinueButton": {
+		"message": "Continue without waiting",
+		"description": "Pending saves button 'Continue without waiting' next to a save waiting for a page or a resource that does not finish loading"
+	},
 	"pendingsNoPendings": {
 		"message": "Inga väntande sparningar",
 		"description": "Label displayed when there are no pending saves"

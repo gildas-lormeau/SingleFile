@@ -144,6 +144,14 @@ async function onMessage(message, sender) {
 		await business.resumeTasks();
 		return {};
 	}
+	if (message.method.endsWith(".continue")) {
+		await business.continueTask(message.taskId);
+		return {};
+	}
+	if (message.method.endsWith(".resourcesPending")) {
+		business.onResourcesPending(sender.tab.id, message.taskId, message.delay);
+		return {};
+	}
 	if (message.method.endsWith(".saveUrls")) {
 		return business.saveUrls(message.urls, {}, message.profileName);
 	}

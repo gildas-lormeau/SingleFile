@@ -46,8 +46,12 @@ document.getElementById("statusLabel").textContent = browser.i18n.getMessage("pe
 const statusText = {
 	pending: browser.i18n.getMessage("pendingsPendingStatus"),
 	processing: browser.i18n.getMessage("pendingsProcessingStatus"),
-	cancelling: browser.i18n.getMessage("pendingsCancellingStatus")
+	cancelling: browser.i18n.getMessage("pendingsCancellingStatus"),
+	waiting: browser.i18n.getMessage("pendingsWaitingStatus")
 };
+const continueText = browser.i18n.getMessage("pendingsContinueButton");
+const WAITING_DELAY = 10000;
+const waitingLabels = new Map();
 const noPendingsText = browser.i18n.getMessage("pendingsNoPendings");
 cancelAllButton.onclick = async () => {
 	await browser.runtime.sendMessage({ method: "downloads.cancelAll" });
@@ -74,6 +78,7 @@ refresh();
 
 function resetTable() {
 	resultsTable.innerHTML = "";
+	waitingLabels.clear();
 }
 
 function updateTable(results) {
@@ -98,7 +103,16 @@ function updateTable(results) {
 			if (taskInfo.cancelled) {
 				cellStatus.textContent = statusText.cancelling;
 			} else {
-				cellStatus.textContent = statusText[taskInfo.status];
+				if (taskInfo.waiting) {
+					const waitingLabel = document.createElement("div");
+					const buttonContinue = document.createElement("button");
+					buttonContinue.textContent = continueText;
+					buttonContinue.onclick = () => continueSave(taskInfo.id);
+					cellStatus.append(waitingLabel, buttonContinue);
+					waitingLabels.set(taskInfo.id, waitingLabel);
+				} else {
+					cellStatus.textContent = statusText[taskInfo.status];
+				}
 				buttonCancel.textContent = "×";
 				buttonCancel.onclick = () => cancel(taskInfo.id);
 				cellCancel.appendChild(buttonCancel);
@@ -118,6 +132,17 @@ async function cancel(taskId) {
 	await refresh();
 }
 
+async function continueSave(taskId) {
+	await browser.runtime.sendMessage({ method: "downloads.continue", taskId });
+	await refresh();
+}
+
+function updateWaitingLabels(waitingDates) {
+	waitingLabels.forEach((waitingLabel, taskId) => {
+		waitingLabel.textContent = statusText.waiting + " (" + Math.floor((Date.now() - waitingDates.get(taskId)) / 1000) + " s)";
+	});
+}
+
 async function selectTab(tabId) {
 	await browser.runtime.sendMessage({ method: "tabs.activate", tabId });
 	await refresh();
@@ -125,7 +150,8 @@ async function selectTab(tabId) {
 
 async function refresh(force) {
 	const tasksInfo = await browser.runtime.sendMessage({ method: "downloads.getInfo" });
-	const results = tasksInfo.tasks;
+	const waitingDates = new Map(tasksInfo.tasks.map(({ id, waitingDate }) => [id, waitingDate]));
+	const results = tasksInfo.tasks.map(({ waitingDate, ...taskInfo }) => ({ ...taskInfo, waiting: Date.now() - waitingDate >= WAITING_DELAY }));
 	const currentState = JSON.stringify(results);
 	paused = tasksInfo.paused;
 	pauseButton.textContent = paused ? resumeText : pauseText;
@@ -153,5 +179,6 @@ async function refresh(force) {
 			resultsTable.appendChild(row);
 		}
 	}
+	updateWaitingLabels(waitingDates);
 	cancelAllButton.disabled = !results.length;
 }

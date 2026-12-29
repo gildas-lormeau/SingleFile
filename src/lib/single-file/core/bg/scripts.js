@@ -54,7 +54,7 @@ async function inject(tabId, options) {
 		}
 	}
 	try {
-		await browser.tabs.executeScript(tabId, { code: contentScript, allFrames: false, runAt: "document_idle" });
+		await browser.tabs.executeScript(tabId, { code: contentScript, allFrames: false, runAt: options.injectImmediately ? "document_start" : "document_idle" });
 		scriptsInjected = true;
 		// eslint-disable-next-line no-unused-vars
 	} catch (error) {

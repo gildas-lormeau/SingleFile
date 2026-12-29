@@ -64,6 +64,7 @@ if (!bootstrap || !bootstrap.initializedSingleFile) {
 		if (message.method == "content.save" ||
 			message.method == "content.capture" ||
 			message.method == "content.cancelSave" ||
+			message.method == "content.skipPendingResources" ||
 			message.method == "content.download" ||
 			message.method == "content.getSelectedLinks" ||
 			message.method == "content.error" ||
@@ -106,6 +107,12 @@ async function onMessage(message) {
 			}
 			if (message.options.loadDeferredContent) {
 				singlefile.processors.lazy.resetZoomLevel(message.options);
+			}
+			return {};
+		}
+		if (message.method == "content.skipPendingResources") {
+			if (pendingResourcesWatcher) {
+				pendingResourcesWatcher.skip();
 			}
 			return {};
 		}
@@ -221,9 +228,9 @@ async function savePage(message) {
 	return taskEnded;
 }
 
-function getPendingResourcesWatcher(processor) {
+function getPendingResourcesWatcher(processor, { taskId, skipPendingResources }) {
 	const pendingResourcesBar = getPendingResourcesBar({ message: PENDING_RESOURCES_MESSAGE, buttonLabel: SKIP_PENDING_RESOURCES_BUTTON_MESSAGE });
-	let started, timeoutId;
+	let started, timeoutId, notified;
 	return {
 		start() {
 			started = true;
@@ -234,12 +241,14 @@ function getPendingResourcesWatcher(processor) {
 				wait();
 			}
 		},
+		skip,
 		stop
 	};
 
 	function wait() {
 		clearTimeout(timeoutId);
 		pendingResourcesBar.hide();
+		notify(0);
 		timeoutId = setTimeout(onTimeout, PENDING_RESOURCES_DELAY);
 	}
 
@@ -247,19 +256,38 @@ function getPendingResourcesWatcher(processor) {
 		started = false;
 		clearTimeout(timeoutId);
 		pendingResourcesBar.hide();
+		notify(0);
+	}
+
+	function skip() {
+		if (started) {
+			wait();
+		}
+		processor.skipPendingResources();
 	}
 
 	async function onTimeout() {
-		if (processor.getPendingResourcesCount()) {
+		if (!processor.getPendingResourcesCount()) {
+			wait();
+		} else if (skipPendingResources) {
+			skip();
+		} else {
+			notify(PENDING_RESOURCES_DELAY);
 			const closed = await pendingResourcesBar.display();
 			if (closed) {
-				stop();
+				started = false;
 			} else {
-				wait();
-				processor.skipPendingResources();
+				skip();
 			}
-		} else {
-			wait();
+		}
+	}
+
+	function notify(delay) {
+		if (taskId && Boolean(delay) != Boolean(notified)) {
+			notified = delay;
+			browser.runtime.sendMessage({ method: "downloads.resourcesPending", taskId, delay }).catch(() => {
+				// ignored
+			});
 		}
 	}
 }
@@ -384,7 +412,7 @@ async function getPage(options) {
 	options.applicationName = manifest.name;
 	options.applicationVersion = manifest.version;
 	processor = new singlefile.SingleFile(options);
-	pendingResourcesWatcher = getPendingResourcesWatcher(processor);
+	pendingResourcesWatcher = getPendingResourcesWatcher(processor, options);
 	const preInitializationPromises = [];
 	let index = 0, maxIndex = 0, initializing;
 	options.onprogress = async event => {

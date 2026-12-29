@@ -38,6 +38,7 @@ const ERROR_EDITOR_PAGE_CHROMIUM = "Cannot access contents of url ";
 const ERROR_CHANNEL_CLOSED_CHROMIUM = "A listener indicated an asynchronous response by returning true, but the message channel closed before a response was received";
 const INJECT_SCRIPTS_STEP = 1;
 const EXECUTE_SCRIPTS_STEP = 2;
+const BLANK_PAGE_URL = "about:blank";
 const TASK_PENDING_STATE = "pending";
 const TASK_PROCESSING_STATE = "processing";
 const AUTOSAVE_METHOD = "content.autosave";
@@ -125,6 +126,8 @@ export {
 	setCancelCallback,
 	onSaveStart,
 	onSaveEnd,
+	continueTask,
+	onResourcesPending,
 	onInit,
 	onTabRemoved,
 	onTabReplaced,
@@ -660,12 +663,27 @@ async function runTask(taskInfo) {
 	if (!taskInfo.tab.id) {
 		let scriptsInjected;
 		try {
-			const tab = await createTabAndWaitUntilComplete({ url: taskInfo.tab.url, active: false });
+			let loadingSkipped;
+			taskInfo.waitingDate = Date.now();
+			const tab = await createTabAndWaitUntilComplete({ url: taskInfo.tab.url, active: false }, skipLoading => {
+				taskInfo.continueSave = () => {
+					loadingSkipped = true;
+					skipLoading();
+				};
+			});
+			endWait(taskInfo);
 			taskInfo.tab.id = taskInfo.options.tabId = tab.id;
 			taskInfo.tab.index = taskInfo.options.tabIndex = tab.index;
 			ui.onStart(taskInfo.tab.id, INJECT_SCRIPTS_STEP);
 			try {
-				scriptsInjected = await injectScript(taskInfo.tab.id, taskInfo.options);
+				if (loadingSkipped) {
+					taskInfo.options.skipPendingResources = true;
+					if (await isPageDisplayed(taskInfo.tab.id)) {
+						scriptsInjected = await injectScript(taskInfo.tab.id, { ...taskInfo.options, injectImmediately: true });
+					}
+				} else {
+					scriptsInjected = await injectScript(taskInfo.tab.id, taskInfo.options);
+				}
 				// eslint-disable-next-line no-unused-vars
 			} catch (error) {
 				// ignored
@@ -822,25 +840,65 @@ async function loadTabAndWaitUntilComplete(loadTab) {
 	}
 }
 
-async function createTabAndWaitUntilComplete(createProperties) {
+async function createTabAndWaitUntilComplete(createProperties, onWait) {
 	const tab = await browser.tabs.create(createProperties);
 	return new Promise((resolve, reject) => {
+		onWait(() => {
+			removeListeners();
+			resolve(tab);
+		});
 		browser.tabs.onUpdated.addListener(onTabUpdated);
 		browser.tabs.onRemoved.addListener(onTabRemoved);
 		function onTabUpdated(tabId, changeInfo) {
 			if (tabId == tab.id && changeInfo.status == "complete") {
 				resolve(tab);
-				browser.tabs.onUpdated.removeListener(onTabUpdated);
-				browser.tabs.onRemoved.removeListener(onTabRemoved);
+				removeListeners();
 			}
 		}
 		function onTabRemoved(tabId) {
 			if (tabId == tab.id) {
 				reject(tabId);
-				browser.tabs.onRemoved.removeListener(onTabRemoved);
+				removeListeners();
 			}
 		}
+		function removeListeners() {
+			browser.tabs.onUpdated.removeListener(onTabUpdated);
+			browser.tabs.onRemoved.removeListener(onTabRemoved);
+		}
 	});
+}
+
+async function isPageDisplayed(tabId) {
+	const { url } = await browser.tabs.get(tabId);
+	return Boolean(url) && url != BLANK_PAGE_URL;
+}
+
+async function continueTask(taskId) {
+	await tasksRestored;
+	const taskInfo = tasks.find(taskInfo => taskInfo.id == taskId);
+	if (taskInfo && taskInfo.continueSave) {
+		const { continueSave } = taskInfo;
+		endWait(taskInfo);
+		continueSave();
+	}
+}
+
+function onResourcesPending(tabId, taskId, delay) {
+	const taskInfo = tasks.find(taskInfo => taskInfo.id == taskId);
+	if (taskInfo) {
+		if (delay) {
+			taskInfo.waitingDate = Date.now() - delay;
+			taskInfo.continueSave = () => browser.tabs.sendMessage(tabId, { method: "content.skipPendingResources" }).catch(() => {
+				// ignored
+			});
+		} else {
+			endWait(taskInfo);
+		}
+	}
+}
+
+function endWait(taskInfo) {
+	taskInfo.waitingDate = taskInfo.continueSave = undefined;
 }
 
 function setCancelCallback(taskId, cancelCallback) {
@@ -907,5 +965,5 @@ function cancel(taskInfo, runNextTasks) {
 }
 
 function mapTaskInfo(taskInfo) {
-	return { id: taskInfo.id, tabId: taskInfo.tab.id, index: taskInfo.tab.index, url: taskInfo.tab.url, title: taskInfo.tab.title, cancelled: taskInfo.cancelled, status: taskInfo.status };
+	return { id: taskInfo.id, tabId: taskInfo.tab.id, index: taskInfo.tab.index, url: taskInfo.tab.url, title: taskInfo.tab.title, cancelled: taskInfo.cancelled, status: taskInfo.status, waitingDate: taskInfo.waitingDate };
 }
