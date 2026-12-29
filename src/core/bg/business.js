@@ -126,6 +126,9 @@ export {
 	setCancelCallback,
 	onSaveStart,
 	onSaveEnd,
+	onDownloadStart,
+	onDownloadEnd,
+	onPageLeft,
 	continueTask,
 	onResourcesPending,
 	onInit,
@@ -724,6 +727,8 @@ async function runTask(taskInfo) {
 				taskInfo.reject(error);
 			}
 			taskInfo.done();
+		} else if (!tasks.includes(taskInfo) || taskInfo.pageLeft) {
+			return;
 		} else if (error && (!error.message || !isIgnoredError(error))) {
 			console.log(error.message ? error.message : error); // eslint-disable-line no-console
 			ui.onError(taskInfo.tab.id, error.message, error.link, error.stack);
@@ -732,8 +737,48 @@ async function runTask(taskInfo) {
 			endAutoSaveTask(taskInfo);
 		} else if (taskInfo.archive) {
 			taskInfo.done();
+		} else if (!editor.isEditor(taskInfo.tab)) {
+			endLeftTask(taskInfo);
 		}
 	}
+}
+
+function onPageLeft(taskId) {
+	const taskInfo = tasks.find(taskInfo => taskInfo.id == taskId);
+	if (taskInfo) {
+		endLeftTask(taskInfo);
+	}
+}
+
+function endLeftTask(taskInfo) {
+	if (taskInfo.downloading) {
+		taskInfo.pageLeft = true;
+	} else if (taskInfo.archive) {
+		taskInfo.done();
+	} else {
+		cancel(taskInfo);
+	}
+}
+
+function onDownloadStart(tabId) {
+	const taskInfo = findSavingTask(tabId);
+	if (taskInfo) {
+		taskInfo.downloading = true;
+	}
+}
+
+function onDownloadEnd(tabId) {
+	const taskInfo = findSavingTask(tabId);
+	if (taskInfo) {
+		taskInfo.downloading = false;
+		if (taskInfo.pageLeft) {
+			taskInfo.done();
+		}
+	}
+}
+
+function findSavingTask(tabId) {
+	return tasks.find(taskInfo => taskInfo.tab.id == tabId && taskInfo.status == TASK_PROCESSING_STATE && taskInfo.method != AUTOSAVE_METHOD);
 }
 
 function isIgnoredError(error) {
