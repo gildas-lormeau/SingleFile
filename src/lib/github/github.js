@@ -78,12 +78,17 @@ class GitHub {
 	}
 }
 
+function encodePath(path) {
+	return path.replace(/[%#?]/g, encodeURIComponent);
+}
+
 async function upload(userName, repositoryName, branch, path, content, options) {
 	const { filenameConflictAction, prompt, signal, headers } = options;
 	let uploadedPath = path;
-	await createContent({ path, content });
+	const response = await createContent({ path, content });
 	return {
-		url: `${GITHUB_URL}/${userName}/${repositoryName}/${BLOB_PATH}/${branch}/${uploadedPath}`
+		skipped: Boolean(response && response.skipped),
+		url: `${GITHUB_URL}/${userName}/${repositoryName}/${BLOB_PATH}/${branch}/${encodePath(uploadedPath)}`
 	};
 
 	async function createContent({ path, content, message = EMPTY_STRING, sha }) {
@@ -97,30 +102,22 @@ async function upload(userName, repositoryName, branch, path, content, options) 
 			}));
 			const responseData = await response.json();
 			if (response.status == 422) {
-				if (filenameConflictAction == CONFLICT_ACTION_OVERWRITE) {
-					const response = await fetchContentData(GET_METHOD, undefined, `?ref=${encodeURIComponent(branch)}`);
-					const existingSha = (await response.json()).sha;
-					if (existingSha && existingSha != sha) {
-						return await createContent({ path, content, message, sha: existingSha });
-					}
-				} else if (filenameConflictAction == CONFLICT_ACTION_UNIQUIFY) {
-					const { filenameWithoutExtension, extension, indexFilename } = splitFilename(path);
-					options.indexFilename = indexFilename + 1;
-					path = getFilename(filenameWithoutExtension, extension);
-					return await createContent({ path, content, message });
-				} else if (filenameConflictAction == CONFLICT_ACTION_SKIP) {
-					return responseData;
-				} else if (filenameConflictAction == CONFLICT_ACTION_PROMPT) {
-					if (prompt) {
-						path = await prompt(path);
-						if (path) {
-							return await createContent({ path, content, message });
-						} else {
-							return responseData;
+				const existingSha = await getExistingSha();
+				if (existingSha) {
+					if (filenameConflictAction == CONFLICT_ACTION_OVERWRITE) {
+						if (existingSha != sha) {
+							return await createContent({ path, content, message, sha: existingSha });
 						}
-					} else {
-						options.filenameConflictAction = CONFLICT_ACTION_UNIQUIFY;
+					} else if (filenameConflictAction == CONFLICT_ACTION_UNIQUIFY || (filenameConflictAction == CONFLICT_ACTION_PROMPT && !prompt)) {
+						const { filenameWithoutExtension, extension, indexFilename } = splitFilename(path);
+						options.indexFilename = indexFilename + 1;
+						path = getFilename(filenameWithoutExtension, extension);
 						return await createContent({ path, content, message });
+					} else if (filenameConflictAction == CONFLICT_ACTION_SKIP) {
+						return { skipped: true };
+					} else if (filenameConflictAction == CONFLICT_ACTION_PROMPT) {
+						path = await prompt(path);
+						return path ? await createContent({ path, content, message }) : responseData;
 					}
 				}
 			}
@@ -135,6 +132,11 @@ async function upload(userName, repositoryName, branch, path, content, options) 
 			}
 		}
 
+		async function getExistingSha() {
+			const response = await fetchContentData(GET_METHOD, undefined, `?ref=${encodeURIComponent(branch)}`);
+			return (await response.json()).sha;
+		}
+
 		function pushContentData(body) {
 			const push = pendingPush.then(() => fetchContentData(PUT_METHOD, body));
 			pendingPush = push.catch(() => { });
@@ -142,7 +144,7 @@ async function upload(userName, repositoryName, branch, path, content, options) 
 		}
 
 		function fetchContentData(method, body, search = EMPTY_STRING) {
-			return fetch(`${GITHUB_API_URL}/${REPOS_PATH}/${userName}/${repositoryName}/${CONTENTS_PATH}/${path}${search}`, {
+			return fetch(`${GITHUB_API_URL}/${REPOS_PATH}/${userName}/${repositoryName}/${CONTENTS_PATH}/${encodePath(path)}${search}`, {
 				method,
 				headers,
 				body,

@@ -162,12 +162,12 @@ class GDrive {
 			signal: controller.signal
 		});
 		try {
-			await uploader.upload();
+			return await uploader.upload();
 		}
 		catch (error) {
 			if (error.message == "path_not_found" && retry) {
 				this.folderIds.clear();
-				return this.upload(fullFilename, blob, options, setCancelCallback);
+				return this.upload(fullFilename, blob, options, setCancelCallback, false);
 			} else if (error.name != ABORT_ERROR_NAME) {
 				throw error;
 			}
@@ -244,7 +244,7 @@ class MediaUploader {
 					return this.upload(indexFilename);
 				}
 			} else if (this.filenameConflictAction == CONFLICT_ACTION_SKIP) {
-				return response;
+				return { skipped: true };
 			}
 		}
 		const httpResponse = getResponse(await fetch(GDRIVE_UPLOAD_URL + (fileId ? "/" + fileId : "") + "?uploadType=resumable", {

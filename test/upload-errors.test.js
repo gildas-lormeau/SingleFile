@@ -333,3 +333,30 @@ for (const [name, getClient, expectedRequests, size] of [
 		assert.deepEqual(progress, []);
 	}));
 }
+
+test("GitHub: a name refused for another reason is an error", async () => {
+	for (const filenameConflictAction of ["uniquify", "skip", "prompt"]) {
+		serve(({ method }) => method == "PUT" ? [422, { message: "malformed path" }] : [404, { message: "Not Found" }]);
+		await assert.rejects(new GitHub("token", "user", "repo", "main").upload("page.html", getPage(), { filenameConflictAction }), { message: "malformed path" });
+		assert.equal(requests.length, 2);
+	}
+});
+
+test("GitHub: a number is added when the file exists", async () => {
+	const files = new Set(["page.html", "page (1).html"]);
+	serve(({ method, path }) => {
+		const name = decodeURIComponent(path.split("/").pop());
+		if (method == "PUT") {
+			return files.has(name) ? [422, { message: "sha" }] : [201, {}];
+		}
+		return files.has(name) ? [200, { sha: "sha" }] : [404, {}];
+	});
+	const { url } = await new GitHub("token", "user", "repo", "main").upload("page.html", getPage(), { filenameConflictAction: "uniquify" });
+	assert.equal(url, "https://github.com/user/repo/blob/main/page (2).html");
+});
+
+test("Google Drive: a folder that is never found is an error", async () => {
+	serve(({ method }) => method == "POST" ? [404] : [200, { files: [] }]);
+	await assert.rejects(new GDrive("id", "key", []).upload("page.html", getPage(), { filenameConflictAction: "uniquify" }), { message: "path_not_found" });
+	assert.equal(requests.length, 4);
+});

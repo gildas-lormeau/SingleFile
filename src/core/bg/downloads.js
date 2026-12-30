@@ -92,7 +92,7 @@ export {
 	saveToS3,
 	saveWithMCP,
 	saveArchive,
-	encodeSharpCharacter,
+	checkCancelled,
 	UPLOAD_CANCELLED_ERROR
 };
 
@@ -227,8 +227,9 @@ async function downloadTabPage(message, tab) {
 async function downloadContent(blob, tab, incognito, message) {
 	const tabId = tab.id;
 	try {
+		checkCancelled(business.getTaskInfo(message.taskId));
 		let skipped;
-		const prompt = filename => promptFilename(tabId, filename);
+		const prompt = filename => promptUploadFilename(tabId, message.taskId, filename);
 		let response;
 		if (message.openEditor) {
 			ui.onEdit(tabId);
@@ -237,11 +238,11 @@ async function downloadContent(blob, tab, incognito, message) {
 			message.content = await blob.text();
 			saveToClipboard(message);
 		} else if (message.saveWithWebDAV) {
-			response = await saveWithWebDAV(message.taskId, encodeSharpCharacter(message.filename), blob, message.webDAVURL, message.webDAVUser, message.webDAVPassword, { filenameConflictAction: message.filenameConflictAction, prompt });
+			response = await saveWithWebDAV(message.taskId, message.filename, blob, message.webDAVURL, message.webDAVUser, message.webDAVPassword, { filenameConflictAction: message.filenameConflictAction, prompt });
 		} else if (message.saveWithMCP) {
 			response = await saveWithMCP(message.taskId, message.filename, blob, message.mcpServerUrl, message.mcpAuthToken, { filenameConflictAction: message.filenameConflictAction, prompt });
 		} else if (message.saveToGDrive) {
-			await saveToGDrive(message.taskId, message.filename, blob, {
+			response = await saveToGDrive(message.taskId, message.filename, blob, {
 				forceWebAuthFlow: message.forceWebAuthFlow
 			}, {
 				onProgress: (offset, size) => ui.onUploadProgress(tabId, offset, size),
@@ -249,13 +250,13 @@ async function downloadContent(blob, tab, incognito, message) {
 				prompt
 			});
 		} else if (message.saveToDropbox) {
-			await saveToDropbox(message.taskId, message.filename, blob, {
+			response = await saveToDropbox(message.taskId, message.filename, blob, {
 				onProgress: (offset, size) => ui.onUploadProgress(tabId, offset, size),
 				filenameConflictAction: message.filenameConflictAction,
 				prompt
 			});
 		} else if (message.saveToGitHub) {
-			response = await saveToGitHub(message.taskId, encodeSharpCharacter(message.filename), blob, message.githubToken, message.githubUser, message.githubRepository, message.githubBranch, {
+			response = await saveToGitHub(message.taskId, message.filename, blob, message.githubToken, message.githubUser, message.githubRepository, message.githubBranch, {
 				filenameConflictAction: message.filenameConflictAction,
 				prompt
 			});
@@ -280,7 +281,7 @@ async function downloadContent(blob, tab, incognito, message) {
 				message.saveToRestFormApiUrlFieldName
 			);
 		} else if (message.saveToS3) {
-			response = await saveToS3(message.taskId, encodeSharpCharacter(message.filename), blob, message.S3Domain, message.S3Region, message.S3Bucket, message.S3AccessKey, message.S3SecretKey, {
+			response = await saveToS3(message.taskId, message.filename, blob, message.S3Domain, message.S3Region, message.S3Bucket, message.S3AccessKey, message.S3SecretKey, {
 				filenameConflictAction: message.filenameConflictAction,
 				prompt
 			});
@@ -316,6 +317,7 @@ async function downloadContent(blob, tab, incognito, message) {
 				}
 			}
 		}
+		skipped = skipped || Boolean(response && response.skipped);
 		if (message.bookmarkId && message.replaceBookmarkURL && response && HTTP_URL_REGEXP.test(response.url)) {
 			await bookmarks.update(message.bookmarkId, { url: response.url });
 		}
@@ -432,7 +434,7 @@ async function getArchiveErrorTab(savedTabs) {
 
 async function saveArchive(pages, message, tab) {
 	const mimeType = message.selfExtractingArchive ? SELF_EXTRACTING_ARCHIVE_MIME_TYPE : ARCHIVE_MIME_TYPE;
-	const archiveMessage = Object.assign({}, message, { url: null });
+	const archiveMessage = Object.assign({}, message, { url: null, taskId: undefined });
 	try {
 		const { createPagesArchive } = await import(ARCHIVE_MODULE_PATH);
 		const content = await createPagesArchive(pages.map(page => ({
@@ -477,9 +479,10 @@ function onDownloadError(tabId, error) {
 }
 
 async function saveCompressedContent(blob, mimeType, message, tab) {
+	checkCancelled(business.getTaskInfo(message.taskId));
 	const tabId = tab.id;
 	let skipped, downloadCancelled;
-	const prompt = filename => promptFilename(tabId, filename);
+	const prompt = filename => promptUploadFilename(tabId, message.taskId, filename);
 	let response, hash;
 	if (message.addProof && !message.openEditor) {
 		hash = await singlefile.helper.digest("SHA-256", new Uint8Array(await blob.arrayBuffer()));
@@ -509,11 +512,11 @@ async function saveCompressedContent(blob, mimeType, message, tab) {
 		}
 		downloadCancelled = Boolean(response.cancelled);
 	} else if (message.saveWithWebDAV) {
-		response = await saveWithWebDAV(message.taskId, encodeSharpCharacter(message.filename), blob, message.webDAVURL, message.webDAVUser, message.webDAVPassword, { filenameConflictAction: message.filenameConflictAction, prompt });
+		response = await saveWithWebDAV(message.taskId, message.filename, blob, message.webDAVURL, message.webDAVUser, message.webDAVPassword, { filenameConflictAction: message.filenameConflictAction, prompt });
 	} else if (message.saveWithMCP) {
 		response = await saveWithMCP(message.taskId, message.filename, blob, message.mcpServerUrl, message.mcpAuthToken, { filenameConflictAction: message.filenameConflictAction, prompt });
 	} else if (message.saveToGDrive) {
-		await saveToGDrive(message.taskId, message.filename, blob, {
+		response = await saveToGDrive(message.taskId, message.filename, blob, {
 			forceWebAuthFlow: message.forceWebAuthFlow
 		}, {
 			onProgress: (offset, size) => ui.onUploadProgress(tabId, offset, size),
@@ -521,13 +524,13 @@ async function saveCompressedContent(blob, mimeType, message, tab) {
 			prompt
 		});
 	} else if (message.saveToDropbox) {
-		await saveToDropbox(message.taskId, message.filename, blob, {
+		response = await saveToDropbox(message.taskId, message.filename, blob, {
 			onProgress: (offset, size) => ui.onUploadProgress(tabId, offset, size),
 			filenameConflictAction: message.filenameConflictAction,
 			prompt
 		});
 	} else if (message.saveToGitHub) {
-		response = await saveToGitHub(message.taskId, encodeSharpCharacter(message.filename), blob, message.githubToken, message.githubUser, message.githubRepository, message.githubBranch, {
+		response = await saveToGitHub(message.taskId, message.filename, blob, message.githubToken, message.githubUser, message.githubRepository, message.githubBranch, {
 			filenameConflictAction: message.filenameConflictAction,
 			prompt
 		});
@@ -544,7 +547,7 @@ async function saveCompressedContent(blob, mimeType, message, tab) {
 			message.saveToRestFormApiUrlFieldName
 		);
 	} else if (message.saveToS3) {
-		response = await saveToS3(message.taskId, encodeSharpCharacter(message.filename), blob, message.S3Domain, message.S3Region, message.S3Bucket, message.S3AccessKey, message.S3SecretKey, {
+		response = await saveToS3(message.taskId, message.filename, blob, message.S3Domain, message.S3Region, message.S3Bucket, message.S3AccessKey, message.S3SecretKey, {
 			filenameConflictAction: message.filenameConflictAction,
 			prompt
 		});
@@ -576,6 +579,7 @@ async function saveCompressedContent(blob, mimeType, message, tab) {
 			downloadCancelled = Boolean(response && response.cancelled);
 		}
 	}
+	skipped = skipped || Boolean(response && response.skipped);
 	if (message.bookmarkId && message.replaceBookmarkURL && response && HTTP_URL_REGEXP.test(response.url)) {
 		await bookmarks.update(message.bookmarkId, { url: response.url });
 	}
@@ -665,7 +669,7 @@ function checkCancelled(taskInfo) {
 }
 
 function getUploadError(error, taskInfo, destination) {
-	const cancelled = taskInfo && taskInfo.cancelled;
+	const cancelled = (taskInfo && taskInfo.cancelled) || error.message == UPLOAD_CANCELLED_ERROR;
 	return new Error(cancelled ? UPLOAD_CANCELLED_ERROR : `${error.message} (${destination})`, { cause: error });
 }
 
@@ -729,8 +733,9 @@ async function saveToGDrive(taskId, filename, blob, authOptions, uploadOptions, 
 	try {
 		await getAuthInfo(authOptions);
 		checkCancelled(taskInfo);
-		await gDrive.upload(filename, blob, uploadOptions, callback => business.setCancelCallback(taskId, callback));
+		const response = await gDrive.upload(filename, blob, uploadOptions, callback => business.setCancelCallback(taskId, callback));
 		checkCancelled(taskInfo);
+		return response;
 	}
 	catch (error) {
 		if (error.message == "invalid_token") {
@@ -760,8 +765,9 @@ async function saveToDropbox(taskId, filename, blob, uploadOptions, taskInfo = b
 	try {
 		await getDropboxAuthInfo();
 		checkCancelled(taskInfo);
-		await dropbox.upload(filename, blob, uploadOptions, callback => business.setCancelCallback(taskId, callback));
+		const response = await dropbox.upload(filename, blob, uploadOptions, callback => business.setCancelCallback(taskId, callback));
 		checkCancelled(taskInfo);
+		return response;
 	}
 	catch (error) {
 		if (error.message == "invalid_token") {
@@ -805,6 +811,15 @@ async function fileExists(filename) {
 		exists: true
 	});
 	return Boolean(downloadItems.length);
+}
+
+async function promptUploadFilename(tabId, taskId, filename) {
+	filename = await promptFilename(tabId, filename);
+	if (!filename) {
+		await business.cancelTask(taskId);
+		throw new Error(UPLOAD_CANCELLED_ERROR);
+	}
+	return filename;
 }
 
 function promptFilename(tabId, filename) {

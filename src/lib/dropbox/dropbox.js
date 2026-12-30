@@ -133,7 +133,7 @@ class Dropbox {
 			setCancelCallback(() => uploader.controller.abort());
 		}
 		try {
-			await uploader.upload();
+			return await uploader.upload();
 		} catch (error) {
 			if (error.name != ABORT_ERROR_NAME) {
 				throw error;
@@ -164,7 +164,7 @@ class MediaUploader {
 		}
 		if ((this.filenameConflictAction == CONFLICT_ACTION_PROMPT || this.filenameConflictAction == CONFLICT_ACTION_SKIP) && await fileExists(this)) {
 			if (this.filenameConflictAction == CONFLICT_ACTION_SKIP) {
-				return;
+				return { skipped: true };
 			}
 			const name = await this.prompt(this.metadata.name);
 			if (!name) {

@@ -24,6 +24,7 @@
 /* global crypto, TextEncoder, fetch, URLSearchParams, AbortController, Response */
 
 const EMPTY_STRING = "";
+const CONFLICT_ACTION_SKIP = "skip";
 const CONFLICT_ACTION_UNIQUIFY = "uniquify";
 const CONFLICT_ACTION_OVERWRITE = "overwrite";
 const CONFLICT_ACTION_PROMPT = "prompt";
@@ -84,6 +85,8 @@ class S3 {
 						options.indexFilename = indexFilename + 1;
 						path = getFilename(filenameWithoutExtension, options.indexFilename, extension);
 						return this.upload(path, blob, options);
+					} else if (filenameConflictAction == CONFLICT_ACTION_SKIP) {
+						return { skipped: true };
 					}
 				} else if (response.status == 404) {
 					return await this.putFile(path, blob, options);
@@ -204,6 +207,10 @@ class API {
 	}
 }
 
+function encodePath(path) {
+	return path.replace(/[%#?]/g, encodeURIComponent);
+}
+
 async function fetchS3({ region, bucket, accessKey, secretKey, domain }, { path = "/", searchParams = new URLSearchParams() }, { method, headers = {}, body, signal }) {
 	const date = new Date();
 	const isoDate = getISODate(date);
@@ -211,6 +218,7 @@ async function fetchS3({ region, bucket, accessKey, secretKey, domain }, { path 
 	if (!path.startsWith("/")) {
 		path = "/" + path;
 	}
+	path = encodePath(path);
 	headers.host = bucket + "." + domain;
 	if (body) {
 		headers["content-length"] = body.byteLength;

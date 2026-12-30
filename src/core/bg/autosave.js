@@ -188,6 +188,7 @@ async function saveContent(message, tab) {
 						pageData.hash = await singlefile.helper.digest("SHA-256", pageData.content);
 					}
 				}
+				downloads.checkCancelled(business.getTaskInfo(message.taskId));
 				let skipped, pageDownload;
 				if (!options.saveToGDrive && !options.saveWithWebDAV && !options.saveWithMCP && !options.saveToGitHub && !options.saveToDropbox && !options.saveWithCompanion && !options.saveToRestFormApi && !options.saveToS3) {
 					const testSkip = await downloads.testSkipSave(pageData.filename, options);
@@ -203,7 +204,7 @@ async function saveContent(message, tab) {
 						if (!(content instanceof Blob)) {
 							content = new Blob([content], { type });
 						}
-						await downloads.saveToGDrive(message.taskId, pageData.filename, content, {
+						pageDownload = await downloads.saveToGDrive(message.taskId, pageData.filename, content, {
 							forceWebAuthFlow: options.forceWebAuthFlow
 						}, {
 							filenameConflictAction: options.filenameConflictAction
@@ -212,21 +213,21 @@ async function saveContent(message, tab) {
 						if (!(content instanceof Blob)) {
 							content = new Blob([content], { type });
 						}
-						await downloads.saveToDropbox(message.taskId, pageData.filename, content, {
+						pageDownload = await downloads.saveToDropbox(message.taskId, pageData.filename, content, {
 							filenameConflictAction: options.filenameConflictAction
 						});
 					} else if (options.saveWithWebDAV) {
-						await downloads.saveWithWebDAV(message.taskId, downloads.encodeSharpCharacter(pageData.filename), content, options.webDAVURL, options.webDAVUser, options.webDAVPassword, {
+						pageDownload = await downloads.saveWithWebDAV(message.taskId, pageData.filename, content, options.webDAVURL, options.webDAVUser, options.webDAVPassword, {
 							filenameConflictAction: options.filenameConflictAction
 						});
 					} else if (options.saveWithMCP) {
-						await downloads.saveWithMCP(message.taskId, pageData.filename, content, options.mcpServerUrl, options.mcpAuthToken, {
+						pageDownload = await downloads.saveWithMCP(message.taskId, pageData.filename, content, options.mcpServerUrl, options.mcpAuthToken, {
 							filenameConflictAction: options.filenameConflictAction
 						});
 					} else if (options.saveToGitHub) {
-						await (await downloads.saveToGitHub(message.taskId, downloads.encodeSharpCharacter(pageData.filename), content, options.githubToken, options.githubUser, options.githubRepository, options.githubBranch, {
+						pageDownload = await downloads.saveToGitHub(message.taskId, pageData.filename, content, options.githubToken, options.githubUser, options.githubRepository, options.githubBranch, {
 							filenameConflictAction: options.filenameConflictAction
-						})).pushPromise;
+						});
 					} else if (options.saveWithCompanion && !options.compressContent) {
 						await companion.save({
 							filename: pageData.filename,
@@ -250,9 +251,9 @@ async function saveContent(message, tab) {
 						if (!(content instanceof Blob)) {
 							content = new Blob([content], { type });
 						}
-						await downloads.saveToS3(
+						pageDownload = await downloads.saveToS3(
 							message.taskId,
-							downloads.encodeSharpCharacter(pageData.filename),
+							pageData.filename,
 							content,
 							options.S3Domain,
 							options.S3Region,
@@ -268,7 +269,8 @@ async function saveContent(message, tab) {
 						pageData.url = URL.createObjectURL(content);
 						pageDownload = await downloads.downloadPage(pageData, options);
 					}
-					if (options.openSavedPage) {
+					skipped = Boolean(pageDownload && pageDownload.skipped);
+					if (options.openSavedPage && !skipped) {
 						if (!(content instanceof Blob)) {
 							content = new Blob([content], { type });
 						}
@@ -283,7 +285,7 @@ async function saveContent(message, tab) {
 						}
 						browser.tabs.create(createTabProperties);
 					}
-					if (pageData.hash) {
+					if (pageData.hash && !skipped) {
 						await proof.add(pageData.hash, Object.assign({}, options, { originalUrl: options.url, title: pageData.title, filename: pageData.filename }), pageDownload);
 					}
 				}

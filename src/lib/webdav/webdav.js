@@ -77,6 +77,10 @@ class WebDAV {
 	}
 }
 
+function encodePath(path) {
+	return path.replace(/[%#?]/g, encodeURIComponent);
+}
+
 async function upload(filename, content, options) {
 	const { authorization, filenameConflictAction, prompt, signal } = options;
 	let { url } = options;
@@ -94,7 +98,7 @@ async function upload(filename, content, options) {
 					filename = await prompt(filename);
 					return filename ? upload(filename, content, options) : response;
 				} else if (filenameConflictAction == CONFLICT_ACTION_SKIP) {
-					return response;
+					return { skipped: true, url: response.url };
 				}
 			} else if (response.status == NOT_FOUND_STATUS) {
 				return await putFile();
@@ -127,7 +131,7 @@ async function upload(filename, content, options) {
 		if (body) {
 			headers[CONTENT_TYPE_HEADER] = HTML_CONTENT_TYPE;
 		}
-		return fetch(url + path, { method, headers, signal, body, credentials: CREDENTIALS_PARAMETER });
+		return fetch(url + encodePath(path), { method, headers, signal, body, credentials: CREDENTIALS_PARAMETER });
 	}
 
 	function splitFilename(filename) {
