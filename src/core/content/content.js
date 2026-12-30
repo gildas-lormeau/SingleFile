@@ -95,6 +95,7 @@ async function onMessage(message) {
 		if (message.method == "content.cancelSave") {
 			if (processor) {
 				processor.cancel();
+				processor.skipPendingResources();
 				ui.onEndPage();
 				if (openFileInfobar) {
 					openFileInfobar.cancel();
