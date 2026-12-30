@@ -269,6 +269,9 @@ async function saveContent(message, tab) {
 						pageDownload = await downloads.downloadPage(pageData, options);
 					}
 					if (options.openSavedPage) {
+						if (!(content instanceof Blob)) {
+							content = new Blob([content], { type });
+						}
 						const createTabProperties = { active: true, url: "/src/ui/pages/viewer.html?compressed=true&blobURI=" + URL.createObjectURL(content), windowId: tab.windowId };
 						const index = tab.index;
 						try {
@@ -286,8 +289,10 @@ async function saveContent(message, tab) {
 				}
 			}
 		} catch (error) {
-			saveError = error;
-			console.error("SingleFile: auto-save failed", options.url, error); // eslint-disable-line no-console
+			if (error.message != downloads.UPLOAD_CANCELLED_ERROR) {
+				saveError = error;
+				console.error("SingleFile: auto-save failed", options.url, error); // eslint-disable-line no-console
+			}
 		} finally {
 			if (message.taskId) {
 				business.onSaveEnd(message.taskId);

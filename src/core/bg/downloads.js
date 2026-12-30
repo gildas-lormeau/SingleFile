@@ -48,6 +48,7 @@ const viewerBlobURLs = new Map();
 const SCOPES = ["https://www.googleapis.com/auth/drive.file"];
 const CONFLICT_ACTION_SKIP = "skip";
 const CONFLICT_ACTION_UNIQUIFY = "uniquify";
+const UPLOAD_CANCELLED_ERROR = "upload_cancelled";
 const REGEXP_ESCAPE = /([{}()^$&.*?/+|[\\\\]|\]|-)/g;
 const HTTP_URL_REGEXP = /^https?:\/\//i;
 const ARCHIVE_MODULE_PATH = "/lib/single-file-archive.js";
@@ -91,7 +92,8 @@ export {
 	saveToS3,
 	saveWithMCP,
 	saveArchive,
-	encodeSharpCharacter
+	encodeSharpCharacter,
+	UPLOAD_CANCELLED_ERROR
 };
 
 async function onMessage(message, sender) {
@@ -310,7 +312,7 @@ async function downloadContent(blob, tab, incognito, message) {
 					infobarPositionRight: message.infobarPositionRight
 				});
 				if (!response || response.cancelled) {
-					throw new Error("upload_cancelled");
+					throw new Error(UPLOAD_CANCELLED_ERROR);
 				}
 			}
 		}
@@ -330,7 +332,7 @@ async function downloadContent(blob, tab, incognito, message) {
 			await proof.add(message.hash, Object.assign({ incognito: tab.incognito }, message), response);
 		}
 	} catch (error) {
-		if (!error.message || error.message != "upload_cancelled") {
+		if (!error.message || error.message != UPLOAD_CANCELLED_ERROR) {
 			console.error(error); // eslint-disable-line no-console
 			ui.onError(tabId, error.message, error.link, error.stack);
 		}
@@ -468,7 +470,7 @@ async function saveArchive(pages, message, tab) {
 }
 
 function onDownloadError(tabId, error) {
-	if (!error.message || error.message != "upload_cancelled") {
+	if (!error.message || error.message != UPLOAD_CANCELLED_ERROR) {
 		console.error(error); // eslint-disable-line no-console
 		ui.onError(tabId, error.message, error.link, error.stack);
 	}
@@ -656,65 +658,79 @@ async function getDropboxAuthInfo(force) {
 	return authInfo;
 }
 
+function checkCancelled(taskInfo) {
+	if (taskInfo && taskInfo.cancelled) {
+		throw new Error(UPLOAD_CANCELLED_ERROR);
+	}
+}
+
+function getUploadError(error, taskInfo, destination) {
+	const cancelled = taskInfo && taskInfo.cancelled;
+	return new Error(cancelled ? UPLOAD_CANCELLED_ERROR : `${error.message} (${destination})`, { cause: error });
+}
+
 async function saveToGitHub(taskId, filename, content, githubToken, githubUser, githubRepository, githubBranch, { filenameConflictAction, prompt }) {
+	const taskInfo = business.getTaskInfo(taskId);
 	try {
-		const taskInfo = business.getTaskInfo(taskId);
-		if (!taskInfo || !taskInfo.cancelled) {
-			const client = new GitHub(githubToken, githubUser, githubRepository, githubBranch);
-			business.setCancelCallback(taskId, () => client.abort());
-			return await client.upload(filename, content, { filenameConflictAction, prompt });
-		}
+		checkCancelled(taskInfo);
+		const client = new GitHub(githubToken, githubUser, githubRepository, githubBranch);
+		business.setCancelCallback(taskId, () => client.abort());
+		const response = await client.upload(filename, content, { filenameConflictAction, prompt });
+		checkCancelled(taskInfo);
+		return response;
 	} catch (error) {
-		throw new Error(error.message + " (GitHub)", { cause: error });
+		throw getUploadError(error, taskInfo, "GitHub");
 	}
 }
 
 async function saveToS3(taskId, filename, blob, domain, region, bucket, accessKey, secretKey, { filenameConflictAction, prompt }) {
+	const taskInfo = business.getTaskInfo(taskId);
 	try {
-		const taskInfo = business.getTaskInfo(taskId);
-		if (!taskInfo || !taskInfo.cancelled) {
-			const client = new S3(region, bucket, accessKey, secretKey, domain);
-			business.setCancelCallback(taskId, () => client.abort());
-			return await client.upload(filename, blob, { filenameConflictAction, prompt });
-		}
+		checkCancelled(taskInfo);
+		const client = new S3(region, bucket, accessKey, secretKey, domain);
+		business.setCancelCallback(taskId, () => client.abort());
+		const response = await client.upload(filename, blob, { filenameConflictAction, prompt });
+		checkCancelled(taskInfo);
+		return response;
 	} catch (error) {
-		throw new Error(error.message + " (S3)", { cause: error });
+		throw getUploadError(error, taskInfo, "S3");
 	}
 }
 
 async function saveWithWebDAV(taskId, filename, content, url, username, password, { filenameConflictAction, prompt }) {
+	const taskInfo = business.getTaskInfo(taskId);
 	try {
-		const taskInfo = business.getTaskInfo(taskId);
-		if (!taskInfo || !taskInfo.cancelled) {
-			const client = new WebDAV(url, username, password);
-			business.setCancelCallback(taskId, () => client.abort());
-			return await client.upload(filename, content, { filenameConflictAction, prompt });
-		}
+		checkCancelled(taskInfo);
+		const client = new WebDAV(url, username, password);
+		business.setCancelCallback(taskId, () => client.abort());
+		const response = await client.upload(filename, content, { filenameConflictAction, prompt });
+		checkCancelled(taskInfo);
+		return response;
 	} catch (error) {
-		throw new Error(error.message + " (WebDAV)", { cause: error });
+		throw getUploadError(error, taskInfo, "WebDAV");
 	}
 }
 
 async function saveWithMCP(taskId, filename, content, serverUrl, authToken, { filenameConflictAction, prompt }) {
+	const taskInfo = business.getTaskInfo(taskId);
 	try {
-		const taskInfo = business.getTaskInfo(taskId);
-		if (!taskInfo || !taskInfo.cancelled) {
-			const client = new MCP(serverUrl, authToken);
-			business.setCancelCallback(taskId, () => client.abort());
-			return await client.upload(filename, content, { filenameConflictAction, prompt });
-		}
+		checkCancelled(taskInfo);
+		const client = new MCP(serverUrl, authToken);
+		business.setCancelCallback(taskId, () => client.abort());
+		const response = await client.upload(filename, content, { filenameConflictAction, prompt });
+		checkCancelled(taskInfo);
+		return response;
 	} catch (error) {
-		throw new Error(error.message + " (MCP)", { cause: error });
+		throw getUploadError(error, taskInfo, "MCP");
 	}
 }
 
-async function saveToGDrive(taskId, filename, blob, authOptions, uploadOptions) {
+async function saveToGDrive(taskId, filename, blob, authOptions, uploadOptions, taskInfo = business.getTaskInfo(taskId)) {
 	try {
 		await getAuthInfo(authOptions);
-		const taskInfo = business.getTaskInfo(taskId);
-		if (!taskInfo || !taskInfo.cancelled) {
-			return await gDrive.upload(filename, blob, uploadOptions, callback => business.setCancelCallback(taskId, callback));
-		}
+		checkCancelled(taskInfo);
+		await gDrive.upload(filename, blob, uploadOptions, callback => business.setCancelCallback(taskId, callback));
+		checkCancelled(taskInfo);
 	}
 	catch (error) {
 		if (error.message == "invalid_token") {
@@ -725,7 +741,7 @@ async function saveToGDrive(taskId, filename, blob, authOptions, uploadOptions) 
 				if (error.message == "unknown_token") {
 					authInfo = await getAuthInfo(authOptions, true);
 				} else {
-					throw new Error(error.message + " (Google Drive)", { cause: error });
+					throw getUploadError(error, taskInfo, "Google Drive");
 				}
 			}
 			if (authInfo) {
@@ -733,20 +749,19 @@ async function saveToGDrive(taskId, filename, blob, authOptions, uploadOptions) 
 			} else {
 				await config.removeAuthInfo();
 			}
-			return await saveToGDrive(taskId, filename, blob, authOptions, uploadOptions);
+			return await saveToGDrive(taskId, filename, blob, authOptions, uploadOptions, taskInfo);
 		} else {
-			throw new Error(error.message + " (Google Drive)", { cause: error });
+			throw getUploadError(error, taskInfo, "Google Drive");
 		}
 	}
 }
 
-async function saveToDropbox(taskId, filename, blob, uploadOptions) {
+async function saveToDropbox(taskId, filename, blob, uploadOptions, taskInfo = business.getTaskInfo(taskId)) {
 	try {
 		await getDropboxAuthInfo();
-		const taskInfo = business.getTaskInfo(taskId);
-		if (!taskInfo || !taskInfo.cancelled) {
-			return await dropbox.upload(filename, blob, uploadOptions, callback => business.setCancelCallback(taskId, callback));
-		}
+		checkCancelled(taskInfo);
+		await dropbox.upload(filename, blob, uploadOptions, callback => business.setCancelCallback(taskId, callback));
+		checkCancelled(taskInfo);
 	}
 	catch (error) {
 		if (error.message == "invalid_token") {
@@ -757,7 +772,7 @@ async function saveToDropbox(taskId, filename, blob, uploadOptions) {
 				if (error.message == "unknown_token") {
 					authInfo = await getDropboxAuthInfo(true);
 				} else {
-					throw new Error(error.message + " (Dropbox)", { cause: error });
+					throw getUploadError(error, taskInfo, "Dropbox");
 				}
 			}
 			if (authInfo) {
@@ -765,9 +780,9 @@ async function saveToDropbox(taskId, filename, blob, uploadOptions) {
 			} else {
 				await config.removeDropboxAuthInfo();
 			}
-			return await saveToDropbox(taskId, filename, blob, uploadOptions);
+			return await saveToDropbox(taskId, filename, blob, uploadOptions, taskInfo);
 		} else {
-			throw new Error(error.message + " (Dropbox)", { cause: error });
+			throw getUploadError(error, taskInfo, "Dropbox");
 		}
 	}
 }
@@ -844,15 +859,16 @@ function saveToClipboard(pageData) {
 }
 
 async function saveToRestFormApi(taskId, filename, content, url, token, restApiUrl, fileFieldName, urlFieldName) {
+	const taskInfo = business.getTaskInfo(taskId);
 	try {
-		const taskInfo = business.getTaskInfo(taskId);
-		if (!taskInfo || !taskInfo.cancelled) {
-			const client = new RestFormApi(token, restApiUrl, fileFieldName, urlFieldName);
-			business.setCancelCallback(taskId, () => client.abort());
-			return await client.upload(filename, content, url);
-		}
+		checkCancelled(taskInfo);
+		const client = new RestFormApi(token, restApiUrl, fileFieldName, urlFieldName);
+		business.setCancelCallback(taskId, () => client.abort());
+		const response = await client.upload(filename, content, url);
+		checkCancelled(taskInfo);
+		return response;
 	} catch (error) {
-		throw new Error(error.message + " (RestFormApi)", { cause: error });
+		throw getUploadError(error, taskInfo, "RestFormApi");
 	}
 }
 
