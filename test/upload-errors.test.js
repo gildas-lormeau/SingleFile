@@ -1,4 +1,4 @@
-/* global Blob, Response, URL */
+/* global setTimeout, Blob, Response, URL */
 
 // A page is saved only when the server accepted the file: an upload which is refused has to be an
 // error, never a silent success, and it must not delete the file that is already on the server.
@@ -9,6 +9,7 @@ import { WebDAV } from "../src/lib/webdav/webdav.js";
 import { S3 } from "../src/lib/s3/s3.js";
 import { MCP } from "../src/lib/mcp/mcp.js";
 import { GitHub } from "../src/lib/github/github.js";
+import { Dropbox } from "../src/lib/dropbox/dropbox.js";
 
 const MAX_REQUESTS = 20;
 let requests;
@@ -148,4 +149,134 @@ test("GitHub: a file that is always refused is an error", async () => {
 	await assert.rejects(uploadToGitHub(), { message: "\"sha\" wasn't supplied." });
 	serveGitHub({}, () => "other");
 	await assert.rejects(uploadToGitHub(), { message: "\"sha\" wasn't supplied." });
+});
+
+test("GitHub: the files are sent one by one, even after a refused one", async () => {
+	let running = 0, maxRunning = 0;
+	serve(async ({ path }) => {
+		maxRunning = Math.max(maxRunning, ++running);
+		await new Promise(resolve => setTimeout(resolve, 5));
+		running--;
+		return path.endsWith("/1.html") ? [403, { message: "refused" }] : [201, {}];
+	});
+	const results = await Promise.allSettled(["1.html", "2.html", "3.html"].map(path =>
+		new GitHub("token", "user", "repo", "main").upload(path, getPage(), { filenameConflictAction: "uniquify" })));
+	assert.deepEqual(results.map(({ status }) => status), ["rejected", "fulfilled", "fulfilled"]);
+	assert.equal(requests.length, 3);
+	assert.equal(maxRunning, 1);
+});
+
+test("GitHub: a cancelled save does not block the next ones", async () => {
+	const signals = [];
+	globalThis.fetch = (url, { signal }) => new Promise((resolve, reject) => {
+		signals.push(signal);
+		if (url.endsWith("/1.html")) {
+			signal.addEventListener("abort", () => reject(signal.reason));
+		} else {
+			resolve(new Response("{}", { status: 201 }));
+		}
+	});
+	const client = new GitHub("token", "user", "repo", "main");
+	const uploads = [client, new GitHub("token", "user", "repo", "main")].map((client, index) =>
+		client.upload((index + 1) + ".html", "page", { filenameConflictAction: "uniquify" }));
+	await new Promise(resolve => setTimeout(resolve, 5));
+	assert.equal(signals.length, 1);
+	client.abort();
+	await Promise.all(uploads);
+	assert.equal(signals.length, 2);
+});
+
+for (const cancelledMethod of ["HEAD", "PUT"]) {
+	test("S3: a cancelled upload is stopped: " + cancelledMethod, async () => {
+		const client = new S3("region", "bucket", "key", "secret", "s3.test");
+		const methods = [];
+		let aborted;
+		globalThis.fetch = async (url, { method, signal }) => {
+			methods.push(method);
+			if (method == cancelledMethod) {
+				client.abort();
+				aborted = signal && signal.aborted;
+				signal.throwIfAborted();
+			}
+			return new Response(null, { status: method == "PUT" ? 200 : 404 });
+		};
+		assert.equal(await client.upload("page.html", getPage(), { filenameConflictAction: "uniquify" }), undefined);
+		assert.equal(aborted, true);
+		assert.equal(methods.at(-1), cancelledMethod);
+	});
+}
+
+test("S3: an upload cancelled while the name is asked is not sent", async () => {
+	const client = new S3("region", "bucket", "key", "secret", "s3.test");
+	const sent = [];
+	globalThis.fetch = async (url, { method, signal }) => {
+		signal.throwIfAborted();
+		sent.push(method);
+		return new Response(null, { status: url.endsWith("/page.html") ? 200 : 404 });
+	};
+	await client.upload("page.html", getPage(), {
+		filenameConflictAction: "prompt",
+		prompt: async () => {
+			client.abort();
+			return "other.html";
+		}
+	});
+	assert.deepEqual(sent, ["HEAD"]);
+});
+
+// Dropbox: the search covers the content of all the files, in all the folders
+function serveDropbox(files) {
+	globalThis.fetch = async (url, { headers, body }) => {
+		const route = url.split("/").pop();
+		if (route == "search_v2") {
+			return Response.json({ matches: [{ metadata: {} }] });
+		}
+		if (route == "get_metadata") {
+			return files.has(JSON.parse(body).path) ? Response.json({}) : Response.json({ error_summary: "path/not_found/" }, { status: 409 });
+		}
+		if (route == "finish") {
+			files.add(JSON.parse(headers["Dropbox-API-Arg"]).commit.path);
+		}
+		return Response.json({ session_id: "id" });
+	};
+	return files;
+}
+
+const uploadToDropbox = options => new Dropbox("id", "key").upload("folder/page.html", getPage(), options);
+
+test("Dropbox: a page is skipped only if the same file exists", async () => {
+	const files = serveDropbox(new Set(["/page.html", "/other/page.html"]));
+	await uploadToDropbox({ filenameConflictAction: "skip" });
+	assert.deepEqual([...files], ["/page.html", "/other/page.html", "/folder/page.html"]);
+	const { fetch } = globalThis;
+	globalThis.fetch = (url, options) => {
+		assert.ok(url.endsWith("/get_metadata"));
+		return fetch(url, options);
+	};
+	await uploadToDropbox({ filenameConflictAction: "skip" });
+});
+
+test("Dropbox: the name is asked until it is free", async () => {
+	const files = serveDropbox(new Set(["/folder/page.html", "/folder/used.html"]));
+	const asked = [], answers = ["folder/used.html", "folder/free.html"];
+	await uploadToDropbox({
+		filenameConflictAction: "prompt",
+		prompt: async name => {
+			asked.push(name);
+			return answers.shift();
+		}
+	});
+	assert.deepEqual(asked, ["folder/page.html", "folder/used.html"]);
+	assert.deepEqual([...files], ["/folder/page.html", "/folder/used.html", "/folder/free.html"]);
+});
+
+test("Dropbox: nothing is sent when no name is given", async () => {
+	const files = serveDropbox(new Set(["/folder/page.html"]));
+	await uploadToDropbox({ filenameConflictAction: "prompt", prompt: async () => "" });
+	assert.equal(files.size, 1);
+});
+
+test("Dropbox: an expired token is reported while looking for the file", async () => {
+	globalThis.fetch = async () => new Response(null, { status: 401 });
+	await assert.rejects(uploadToDropbox({ filenameConflictAction: "skip" }), { message: "invalid_token" });
 });

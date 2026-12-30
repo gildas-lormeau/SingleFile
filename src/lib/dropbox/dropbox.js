@@ -26,7 +26,7 @@
 const TOKEN_URL = "https://api.dropboxapi.com/oauth2/token";
 const AUTH_URL = "https://www.dropbox.com/oauth2/authorize";
 const REVOKE_ACCESS_URL = "https://api.dropboxapi.com/2/auth/token/revoke";
-const DROPBOX_SEARCH_URL = "https://api.dropboxapi.com/2/files/search_v2";
+const DROPBOX_METADATA_URL = "https://api.dropboxapi.com/2/files/get_metadata";
 const DROPBOX_UPLOAD_URL = "https://content.dropboxapi.com/2/files/upload_session/start";
 const DROPBOX_APPEND_URL = "https://content.dropboxapi.com/2/files/upload_session/append_v2";
 const DROPBOX_FINISH_URL = "https://content.dropboxapi.com/2/files/upload_session/finish";
@@ -34,6 +34,7 @@ const CONFLICT_ACTION_UNIQUIFY = "uniquify";
 const CONFLICT_ACTION_OVERWRITE = "overwrite";
 const CONFLICT_ACTION_SKIP = "skip";
 const CONFLICT_ACTION_PROMPT = "prompt";
+const LOOKUP_ERROR_STATUS = 409;
 const ENCODED_CHARS = /[\u007f-\uffff]/g;
 
 class Dropbox {
@@ -150,35 +151,19 @@ class MediaUploader {
 		this.prompt = options.prompt;
 	}
 	async upload() {
-		const httpListResponse = getResponse(await fetch(DROPBOX_SEARCH_URL, {
-			method: "POST",
-			headers: {
-				"Authorization": "Bearer " + this.token,
-				"Content-Type": "application/json"
-			},
-			body: stringify({
-				query: this.metadata.name,
-				options: {
-					filename: true
-				}
-			})
-		}));
-		const response = await getJSON(httpListResponse);
-		if (response.matches.length) {
-			if (this.filenameConflictAction == CONFLICT_ACTION_PROMPT) {
-				if (this.prompt) {
-					const name = await this.prompt(this.metadata.name);
-					if (name) {
-						this.metadata.name = name;
-					} else {
-						return response;
-					}
-				} else {
-					this.filenameConflictAction = CONFLICT_ACTION_UNIQUIFY;
-				}
-			} else if (this.filenameConflictAction == CONFLICT_ACTION_SKIP) {
-				return response;
+		if (this.filenameConflictAction == CONFLICT_ACTION_PROMPT && !this.prompt) {
+			this.filenameConflictAction = CONFLICT_ACTION_UNIQUIFY;
+		}
+		if ((this.filenameConflictAction == CONFLICT_ACTION_PROMPT || this.filenameConflictAction == CONFLICT_ACTION_SKIP) && await fileExists(this)) {
+			if (this.filenameConflictAction == CONFLICT_ACTION_SKIP) {
+				return;
 			}
+			const name = await this.prompt(this.metadata.name);
+			if (!name) {
+				return;
+			}
+			this.metadata.name = name;
+			return this.upload();
 		}
 		const httpResponse = getResponse(await fetch(DROPBOX_UPLOAD_URL, {
 			method: "POST",
@@ -265,6 +250,22 @@ function encodeBase64URL(data) {
 	return btoa(String.fromCharCode(...data)).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
 }
 
+async function fileExists(mediaUploader) {
+	const httpResponse = await fetch(DROPBOX_METADATA_URL, {
+		method: "POST",
+		headers: {
+			"Authorization": "Bearer " + mediaUploader.token,
+			"Content-Type": "application/json"
+		},
+		body: stringify({ path: getPath(mediaUploader) })
+	});
+	return httpResponse.status != LOOKUP_ERROR_STATUS && Boolean(getResponse(httpResponse));
+}
+
+function getPath({ metadata: { name } }) {
+	return name.startsWith("/") ? name : "/" + name;
+}
+
 async function sendFile(mediaUploader) {
 	let content = mediaUploader.file, end = mediaUploader.file.size;
 	if (mediaUploader.offset || mediaUploader.chunkSize) {
@@ -297,10 +298,6 @@ async function sendFile(mediaUploader) {
 			return sendFile(mediaUploader);
 		}
 	}
-	let path = mediaUploader.metadata.name;
-	if (!path.startsWith("/")) {
-		path = "/" + path;
-	}
 	const httpFinishResponse = await fetch(DROPBOX_FINISH_URL, {
 		method: "POST",
 		headers: {
@@ -312,7 +309,7 @@ async function sendFile(mediaUploader) {
 					offset: mediaUploader.offset
 				},
 				commit: {
-					path,
+					path: getPath(mediaUploader),
 					mode: mediaUploader.filenameConflictAction == CONFLICT_ACTION_OVERWRITE ? "overwrite" : "add",
 					autorename: mediaUploader.filenameConflictAction == CONFLICT_ACTION_UNIQUIFY
 				}

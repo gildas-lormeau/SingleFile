@@ -136,17 +136,18 @@ test("Google Drive: the names of the folders are kept", async () => {
 });
 
 async function getDropboxPaths(filename, method) {
-	const queries = [], paths = [];
+	const paths = [];
 	globalThis.fetch = async (url, { headers, body }) => {
-		if (url.endsWith("/search_v2")) {
-			queries.push(JSON.parse(body).query);
+		if (url.endsWith("/get_metadata")) {
+			paths.push(JSON.parse(body).path);
+			return Response.json({}, { status: 409 });
 		} else if (url.endsWith("/finish")) {
 			paths.push(JSON.parse(headers["Dropbox-API-Arg"]).commit.path);
 		}
-		return Response.json({ matches: [], session_id: "id" });
+		return Response.json({ session_id: "id" });
 	};
-	await save(filename, { saveToDropbox: true }, method);
-	return { queries, paths };
+	await save(filename, { saveToDropbox: true, filenameConflictAction: "skip" }, method);
+	return paths;
 }
 
 async function getMCPCalls(filename, method) {
@@ -162,7 +163,7 @@ async function getMCPCalls(filename, method) {
 
 for (const filename of FILENAMES) {
 	test("Dropbox and MCP: the name is kept: " + filename, async () => {
-		assert.deepEqual(await getDropboxPaths(filename), { queries: [filename], paths: ["/" + filename] });
+		assert.deepEqual(await getDropboxPaths(filename), ["/" + filename, "/" + filename]);
 		assert.deepEqual(await getMCPCalls(filename), [["get_file_info", filename], ["write_file", filename]]);
 	});
 }
@@ -175,7 +176,7 @@ for (const method of Object.keys(SAVE_METHODS)) {
 		globalThis.fetch = gDrive.fetch;
 		await save(filename, { saveToGDrive: true }, method);
 		assert.deepEqual(gDrive.getPaths(), [filename]);
-		assert.deepEqual((await getDropboxPaths(filename, method)).paths, ["/" + filename]);
+		assert.deepEqual(await getDropboxPaths(filename, method), ["/" + filename, "/" + filename]);
 		assert.deepEqual((await getMCPCalls(filename, method)).at(-1), ["write_file", filename]);
 	});
 

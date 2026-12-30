@@ -49,7 +49,7 @@ const CONTENTS_PATH = "contents";
 
 export { GitHub };
 
-let pendingPush;
+let pendingPush = Promise.resolve();
 
 class GitHub {
 	constructor(token, userName, repositoryName, branch) {
@@ -81,14 +81,7 @@ class GitHub {
 async function upload(userName, repositoryName, branch, path, content, options) {
 	const { filenameConflictAction, prompt, signal, headers } = options;
 	let uploadedPath = path;
-	while (pendingPush) {
-		await pendingPush;
-	}
-	try {
-		pendingPush = await createContent({ path, content });
-	} finally {
-		pendingPush = null;
-	}
+	await createContent({ path, content });
 	return {
 		url: `${GITHUB_URL}/${userName}/${repositoryName}/${BLOB_PATH}/${branch}/${uploadedPath}`
 	};
@@ -96,7 +89,7 @@ async function upload(userName, repositoryName, branch, path, content, options) 
 	async function createContent({ path, content, message = EMPTY_STRING, sha }) {
 		uploadedPath = path;
 		try {
-			const response = await fetchContentData(PUT_METHOD, JSON.stringify({
+			const response = await pushContentData(JSON.stringify({
 				content,
 				message,
 				branch,
@@ -140,6 +133,12 @@ async function upload(userName, repositoryName, branch, path, content, options) 
 			if (error.name != ABORT_ERROR_NAME) {
 				throw error;
 			}
+		}
+
+		function pushContentData(body) {
+			const push = pendingPush.then(() => fetchContentData(PUT_METHOD, body));
+			pendingPush = push.catch(() => { });
+			return push;
 		}
 
 		function fetchContentData(method, body, search = EMPTY_STRING) {

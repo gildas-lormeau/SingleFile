@@ -46,11 +46,11 @@ class S3 {
 
 	async upload(path, blob, options) {
 		const { filenameConflictAction, prompt } = options;
-		this.controller = new AbortController();
+		this.controller = this.controller || new AbortController();
 		options.signal = this.controller.signal;
 		try {
 			if (filenameConflictAction == CONFLICT_ACTION_OVERWRITE) {
-				return await this.putFile(path, blob);
+				return await this.putFile(path, blob, options);
 			} else {
 				let response;
 				if (this.headObjectSupported) {
@@ -86,7 +86,7 @@ class S3 {
 						return this.upload(path, blob, options);
 					}
 				} else if (response.status == 404) {
-					return await this.putFile(path, blob);
+					return await this.putFile(path, blob, options);
 				} else {
 					throw getResponseError(response);
 				}
@@ -98,8 +98,8 @@ class S3 {
 		}
 	}
 
-	async putFile(path, blob) {
-		const response = await this.api.putObject({ path }, { body: await getUint8Array(blob) });
+	async putFile(path, blob, { signal }) {
+		const response = await this.api.putObject({ path }, { body: await getUint8Array(blob), signal });
 		if (!response.ok) {
 			throw getResponseError(response);
 		}
@@ -170,19 +170,19 @@ class API {
 		this.secretKey = secretKey;
 	}
 
-	async putObject({ path }, { headers = {}, body }) {
-		return fetchS3(this, { path }, { method: PUT_METHOD, headers, body });
+	async putObject({ path }, { headers = {}, body, signal }) {
+		return fetchS3(this, { path }, { method: PUT_METHOD, headers, body, signal });
 	}
 
-	async getObject({ path }, { headers = {} } = {}) {
-		return fetchS3(this, { path }, { method: GET_METHOD, headers });
+	async getObject({ path }, { headers = {}, signal } = {}) {
+		return fetchS3(this, { path }, { method: GET_METHOD, headers, signal });
 	}
 
-	async headObject({ path }, { headers = {} } = {}) {
-		return fetchS3(this, { path }, { method: HEAD_METHOD, headers });
+	async headObject({ path }, { headers = {}, signal } = {}) {
+		return fetchS3(this, { path }, { method: HEAD_METHOD, headers, signal });
 	}
 
-	async listObjects({ path }, { headers = {}, continuationToken, delimiter, encodingType, prefix, maxKeys } = {}) {
+	async listObjects({ path }, { headers = {}, continuationToken, delimiter, encodingType, prefix, maxKeys, signal } = {}) {
 		const searchParams = new URLSearchParams();
 		searchParams.set("list-type", "2");
 		if (continuationToken) {
@@ -200,11 +200,11 @@ class API {
 		if (maxKeys) {
 			searchParams.set("max-keys", maxKeys);
 		}
-		return fetchS3(this, { path, searchParams }, { method: "GET", headers });
+		return fetchS3(this, { path, searchParams }, { method: "GET", headers, signal });
 	}
 }
 
-async function fetchS3({ region, bucket, accessKey, secretKey, domain }, { path = "/", searchParams = new URLSearchParams() }, { method, headers = {}, body }) {
+async function fetchS3({ region, bucket, accessKey, secretKey, domain }, { path = "/", searchParams = new URLSearchParams() }, { method, headers = {}, body, signal }) {
 	const date = new Date();
 	const isoDate = getISODate(date);
 	const service = S3_SERVICE;
@@ -222,7 +222,7 @@ async function fetchS3({ region, bucket, accessKey, secretKey, domain }, { path 
 		"SignedHeaders=" + getSignedHeaders(headers) + "," +
 		"Signature=" + await getSignature({ region, secretKey, service }, { path, searchParams }, { method, headers, body, isoDate });
 	const url = "https://" + bucket + "." + domain + path + (searchParams.size ? "?" + searchParams : "");
-	const options = { method, headers };
+	const options = { method, headers, signal };
 	if (body) {
 		options.body = body;
 	}
