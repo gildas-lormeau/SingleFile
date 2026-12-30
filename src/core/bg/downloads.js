@@ -611,7 +611,7 @@ function openTab(tab, url) {
 }
 
 function encodeSharpCharacter(path) {
-	return path.replace(/#/g, "%23");
+	return path.replace(/%/g, "%25").replace(/#/g, "%23");
 }
 
 function getRegExp(string) {

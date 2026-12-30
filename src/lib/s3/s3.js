@@ -243,7 +243,7 @@ async function getCanonicalRequest(path, searchParams, headers, method, body = n
 }
 
 function getCanonicalURI(path) {
-	return decodeURIComponent(path).replace(/[^A-Za-z0-9-._~/]/g, encodeHexadecimal);
+	return decodeURIComponent(path).replace(/[^A-Za-z0-9-._~/]/gu, encodeHexadecimal);
 }
 
 function encodeHexadecimal(character) {

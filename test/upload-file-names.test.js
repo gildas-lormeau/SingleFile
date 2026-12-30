@@ -1,12 +1,13 @@
-/* global Blob, Response, URL */
+/* global browser, setImmediate, Blob, Response, URL */
 
 // "#", "&" and "'" are kept in the file names. The name is a part of the URL for WebDAV, GitHub and
-// S3, so "#" has to be encoded there. It is sent as JSON to Google Drive, Dropbox and MCP servers,
+// S3, so "#" and "%" have to be encoded there. It is sent as JSON to Google Drive, Dropbox and MCP servers,
 // where "%23" would end up in the name of the file. Google Drive also looks for the existing files
 // with a query, in which the name is a quoted string.
 
 import test from "node:test";
 import assert from "node:assert/strict";
+import { createHash, createHmac } from "node:crypto";
 
 const stored = { rules: [], authInfo: { accessToken: "token" }, dropboxAuthInfo: { accessToken: "token" } };
 const storage = {
@@ -46,6 +47,7 @@ const TAB = { id: 1, index: 0, url: "https://example.com/", incognito: false };
 const FILENAMES = ["C# in depth.html", "Q&A.html", "Don't panic.html", "R&D's #1 (100% + ü).html", "a\\'b.html"];
 
 const PAGE = { content: "<!DOCTYPE html>", mimeType: "text/html" };
+const S3_OPTIONS = { saveToS3: true, S3Domain: "s3.test", S3Region: "region", S3Bucket: "bucket", S3AccessKey: "key", S3SecretKey: "secret" };
 const SAVE_METHODS = {
 	"manual save": (filename, options) => downloads.onMessage({ method: "downloads.download", backgroundSave: true, filename, ...PAGE, ...options }, { tab: TAB }),
 	"compressed save": async (filename, options) => {
@@ -180,7 +182,7 @@ for (const method of Object.keys(SAVE_METHODS)) {
 	for (const [destination, options, pathnames] of [
 		["WebDAV", { saveWithWebDAV: true, webDAVURL: "https://dav.test/", webDAVUser: "user", webDAVPassword: "password" }, ["/C%23.html", "/C%23.html"]],
 		["GitHub", { saveToGitHub: true, githubToken: "token", githubUser: "user", githubRepository: "repo", githubBranch: "main" }, ["/repos/user/repo/contents/C%23.html"]],
-		["S3", { saveToS3: true, S3Domain: "s3.test", S3Region: "region", S3Bucket: "bucket", S3AccessKey: "key", S3SecretKey: "secret" }, ["/C%23.html", "/C%23.html"]]
+		["S3", S3_OPTIONS, ["/C%23.html", "/C%23.html"]]
 	]) {
 		test(method + ": \"#\" is encoded in the URL of the file on " + destination, async () => {
 			const urls = [];
@@ -193,3 +195,67 @@ for (const method of Object.keys(SAVE_METHODS)) {
 		});
 	}
 }
+
+// The server signs the URL it receives and compares the result with the signature of the request
+function getS3Signature(url, method, headers) {
+	const hash = value => createHash("sha256").update(value).digest("hex");
+	const hmac = (key, value) => createHmac("sha256", key).update(value).digest();
+	const [, scope, signedHeaders] = headers.authorization.match(/Credential=key\/([^,]*),SignedHeaders=([^,]*),/);
+	const path = new URL(url).pathname.replace(/[!'()*]/g, character => "%" + character.charCodeAt(0).toString(16).toUpperCase());
+	const canonicalHeaders = signedHeaders.split(";").map(name => name + ":" + headers[name] + "\n").join("");
+	const request = [method, path, "", canonicalHeaders, signedHeaders, headers["x-amz-content-sha256"]].join("\n");
+	const key = scope.split("/").reduce(hmac, "AWS4secret");
+	return hmac(key, ["AWS4-HMAC-SHA256", headers["x-amz-date"], scope, hash(request)].join("\n")).toString("hex");
+}
+
+for (const [filename, pathname] of [
+	["page.html", "/page.html"],
+	["C# in depth.html", "/C%23%20in%20depth.html"],
+	["100% sure.html", "/100%25%20sure.html"],
+	["50%20off.html", "/50%2520off.html"],
+	["Don't panic (é).html", "/Don't%20panic%20(%C3%A9).html"],
+	["Hello \u{1F600}.html", "/Hello%20%F0%9F%98%80.html"]
+]) {
+	test("S3: the request is signed for the name of the file: " + filename, async () => {
+		const requests = [];
+		globalThis.fetch = async (url, { method, headers }) => {
+			requests.push(method + " " + new URL(url).pathname);
+			assert.ok(headers.authorization.endsWith("Signature=" + getS3Signature(url, method, headers)));
+			return new Response(null, { status: method == "HEAD" ? 404 : 200 });
+		};
+		await save(filename, S3_OPTIONS);
+		assert.deepEqual(requests, ["HEAD " + pathname, "PUT " + pathname]);
+	});
+}
+
+for (const [destination, options, folder] of [
+	["WebDAV", { saveWithWebDAV: true, webDAVURL: "https://dav.test/", webDAVUser: "user", webDAVPassword: "password" }, "/"],
+	["GitHub", { saveToGitHub: true, githubToken: "token", githubUser: "user", githubRepository: "repo", githubBranch: "main" }, "/repos/user/repo/contents/"]
+]) {
+	for (const filename of ["100% #1.html", "50%20off.html"]) {
+		test(destination + ": the server receives the name of the file: " + filename, async () => {
+			const names = new Set();
+			globalThis.fetch = async (url, { method }) => {
+				names.add(decodeURIComponent(new URL(url).pathname));
+				return Response.json({}, { status: method == "HEAD" ? 404 : 201 });
+			};
+			await save(filename, options);
+			assert.deepEqual([...names], [folder + filename]);
+		});
+	}
+}
+
+test("the URL of a page saved on the disk leads to its file", async () => {
+	const path = "/home/user/100% #1 50%20off.html";
+	let onChanged;
+	browser.downloads = {
+		onChanged: { addListener(listener) { onChanged = listener; }, removeListener() { } },
+		async download() {
+			setImmediate(() => onChanged({ id: 1, state: { current: "complete" } }));
+			return 1;
+		},
+		async search() { return [{ filename: path }]; }
+	};
+	const { url } = await downloads.downloadPage({ url: "blob:page", filename: "page.html" }, {});
+	assert.equal(decodeURIComponent(new URL(url).pathname), path);
+});
