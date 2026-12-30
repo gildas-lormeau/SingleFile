@@ -10,9 +10,13 @@ import { S3 } from "../src/lib/s3/s3.js";
 import { MCP } from "../src/lib/mcp/mcp.js";
 import { GitHub } from "../src/lib/github/github.js";
 import { Dropbox } from "../src/lib/dropbox/dropbox.js";
+import { GDrive } from "../src/lib/gdrive/gdrive.js";
 
 const MAX_REQUESTS = 20;
 let requests;
+
+// the Google Drive client clears its cache of folders with a timer that would keep the process alive
+globalThis.setInterval = () => { };
 
 function serve(handler) {
 	requests = [];
@@ -280,3 +284,52 @@ test("Dropbox: an expired token is reported while looking for the file", async (
 	globalThis.fetch = async () => new Response(null, { status: 401 });
 	await assert.rejects(uploadToDropbox({ filenameConflictAction: "skip" }), { message: "invalid_token" });
 });
+
+// The request during which the save is cancelled is the last one, and it is not an error. On Google
+// Drive, the folders are created first and the search for the file is the first request to stop.
+const DRIVE_REQUESTS = ["GET files", "POST files", "GET files", "POST files", "PUT session", "PUT session"];
+const DROPBOX_REQUESTS = ["POST get_metadata", "POST start", "POST append_v2", "POST append_v2", "POST finish"];
+for (const [name, getClient, expectedRequests, size] of [
+	["Google Drive", () => new GDrive("id", "key", []), DRIVE_REQUESTS, 600 * 1024],
+	["Dropbox", () => new Dropbox("id", "key"), DROPBOX_REQUESTS, 9 * 1024 * 1024]
+]) {
+	const uploadUntil = async cancelIndex => {
+		const sent = [], progress = [];
+		let cancel;
+		globalThis.fetch = async (url, { method = "GET", headers, signal }) => {
+			sent.push(method + " " + new URL(url).pathname.split("/").pop());
+			if (sent.length == cancelIndex) {
+				cancel();
+				progress.length = 0;
+			}
+			if (signal) {
+				signal.throwIfAborted();
+			}
+			if (url.endsWith("/get_metadata")) {
+				return new Response(null, { status: 409 });
+			}
+			const range = headers["Content-Range"];
+			if (range) {
+				const [, end, size] = range.match(/\d+/g).map(Number);
+				return end + 1 == size ? Response.json({}) : new Response(null, { status: 308, headers: { Range: "bytes=0-" + end } });
+			}
+			return Response.json({ files: [], id: "id", session_id: "id" }, { headers: { Location: "https://upload.test/session" } });
+		};
+		await getClient().upload("folder/page.html", new Blob([new Uint8Array(size)]), {
+			filenameConflictAction: "skip",
+			onProgress: offset => progress.push(offset)
+		}, callback => cancel = callback);
+		return { sent, progress };
+	};
+
+	test(name + ": a page is sent when it is not cancelled", async () => {
+		assert.deepEqual((await uploadUntil()).sent, expectedRequests);
+	});
+
+	expectedRequests.forEach((request, index) => test(name + ": a cancelled save is stopped: " + (index + 1) + ", " + request, async () => {
+		const { sent, progress } = await uploadUntil(index + 1);
+		const isFolderRequest = name == "Google Drive" && index < 2;
+		assert.deepEqual(sent, expectedRequests.slice(0, isFolderRequest ? 3 : index + 1));
+		assert.deepEqual(progress, []);
+	}));
+}

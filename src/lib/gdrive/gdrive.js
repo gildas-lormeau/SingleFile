@@ -21,7 +21,7 @@
  *   Source.
  */
 
-/* global browser, fetch, setInterval, URLSearchParams, URL, crypto, TextEncoder, btoa */
+/* global browser, fetch, setInterval, URLSearchParams, URL, crypto, TextEncoder, btoa, AbortController */
 
 const TOKEN_URL = "https://oauth2.googleapis.com/token";
 const AUTH_URL = "https://accounts.google.com/o/oauth2/v2/auth";
@@ -32,6 +32,7 @@ const CONFLICT_ACTION_UNIQUIFY = "uniquify";
 const CONFLICT_ACTION_OVERWRITE = "overwrite";
 const CONFLICT_ACTION_SKIP = "skip";
 const CONFLICT_ACTION_PROMPT = "prompt";
+const ABORT_ERROR_NAME = "AbortError";
 
 class GDrive {
 	constructor(clientId, clientKey, scopes) {
@@ -143,6 +144,10 @@ class GDrive {
 		}
 	}
 	async upload(fullFilename, blob, options, setCancelCallback, retry = true) {
+		const controller = new AbortController();
+		if (setCancelCallback) {
+			setCancelCallback(() => controller.abort());
+		}
 		const parentFolderId = await getParentFolderId(this, fullFilename);
 		const fileParts = fullFilename.split("/");
 		const filename = fileParts.pop();
@@ -153,19 +158,17 @@ class GDrive {
 			filename,
 			onProgress: options.onProgress,
 			filenameConflictAction: options.filenameConflictAction,
-			prompt: options.prompt
+			prompt: options.prompt,
+			signal: controller.signal
 		});
 		try {
-			if (setCancelCallback) {
-				setCancelCallback(() => uploader.cancelled = true);
-			}
 			await uploader.upload();
 		}
 		catch (error) {
 			if (error.message == "path_not_found" && retry) {
 				this.folderIds.clear();
 				return this.upload(fullFilename, blob, options, setCancelCallback);
-			} else {
+			} else if (error.name != ABORT_ERROR_NAME) {
 				throw error;
 			}
 		}
@@ -187,6 +190,7 @@ class MediaUploader {
 		this.chunkSize = options.chunkSize || 512 * 1024;
 		this.filenameConflictAction = options.filenameConflictAction;
 		this.prompt = options.prompt;
+		this.signal = options.signal;
 	}
 	async upload(indexFilename = 1) {
 		let method = "POST";
@@ -195,7 +199,8 @@ class MediaUploader {
 			headers: {
 				"Authorization": "Bearer " + this.token,
 				"Content-Type": "application/json"
-			}
+			},
+			signal: this.signal
 		}));
 		const response = await httpListResponse.json();
 		if (response.files.length) {
@@ -216,7 +221,8 @@ class MediaUploader {
 					headers: {
 						"Authorization": "Bearer " + this.token,
 						"Content-Type": "application/json"
-					}
+					},
+					signal: this.signal
 				}));
 				const response = await httpResponse.json();
 				if (response.files.length) {
@@ -249,16 +255,15 @@ class MediaUploader {
 				"X-Upload-Content-Length": this.file.size,
 				"X-Upload-Content-Type": this.contentType
 			},
-			body: JSON.stringify(this.metadata)
+			body: JSON.stringify(this.metadata),
+			signal: this.signal
 		}));
 		const location = httpResponse.headers.get("Location");
 		this.url = location;
-		if (!this.cancelled) {
-			if (this.onProgress) {
-				this.onProgress(0, this.file.size);
-			}
-			return sendFile(this);
+		if (this.onProgress) {
+			this.onProgress(0, this.file.size);
 		}
+		return sendFile(this);
 	}
 }
 
@@ -454,9 +459,10 @@ async function sendFile(mediaUploader) {
 			"Content-Range": "bytes " + mediaUploader.offset + "-" + (end - 1) + "/" + mediaUploader.file.size,
 			"X-Upload-Content-Type": mediaUploader.contentType
 		},
-		body: content
+		body: content,
+		signal: mediaUploader.signal
 	});
-	if (mediaUploader.onProgress && !mediaUploader.cancelled) {
+	if (mediaUploader.onProgress) {
 		mediaUploader.onProgress(mediaUploader.offset + mediaUploader.chunkSize, mediaUploader.file.size);
 	}
 	if (httpResponse.status == 200 || httpResponse.status == 201) {
@@ -466,11 +472,7 @@ async function sendFile(mediaUploader) {
 		if (range) {
 			mediaUploader.offset = parseInt(range.match(/\d+/g).pop(), 10) + 1;
 		}
-		if (mediaUploader.cancelled) {
-			throw new Error("upload_cancelled");
-		} else {
-			return sendFile(mediaUploader);
-		}
+		return sendFile(mediaUploader);
 	} else {
 		getResponse(httpResponse);
 	}

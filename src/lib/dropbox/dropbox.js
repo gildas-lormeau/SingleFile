@@ -21,7 +21,7 @@
  *   Source.
  */
 
-/* global browser, fetch, crypto, TextEncoder, btoa */
+/* global browser, fetch, crypto, TextEncoder, btoa, AbortController */
 
 const TOKEN_URL = "https://api.dropboxapi.com/oauth2/token";
 const AUTH_URL = "https://www.dropbox.com/oauth2/authorize";
@@ -34,6 +34,7 @@ const CONFLICT_ACTION_UNIQUIFY = "uniquify";
 const CONFLICT_ACTION_OVERWRITE = "overwrite";
 const CONFLICT_ACTION_SKIP = "skip";
 const CONFLICT_ACTION_PROMPT = "prompt";
+const ABORT_ERROR_NAME = "AbortError";
 const LOOKUP_ERROR_STATUS = 409;
 const ENCODED_CHARS = /[\u007f-\uffff]/g;
 
@@ -129,9 +130,15 @@ class Dropbox {
 			prompt: options.prompt
 		});
 		if (setCancelCallback) {
-			setCancelCallback(() => uploader.cancelled = true);
+			setCancelCallback(() => uploader.controller.abort());
 		}
-		await uploader.upload();
+		try {
+			await uploader.upload();
+		} catch (error) {
+			if (error.name != ABORT_ERROR_NAME) {
+				throw error;
+			}
+		}
 	}
 }
 
@@ -149,6 +156,7 @@ class MediaUploader {
 		this.chunkSize = options.chunkSize || 8 * 1024 * 1024;
 		this.filenameConflictAction = options.filenameConflictAction;
 		this.prompt = options.prompt;
+		this.controller = new AbortController();
 	}
 	async upload() {
 		if (this.filenameConflictAction == CONFLICT_ACTION_PROMPT && !this.prompt) {
@@ -173,16 +181,15 @@ class MediaUploader {
 					close: false
 				}),
 				"Content-Type": "application/octet-stream"
-			}
+			},
+			signal: this.controller.signal
 		}));
 		const sessionId = (await getJSON(httpResponse)).session_id;
 		this.sessionId = sessionId;
-		if (!this.cancelled) {
-			if (this.onProgress) {
-				this.onProgress(0, this.file.size);
-			}
-			return sendFile(this);
+		if (this.onProgress) {
+			this.onProgress(0, this.file.size);
 		}
+		return sendFile(this);
 	}
 }
 
@@ -257,7 +264,8 @@ async function fileExists(mediaUploader) {
 			"Authorization": "Bearer " + mediaUploader.token,
 			"Content-Type": "application/json"
 		},
-		body: stringify({ path: getPath(mediaUploader) })
+		body: stringify({ path: getPath(mediaUploader) }),
+		signal: mediaUploader.controller.signal
 	});
 	return httpResponse.status != LOOKUP_ERROR_STATUS && Boolean(getResponse(httpResponse));
 }
@@ -287,9 +295,10 @@ async function sendFile(mediaUploader) {
 				close: end == mediaUploader.file.size
 			})
 		},
-		body: content
+		body: content,
+		signal: mediaUploader.controller.signal
 	}));
-	if (mediaUploader.onProgress && !mediaUploader.cancelled) {
+	if (mediaUploader.onProgress) {
 		mediaUploader.onProgress(mediaUploader.offset + mediaUploader.chunkSize, mediaUploader.file.size);
 	}
 	if (httpAppendResponse.status == 200) {
@@ -314,7 +323,8 @@ async function sendFile(mediaUploader) {
 					autorename: mediaUploader.filenameConflictAction == CONFLICT_ACTION_UNIQUIFY
 				}
 			})
-		}
+		},
+		signal: mediaUploader.controller.signal
 	});
 	if (httpFinishResponse.status == 200) {
 		return getJSON(httpFinishResponse);
