@@ -1,0 +1,195 @@
+/* global Blob, Response, URL */
+
+// "#", "&" and "'" are kept in the file names. The name is a part of the URL for WebDAV, GitHub and
+// S3, so "#" has to be encoded there. It is sent as JSON to Google Drive, Dropbox and MCP servers,
+// where "%23" would end up in the name of the file. Google Drive also looks for the existing files
+// with a query, in which the name is a quoted string.
+
+import test from "node:test";
+import assert from "node:assert/strict";
+
+const stored = { rules: [], authInfo: { accessToken: "token" }, dropboxAuthInfo: { accessToken: "token" } };
+const storage = {
+	async get(keys) {
+		return keys ? Object.fromEntries([].concat(keys).map(key => [key, stored[key]])) : { ...stored };
+	},
+	async set(values) {
+		Object.assign(stored, values);
+	},
+	async remove(keys) {
+		[].concat(keys).forEach(key => delete stored[key]);
+	}
+};
+const event = { addListener() { }, removeListener() { } };
+const errors = [];
+const tabEvents = Object.fromEntries(["onActivated", "onCreated", "onRemoved", "onReplaced", "onUpdated"].map(name => [name, event]));
+globalThis.browser = {
+	storage: { local: storage, onChanged: event },
+	runtime: { onMessage: event, getURL: path => path, getManifest: () => ({}) },
+	tabs: { ...tabEvents, async query() { return []; }, async sendMessage() { } },
+	i18n: { getMessage: key => key },
+	browserAction: { onClicked: event },
+	menus: { onClicked: event, create() { }, async update() { }, async removeAll() { } }
+};
+globalThis.window = { fetch() { } };
+globalThis.document = { addEventListener() { } };
+// the Google Drive client clears its cache of folders with a timer that would keep the process alive
+globalThis.setInterval = () => { };
+console.error = (...args) => errors.push(args); // eslint-disable-line no-console
+
+const config = await import("../src/core/bg/config.js");
+const downloads = await import("../src/core/bg/downloads.js");
+const autosave = await import("../src/core/bg/autosave.js");
+const yabson = await import("../src/lib/yabson/yabson.js");
+
+const TAB = { id: 1, index: 0, url: "https://example.com/", incognito: false };
+const FILENAMES = ["C# in depth.html", "Q&A.html", "Don't panic.html", "R&D's #1 (100% + ü).html", "a\\'b.html"];
+
+const PAGE = { content: "<!DOCTYPE html>", mimeType: "text/html" };
+const SAVE_METHODS = {
+	"manual save": (filename, options) => downloads.onMessage({ method: "downloads.download", backgroundSave: true, filename, ...PAGE, ...options }, { tab: TAB }),
+	"compressed save": async (filename, options) => {
+		globalThis.singlefile = { processors: { compression: { process: async () => new Blob([PAGE.content]) } } };
+		const blob = new Blob([await yabson.serialize({ mimeType: PAGE.mimeType })]);
+		await downloads.onMessage({ method: "downloads.download", backgroundSave: true, compressContent: true, filename, blob, ...options }, { tab: TAB });
+	},
+	"auto-save": async (filename, options) => {
+		await config.onMessage({ method: "config.resetProfile", profileName: config.DEFAULT_PROFILE_NAME });
+		await config.onMessage({ method: "config.updateProfile", profileName: config.DEFAULT_PROFILE_NAME, profile: { ...options } });
+		globalThis.singlefile = { getPageData: async () => ({ filename, ...PAGE }) };
+		await autosave.onMessage({ method: "autosave.save" }, { tab: TAB });
+	}
+};
+
+async function save(filename, options, method = "manual save") {
+	errors.length = 0;
+	await SAVE_METHODS[method](filename, { filenameConflictAction: "uniquify", ...options });
+	assert.deepEqual(errors, []);
+}
+
+// Google Drive: the files are found with a query made of "name = '...'" and other terms, in which
+// "'" and "\" are escaped with "\". A query that cannot be parsed is an error.
+function getGDrive() {
+	const files = [];
+	return {
+		files,
+		getPaths: () => files.filter(({ isFolder }) => !isFolder).map(getPath),
+		async fetch(url, { method = "GET", body } = {}) {
+			const { pathname, searchParams, origin } = new URL(url);
+			if (origin == "https://upload.test") {
+				return Response.json({});
+			}
+			if (method == "GET") {
+				const query = searchParams.get("q");
+				if (!/^(?:(?:^| and )(?:(?:name|mimeType) = '(?:[^'\\]|\\['\\])*'|trashed != true|'[^']*' in parents))+$/.test(query)) {
+					return Response.json({ error: { code: 400, message: "Invalid Value" } }, { status: 400 });
+				}
+				const name = query.match(/name = '((?:[^'\\]|\\.)*)'/)[1].replace(/\\(.)/g, "$1");
+				const parent = query.match(/'([^']*)' in parents/)[1];
+				const isFolder = query.includes("mimeType = ");
+				return Response.json({ files: files.filter(file => file.name == name && file.parent == parent && (!isFolder || file.isFolder)) });
+			}
+			const { name, parents, mimeType } = JSON.parse(body);
+			if (method == "PATCH") {
+				files.find(({ id }) => id == pathname.split("/").pop()).updated = true;
+			} else {
+				files.push({ id: "id" + files.length, name, parent: parents[0], isFolder: mimeType == "application/vnd.google-apps.folder" });
+			}
+			return Response.json(files.at(-1), { headers: { Location: "https://upload.test/" } });
+		}
+	};
+
+	function getPath({ name, parent }) {
+		const folder = files.find(({ id }) => id == parent);
+		return (folder ? getPath(folder) + "/" : "") + name;
+	}
+}
+
+for (const filename of FILENAMES) {
+	test("Google Drive: the name is kept and the existing file is found: " + filename, async () => {
+		const gDrive = getGDrive();
+		globalThis.fetch = gDrive.fetch;
+		await save(filename, { saveToGDrive: true });
+		assert.deepEqual(gDrive.getPaths(), [filename]);
+		await save(filename, { saveToGDrive: true, filenameConflictAction: "skip" });
+		assert.deepEqual(gDrive.getPaths(), [filename]);
+		await save(filename, { saveToGDrive: true, filenameConflictAction: "overwrite" });
+		assert.deepEqual(gDrive.getPaths(), [filename]);
+		assert.ok(gDrive.files[0].updated);
+		await save(filename, { saveToGDrive: true });
+		await save(filename, { saveToGDrive: true });
+		assert.deepEqual(gDrive.getPaths(), [filename, filename.replace(".html", " (1).html"), filename.replace(".html", " (2).html")]);
+	});
+}
+
+test("Google Drive: the names of the folders are kept", async () => {
+	const gDrive = getGDrive();
+	globalThis.fetch = gDrive.fetch;
+	const paths = ["C#/Q&A/1.html", "C#/Don't/2.html", "C#/Don't/3.html"];
+	for (const path of paths) {
+		await save(path, { saveToGDrive: true });
+	}
+	assert.deepEqual(gDrive.getPaths(), paths);
+	assert.deepEqual(gDrive.files.filter(({ isFolder }) => isFolder).map(({ name }) => name), ["C#", "Q&A", "Don't"]);
+});
+
+async function getDropboxPaths(filename, method) {
+	const queries = [], paths = [];
+	globalThis.fetch = async (url, { headers, body }) => {
+		if (url.endsWith("/search_v2")) {
+			queries.push(JSON.parse(body).query);
+		} else if (url.endsWith("/finish")) {
+			paths.push(JSON.parse(headers["Dropbox-API-Arg"]).commit.path);
+		}
+		return Response.json({ matches: [], session_id: "id" });
+	};
+	await save(filename, { saveToDropbox: true }, method);
+	return { queries, paths };
+}
+
+async function getMCPCalls(filename, method) {
+	const calls = [];
+	globalThis.fetch = async (url, { body }) => {
+		const { params } = JSON.parse(body);
+		calls.push([params.name, params.arguments.path]);
+		return Response.json({ result: { isError: params.name == "get_file_info" } });
+	};
+	await save(filename, { saveWithMCP: true, mcpServerUrl: "https://mcp.test/" }, method);
+	return calls;
+}
+
+for (const filename of FILENAMES) {
+	test("Dropbox and MCP: the name is kept: " + filename, async () => {
+		assert.deepEqual(await getDropboxPaths(filename), { queries: [filename], paths: ["/" + filename] });
+		assert.deepEqual(await getMCPCalls(filename), [["get_file_info", filename], ["write_file", filename]]);
+	});
+}
+
+for (const method of Object.keys(SAVE_METHODS)) {
+	const filename = "C#.html";
+
+	test(method + ": \"#\" is kept when the name is sent as JSON", async () => {
+		const gDrive = getGDrive();
+		globalThis.fetch = gDrive.fetch;
+		await save(filename, { saveToGDrive: true }, method);
+		assert.deepEqual(gDrive.getPaths(), [filename]);
+		assert.deepEqual((await getDropboxPaths(filename, method)).paths, ["/" + filename]);
+		assert.deepEqual((await getMCPCalls(filename, method)).at(-1), ["write_file", filename]);
+	});
+
+	for (const [destination, options, pathnames] of [
+		["WebDAV", { saveWithWebDAV: true, webDAVURL: "https://dav.test/", webDAVUser: "user", webDAVPassword: "password" }, ["/C%23.html", "/C%23.html"]],
+		["GitHub", { saveToGitHub: true, githubToken: "token", githubUser: "user", githubRepository: "repo", githubBranch: "main" }, ["/repos/user/repo/contents/C%23.html"]],
+		["S3", { saveToS3: true, S3Domain: "s3.test", S3Region: "region", S3Bucket: "bucket", S3AccessKey: "key", S3SecretKey: "secret" }, ["/C%23.html", "/C%23.html"]]
+	]) {
+		test(method + ": \"#\" is encoded in the URL of the file on " + destination, async () => {
+			const urls = [];
+			globalThis.fetch = async (url, { method }) => {
+				urls.push(new URL(url).pathname);
+				return Response.json({}, { status: method == "HEAD" ? 404 : 201 });
+			};
+			await save(filename, options, method);
+			assert.deepEqual(urls, pathnames);
+		});
+	}
+}
