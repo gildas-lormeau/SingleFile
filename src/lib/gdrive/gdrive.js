@@ -191,7 +191,7 @@ class MediaUploader {
 	async upload(indexFilename = 1) {
 		let method = "POST";
 		let fileId;
-		const httpListResponse = getResponse(await fetch(GDRIVE_URL + `?q=name = '${this.metadata.name}' and trashed != true and '${this.metadata.parents[0]}' in parents`, {
+		const httpListResponse = getResponse(await fetch(getSearchURL(this.metadata.name, this.metadata.parents[0]), {
 			headers: {
 				"Authorization": "Bearer " + this.token,
 				"Content-Type": "application/json"
@@ -212,7 +212,7 @@ class MediaUploader {
 					extension = this.metadata.name.substring(dotIndex + 1);
 				}
 				const name = nameWithoutExtension + " (" + indexFilename + ")." + extension;
-				const httpResponse = getResponse(await fetch(GDRIVE_URL + `?q=name = '${name}' and trashed != true and '${this.metadata.parents[0]}' in parents`, {
+				const httpResponse = getResponse(await fetch(getSearchURL(name, this.metadata.parents[0]), {
 					headers: {
 						"Authorization": "Bearer " + this.token,
 						"Content-Type": "application/json"
@@ -408,12 +408,18 @@ async function getOrCreateFolder(gdrive, folderName, parentFolderId) {
 }
 
 async function getFolder(gdrive, folderName, parentFolderId) {
-	const httpResponse = await fetch(GDRIVE_URL + "?q=mimeType = 'application/vnd.google-apps.folder' and name = '" + folderName + "' and trashed != true and '" + parentFolderId + "' in parents", {
+	const httpResponse = await fetch(getSearchURL(folderName, parentFolderId, "mimeType = 'application/vnd.google-apps.folder' and "), {
 		headers: {
 			"Authorization": "Bearer " + gdrive.accessToken
 		}
 	});
 	return getJSON(httpResponse);
+}
+
+// "'" and "\" have to be escaped in the strings of the query
+function getSearchURL(name, parentFolderId, filter = "") {
+	const query = `${filter}name = '${name.replace(/['\\]/g, "\\$&")}' and trashed != true and '${parentFolderId}' in parents`;
+	return GDRIVE_URL + "?" + new URLSearchParams({ q: query });
 }
 
 async function createFolder(gdrive, folderName, parentFolderId) {

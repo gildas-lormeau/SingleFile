@@ -203,7 +203,7 @@ async function saveContent(message, tab) {
 						if (!(content instanceof Blob)) {
 							content = new Blob([content], { type });
 						}
-						await downloads.saveToGDrive(message.taskId, downloads.encodeSharpCharacter(pageData.filename), content, {
+						await downloads.saveToGDrive(message.taskId, pageData.filename, content, {
 							forceWebAuthFlow: options.forceWebAuthFlow
 						}, {
 							filenameConflictAction: options.filenameConflictAction
@@ -212,7 +212,7 @@ async function saveContent(message, tab) {
 						if (!(content instanceof Blob)) {
 							content = new Blob([content], { type });
 						}
-						await downloads.saveToDropbox(message.taskId, downloads.encodeSharpCharacter(pageData.filename), content, {
+						await downloads.saveToDropbox(message.taskId, pageData.filename, content, {
 							filenameConflictAction: options.filenameConflictAction
 						});
 					} else if (options.saveWithWebDAV) {
@@ -220,7 +220,7 @@ async function saveContent(message, tab) {
 							filenameConflictAction: options.filenameConflictAction
 						});
 					} else if (options.saveWithMCP) {
-						await downloads.saveWithMCP(message.taskId, downloads.encodeSharpCharacter(pageData.filename), content, options.mcpServerUrl, options.mcpAuthToken, {
+						await downloads.saveWithMCP(message.taskId, pageData.filename, content, options.mcpServerUrl, options.mcpAuthToken, {
 							filenameConflictAction: options.filenameConflictAction
 						});
 					} else if (options.saveToGitHub) {
@@ -252,7 +252,7 @@ async function saveContent(message, tab) {
 						}
 						await downloads.saveToS3(
 							message.taskId,
-							pageData.filename,
+							downloads.encodeSharpCharacter(pageData.filename),
 							content,
 							options.S3Domain,
 							options.S3Region,

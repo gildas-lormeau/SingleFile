@@ -237,9 +237,9 @@ async function downloadContent(blob, tab, incognito, message) {
 		} else if (message.saveWithWebDAV) {
 			response = await saveWithWebDAV(message.taskId, encodeSharpCharacter(message.filename), blob, message.webDAVURL, message.webDAVUser, message.webDAVPassword, { filenameConflictAction: message.filenameConflictAction, prompt });
 		} else if (message.saveWithMCP) {
-			response = await saveWithMCP(message.taskId, encodeSharpCharacter(message.filename), blob, message.mcpServerUrl, message.mcpAuthToken, { filenameConflictAction: message.filenameConflictAction, prompt });
+			response = await saveWithMCP(message.taskId, message.filename, blob, message.mcpServerUrl, message.mcpAuthToken, { filenameConflictAction: message.filenameConflictAction, prompt });
 		} else if (message.saveToGDrive) {
-			await saveToGDrive(message.taskId, encodeSharpCharacter(message.filename), blob, {
+			await saveToGDrive(message.taskId, message.filename, blob, {
 				forceWebAuthFlow: message.forceWebAuthFlow
 			}, {
 				onProgress: (offset, size) => ui.onUploadProgress(tabId, offset, size),
@@ -247,7 +247,7 @@ async function downloadContent(blob, tab, incognito, message) {
 				prompt
 			});
 		} else if (message.saveToDropbox) {
-			await saveToDropbox(message.taskId, encodeSharpCharacter(message.filename), blob, {
+			await saveToDropbox(message.taskId, message.filename, blob, {
 				onProgress: (offset, size) => ui.onUploadProgress(tabId, offset, size),
 				filenameConflictAction: message.filenameConflictAction,
 				prompt
@@ -509,9 +509,9 @@ async function saveCompressedContent(blob, mimeType, message, tab) {
 	} else if (message.saveWithWebDAV) {
 		response = await saveWithWebDAV(message.taskId, encodeSharpCharacter(message.filename), blob, message.webDAVURL, message.webDAVUser, message.webDAVPassword, { filenameConflictAction: message.filenameConflictAction, prompt });
 	} else if (message.saveWithMCP) {
-		response = await saveWithMCP(message.taskId, encodeSharpCharacter(message.filename), blob, message.mcpServerUrl, message.mcpAuthToken, { filenameConflictAction: message.filenameConflictAction, prompt });
+		response = await saveWithMCP(message.taskId, message.filename, blob, message.mcpServerUrl, message.mcpAuthToken, { filenameConflictAction: message.filenameConflictAction, prompt });
 	} else if (message.saveToGDrive) {
-		await saveToGDrive(message.taskId, encodeSharpCharacter(message.filename), blob, {
+		await saveToGDrive(message.taskId, message.filename, blob, {
 			forceWebAuthFlow: message.forceWebAuthFlow
 		}, {
 			onProgress: (offset, size) => ui.onUploadProgress(tabId, offset, size),
@@ -519,7 +519,7 @@ async function saveCompressedContent(blob, mimeType, message, tab) {
 			prompt
 		});
 	} else if (message.saveToDropbox) {
-		await saveToDropbox(message.taskId, encodeSharpCharacter(message.filename), blob, {
+		await saveToDropbox(message.taskId, message.filename, blob, {
 			onProgress: (offset, size) => ui.onUploadProgress(tabId, offset, size),
 			filenameConflictAction: message.filenameConflictAction,
 			prompt
