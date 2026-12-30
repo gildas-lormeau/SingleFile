@@ -715,6 +715,7 @@ async function runTask(taskInfo) {
 		if (processInForeground && !taskInfo.options.silent) {
 			await browser.tabs.update(taskInfo.tab.id, { active: true });
 		}
+		taskInfo.saveDate = Date.now();
 		const response = await browser.tabs.sendMessage(taskInfo.tab.id, { method: taskInfo.method, options: taskInfo.options });
 		// tasks saving a page are removed when the download ends, tasks returning the page
 		// data to the caller are done as soon as the content script replies
@@ -799,7 +800,8 @@ function isSavingTab(tab) {
 	return Boolean(tasks.find(taskInfo => taskInfo.tab.id == tab.id));
 }
 
-function onInit(tab) {
+function onInit(tab, pageDate) {
+	tasks.filter(taskInfo => taskInfo.tab.id == tab.id && taskInfo.saveDate < pageDate && taskInfo.method != AUTOSAVE_METHOD).forEach(endLeftTask);
 	cancelTab(tab.id, false);
 	endAutoSaveTasks(tab.id);
 }

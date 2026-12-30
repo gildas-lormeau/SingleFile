@@ -201,7 +201,7 @@ function init() {
 	if (previousLocationHref != location.href && !singlefile.pageInfo.processing) {
 		pageAutoSaved = false;
 		previousLocationHref = location.href;
-		browser.runtime.sendMessage({ method: "tabs.init", savedPageDetected: detectSavedPage(document) }).catch(() => { });
+		browser.runtime.sendMessage({ method: "tabs.init", savedPageDetected: detectSavedPage(document), pageDate: singlefile.pageInfo.visitDate.getTime() }).catch(() => { });
 		browser.runtime.sendMessage({ method: "ui.processInit" }).catch(() => { });
 	}
 }
