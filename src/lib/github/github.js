@@ -105,10 +105,11 @@ async function upload(userName, repositoryName, branch, path, content, options) 
 			const responseData = await response.json();
 			if (response.status == 422) {
 				if (filenameConflictAction == CONFLICT_ACTION_OVERWRITE) {
-					const response = await fetchContentData(GET_METHOD);
-					const responseData = await response.json();
-					const sha = responseData.sha;
-					return await createContent({ path, content, message, sha });
+					const response = await fetchContentData(GET_METHOD, undefined, `?ref=${encodeURIComponent(branch)}`);
+					const existingSha = (await response.json()).sha;
+					if (existingSha && existingSha != sha) {
+						return await createContent({ path, content, message, sha: existingSha });
+					}
 				} else if (filenameConflictAction == CONFLICT_ACTION_UNIQUIFY) {
 					const { filenameWithoutExtension, extension, indexFilename } = splitFilename(path);
 					options.indexFilename = indexFilename + 1;
@@ -141,8 +142,8 @@ async function upload(userName, repositoryName, branch, path, content, options) 
 			}
 		}
 
-		function fetchContentData(method, body) {
-			return fetch(`${GITHUB_API_URL}/${REPOS_PATH}/${userName}/${repositoryName}/${CONTENTS_PATH}/${path}`, {
+		function fetchContentData(method, body, search = EMPTY_STRING) {
+			return fetch(`${GITHUB_API_URL}/${REPOS_PATH}/${userName}/${repositoryName}/${CONTENTS_PATH}/${path}${search}`, {
 				method,
 				headers,
 				body,

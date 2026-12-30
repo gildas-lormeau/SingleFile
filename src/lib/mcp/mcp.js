@@ -40,6 +40,7 @@ const BASE64_ENCODING = "base64";
 const BASE64_CHUNK_SIZE = 0x8000;
 const WRITE_FILE_TOOL = "write_file";
 const GET_FILE_INFO_TOOL = "get_file_info";
+const TEXT_CONTENT_TYPE = "text";
 
 export { MCP };
 
@@ -137,7 +138,14 @@ async function writeFile(serverUrl, authToken, path, content, encoding, signal, 
 	if (data.error) {
 		throw new Error(data.error.message);
 	}
+	if (data.result && data.result.isError) {
+		return { error: getResultText(data.result) };
+	}
 	return { success: true };
+}
+
+function getResultText({ content }) {
+	return (content || []).filter(({ type }) => type == TEXT_CONTENT_TYPE).map(({ text }) => text).join("\n");
 }
 
 async function supportsBase64(serverUrl, authToken, signal, getRequestId) {

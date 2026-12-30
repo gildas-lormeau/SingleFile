@@ -40,14 +40,12 @@ const INDEX_FILENAME_REGEXP = /\s\((\d+)\)$/;
 const ABORT_ERROR_NAME = "AbortError";
 const HEAD_METHOD = "HEAD";
 const PUT_METHOD = "PUT";
-const DELETE_METHOD = "DELETE";
 const PROPFIND_METHOD = "PROPFIND";
 const MKCOL_METHOD = "MKCOL";
 const CONTENT_TYPE_HEADER = "Content-Type";
 const HTML_CONTENT_TYPE = "text/html";
 const CREDENTIALS_PARAMETER = "omit";
 const FOUND_STATUS = 200;
-const CREATED_STATUS = 201;
 const NOT_FOUND_STATUS = 404;
 const MIN_ERROR_STATUS = 400;
 
@@ -80,22 +78,13 @@ class WebDAV {
 }
 
 async function upload(filename, content, options) {
-	const { authorization, filenameConflictAction, prompt, signal, preventRetry } = options;
+	const { authorization, filenameConflictAction, prompt, signal } = options;
 	let { url } = options;
 	try {
 		if (filenameConflictAction == CONFLICT_ACTION_OVERWRITE) {
-			let response = await sendRequest(filename, PUT_METHOD, content);
-			if (response.status == CREATED_STATUS) {
-				return response;
-			} else if (response.status >= MIN_ERROR_STATUS) {
-				response = await sendRequest(filename, DELETE_METHOD);
-				if (response.status >= MIN_ERROR_STATUS) {
-					throw new Error(ERROR_PREFIX_MESSAGE + response.status);
-				}
-				return await upload(filename, content, options);
-			}
+			return await putFile();
 		} else {
-			let response = await sendRequest(filename, HEAD_METHOD);
+			const response = await sendRequest(filename, HEAD_METHOD);
 			if (response.status == FOUND_STATUS) {
 				if (filenameConflictAction == CONFLICT_ACTION_UNIQUIFY || (filenameConflictAction == CONFLICT_ACTION_PROMPT && !prompt)) {
 					const { filenameWithoutExtension, extension, indexFilename } = splitFilename(filename);
@@ -108,18 +97,7 @@ async function upload(filename, content, options) {
 					return response;
 				}
 			} else if (response.status == NOT_FOUND_STATUS) {
-				response = await sendRequest(filename, PUT_METHOD, content);
-				if (response.status >= MIN_ERROR_STATUS && !preventRetry) {
-					if (filename.includes(DIRECTORY_SEPARATOR)) {
-						await createDirectories();
-						options.preventRetry = true;
-						return await upload(filename, content, options);
-					} else {
-						throw new Error(ERROR_PREFIX_MESSAGE + response.status);
-					}
-				} else {
-					return response;
-				}
+				return await putFile();
 			} else if (response.status >= MIN_ERROR_STATUS) {
 				throw new Error(ERROR_PREFIX_MESSAGE + response.status);
 			}
@@ -128,6 +106,18 @@ async function upload(filename, content, options) {
 		if (error.name != ABORT_ERROR_NAME) {
 			throw error;
 		}
+	}
+
+	async function putFile() {
+		let response = await sendRequest(filename, PUT_METHOD, content);
+		if (response.status >= MIN_ERROR_STATUS && filename.includes(DIRECTORY_SEPARATOR)) {
+			await createDirectories();
+			response = await sendRequest(filename, PUT_METHOD, content);
+		}
+		if (response.status >= MIN_ERROR_STATUS) {
+			throw new Error(ERROR_PREFIX_MESSAGE + response.status);
+		}
+		return response;
 	}
 
 	function sendRequest(path, method, body) {

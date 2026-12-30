@@ -50,7 +50,7 @@ class S3 {
 		options.signal = this.controller.signal;
 		try {
 			if (filenameConflictAction == CONFLICT_ACTION_OVERWRITE) {
-				return this.api.putObject({ path }, { body: await getUint8Array(blob) });
+				return await this.putFile(path, blob);
 			} else {
 				let response;
 				if (this.headObjectSupported) {
@@ -86,10 +86,9 @@ class S3 {
 						return this.upload(path, blob, options);
 					}
 				} else if (response.status == 404) {
-					blob = new Uint8Array(await blob.arrayBuffer());
-					return this.api.putObject({ path }, { body: await getUint8Array(blob) });
+					return await this.putFile(path, blob);
 				} else {
-					throw new Error(response.statusText || "Error " + response.status);
+					throw getResponseError(response);
 				}
 			}
 		} catch (error) {
@@ -99,11 +98,23 @@ class S3 {
 		}
 	}
 
+	async putFile(path, blob) {
+		const response = await this.api.putObject({ path }, { body: await getUint8Array(blob) });
+		if (!response.ok) {
+			throw getResponseError(response);
+		}
+		return response;
+	}
+
 	abort() {
 		if (this.controller) {
 			this.controller.abort();
 		}
 	}
+}
+
+function getResponseError(response) {
+	return new Error(response.statusText || "Error " + response.status);
 }
 
 async function getUint8Array(blob) {
