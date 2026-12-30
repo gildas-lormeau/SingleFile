@@ -21,7 +21,7 @@
  *   Source.
  */
 
-/* global fetch, Blob, AbortController, TextDecoder, btoa */
+/* global fetch, Blob, AbortController, TextDecoder, TextDecoderStream, btoa */
 
 const EMPTY_STRING = "";
 const CONFLICT_ACTION_SKIP = "skip";
@@ -35,6 +35,10 @@ const INDEX_FILENAME_REGEXP = /\s\((\d+)\)$/;
 const ABORT_ERROR_NAME = "AbortError";
 const CONTENT_TYPE_HEADER = "Content-Type";
 const JSON_CONTENT_TYPE = "application/json";
+const EVENT_STREAM_CONTENT_TYPE = "text/event-stream";
+const EVENT_SEPARATOR_REGEXP = /\r?\n\r?\n/;
+const LINE_SEPARATOR_REGEXP = /\r?\n/;
+const EVENT_DATA_PREFIX_REGEXP = /^data: ?/;
 const MCP_JSONRPC_VERSION = "2.0";
 const BASE64_ENCODING = "base64";
 const BASE64_CHUNK_SIZE = 0x8000;
@@ -163,21 +167,53 @@ function callTool(serverUrl, authToken, name, toolArguments, signal, getRequestI
 async function callMethod(serverUrl, authToken, method, params, signal, getRequestId) {
 	const headers = {
 		[CONTENT_TYPE_HEADER]: JSON_CONTENT_TYPE,
-		"Accept": "application/json, text/event-stream"
+		"Accept": JSON_CONTENT_TYPE + ", " + EVENT_STREAM_CONTENT_TYPE
 	};
 	if (authToken) {
 		headers.Authorization = `Bearer ${authToken}`;
 	}
+	const id = getRequestId();
 	const response = await fetch(serverUrl, {
 		method: "POST",
 		headers,
-		body: JSON.stringify({ jsonrpc: MCP_JSONRPC_VERSION, id: getRequestId(), method, params }),
+		body: JSON.stringify({ jsonrpc: MCP_JSONRPC_VERSION, id, method, params }),
 		signal
 	});
 	if (!response.ok) {
 		throw new Error(`MCP server error: ${response.status} ${response.statusText}`);
 	}
+	if ((response.headers.get(CONTENT_TYPE_HEADER) || EMPTY_STRING).startsWith(EVENT_STREAM_CONTENT_TYPE)) {
+		return readEventStream(response, id);
+	}
 	return response.json();
+}
+
+async function readEventStream(response, id) {
+	const reader = response.body.pipeThrough(new TextDecoderStream()).getReader();
+	let buffer = EMPTY_STRING, done = false;
+	while (!done) {
+		const result = await reader.read();
+		done = result.done;
+		buffer += done ? "\n\n" : result.value;
+		const events = buffer.split(EVENT_SEPARATOR_REGEXP);
+		buffer = events.pop();
+		for (const event of events) {
+			const message = parseEvent(event);
+			if (message && message.id == id && !message.method) {
+				reader.cancel().catch(() => { });
+				return message;
+			}
+		}
+	}
+	throw new Error("MCP server error: no response in the event stream");
+}
+
+function parseEvent(event) {
+	const data = event.split(LINE_SEPARATOR_REGEXP)
+		.filter(line => EVENT_DATA_PREFIX_REGEXP.test(line))
+		.map(line => line.replace(EVENT_DATA_PREFIX_REGEXP, EMPTY_STRING))
+		.join("\n");
+	return data && JSON.parse(data);
 }
 
 function toBase64(bytes) {

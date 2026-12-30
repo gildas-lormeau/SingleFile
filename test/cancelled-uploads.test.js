@@ -24,7 +24,7 @@ const storage = {
 };
 const event = { addListener() { }, removeListener() { } };
 const tabEvents = Object.fromEntries(["onActivated", "onCreated", "onRemoved", "onReplaced", "onUpdated"].map(name => [name, event]));
-let badges, openedTabs, errors, proofs, serve, onProcess, promptedNames;
+let badges, openedTabs, errors, proofs, serve, onProcess, promptedNames, remainingTasks;
 globalThis.browser = {
 	storage: { local: storage, onChanged: event },
 	runtime: { onMessage: event, getURL: path => path, getManifest: () => ({}) },
@@ -100,7 +100,7 @@ const SAVE_METHODS = {
 	}
 };
 
-async function save(saveMethod, destination, { cancelled, exists, whileProcessing = () => { } } = {}) {
+async function save(saveMethod, destination, { cancelled, closed, exists, whileProcessing = () => { } } = {}) {
 	TAB.id++;
 	badges = [];
 	openedTabs = [];
@@ -116,6 +116,9 @@ async function save(saveMethod, destination, { cancelled, exists, whileProcessin
 			await business.cancelTask(taskId);
 			badges.length = 0;
 		}
+		if (closed && !requested) {
+			closeTab(taskId);
+		}
 		requested = true;
 		sent = sent || method == "PUT" || /\/(finish|v3\/files)$/.test(url) && method == "POST" || Boolean(body && body.includes && body.includes("write_file"));
 		if (exists) {
@@ -129,9 +132,19 @@ async function save(saveMethod, destination, { cancelled, exists, whileProcessin
 	};
 	await saveMethod({ taskId, ...OPTIONS, ...destination });
 	await new Promise(resolve => setTimeout(resolve));
+	remainingTasks = (await business.getTasksInfo()).tasks.length;
 	await business.cancelAllTasks();
 	assert.deepEqual(errors, []);
 	return { requested: Boolean(requested), sent: Boolean(sent) };
+}
+
+// the tasks of the tests are auto-saves, which are not concerned by the tabs that are closed
+function closeTab(taskId) {
+	const taskInfo = business.getTaskInfo(taskId);
+	taskInfo.options.autoSave = false;
+	taskInfo.method = "content.save";
+	business.onDownloadStart(TAB.id);
+	business.onTabRemoved(TAB.id);
 }
 
 function assertNotSaved() {
@@ -171,13 +184,20 @@ for (const [methodName, saveMethod] of Object.entries(SAVE_METHODS)) {
 		if (methodName == "compressed save") {
 			test(methodName + ", " + destinationName + ": a page is still sent when its tab is closed while it is processed", async () => {
 				const { requested } = await save(saveMethod, destination, {
-					whileProcessing: async taskId => {
-						(await business.getTaskInfo(taskId)).options.autoSave = false;
-						business.onTabRemoved(TAB.id);
-						assert.deepEqual((await business.getTasksInfo()).tasks, []);
-					}
+					whileProcessing: closeTab
 				});
 				assert.equal(requested, true);
+				assert.equal(proofs.length, 0);
+				assert.equal(remainingTasks, 0);
+			});
+		}
+
+		if (methodName != "auto-save") {
+			test(methodName + ", " + destinationName + ": an upload ends when its tab is closed", async () => {
+				await save(saveMethod, destination, { closed: true });
+				assert.equal(openedTabs.length, 1);
+				assert.equal(proofs.length, methodName == "compressed save" ? 0 : 1);
+				assert.equal(remainingTasks, 0);
 			});
 		}
 

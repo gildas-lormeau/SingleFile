@@ -60,7 +60,7 @@ class RestFormApi {
 			signal: this.controller.signal
 		});
 		if ([200, 201, 202].includes(response.status)) {
-			return response.json();
+			return parseResponse(await response.text());
 		} else {
 			throw new Error(await response.text());
 		}
@@ -70,5 +70,14 @@ class RestFormApi {
 		if (this.controller) {
 			this.controller.abort();
 		}
+	}
+}
+
+function parseResponse(text) {
+	try {
+		return JSON.parse(text);
+		// eslint-disable-next-line no-unused-vars
+	} catch (error) {
+		return {};
 	}
 }

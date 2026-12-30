@@ -21,7 +21,7 @@
  *   Source.
  */
 
-/* global fetch, btoa, AbortController */
+/* global fetch, btoa, AbortController, TextEncoder */
 
 const EMPTY_STRING = "";
 const CONFLICT_ACTION_SKIP = "skip";
@@ -45,7 +45,6 @@ const MKCOL_METHOD = "MKCOL";
 const CONTENT_TYPE_HEADER = "Content-Type";
 const HTML_CONTENT_TYPE = "text/html";
 const CREDENTIALS_PARAMETER = "omit";
-const FOUND_STATUS = 200;
 const NOT_FOUND_STATUS = 404;
 const MIN_ERROR_STATUS = 400;
 
@@ -59,7 +58,7 @@ class WebDAV {
 			url += DIRECTORY_SEPARATOR;
 		}
 		this.url = url;
-		this.authorization = BASIC_PREFIX_AUTHORIZATION + btoa(username + AUTHORIZATION_SEPARATOR + password);
+		this.authorization = BASIC_PREFIX_AUTHORIZATION + btoa(String.fromCharCode(...new TextEncoder().encode(username + AUTHORIZATION_SEPARATOR + password)));
 	}
 
 	upload(filename, content, options) {
@@ -89,7 +88,7 @@ async function upload(filename, content, options) {
 			return await putFile();
 		} else {
 			const response = await sendRequest(filename, HEAD_METHOD);
-			if (response.status == FOUND_STATUS) {
+			if (response.ok) {
 				if (filenameConflictAction == CONFLICT_ACTION_UNIQUIFY || (filenameConflictAction == CONFLICT_ACTION_PROMPT && !prompt)) {
 					const { filenameWithoutExtension, extension, indexFilename } = splitFilename(filename);
 					options.indexFilename = indexFilename + 1;
@@ -102,7 +101,7 @@ async function upload(filename, content, options) {
 				}
 			} else if (response.status == NOT_FOUND_STATUS) {
 				return await putFile();
-			} else if (response.status >= MIN_ERROR_STATUS) {
+			} else {
 				throw new Error(ERROR_PREFIX_MESSAGE + response.status);
 			}
 		}

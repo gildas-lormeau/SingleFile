@@ -808,8 +808,13 @@ function onInit(tab, pageDate) {
 }
 
 function onTabRemoved(tabId) {
-	tasks.filter(taskInfo => taskInfo.tab.id == tabId).forEach(taskInfo => taskInfo.tabRemoved = true);
-	cancelTab(tabId);
+	const savingTask = findSavingTask(tabId);
+	if (savingTask && savingTask.downloading) {
+		savingTask.pageLeft = true;
+		cancelTab(tabId, false);
+	} else {
+		cancelTab(tabId);
+	}
 	endAutoSaveTasks(tabId);
 }
 
@@ -996,9 +1001,7 @@ function getTaskInfo(taskId) {
 function cancel(taskInfo, runNextTasks) {
 	const tabId = taskInfo.tab.id;
 	taskInfo.cancelled = true;
-	if (!taskInfo.tabRemoved) {
-		cancelledTaskIds.add(taskInfo.id);
-	}
+	cancelledTaskIds.add(taskInfo.id);
 	if (tabId) {
 		browser.tabs.sendMessage(tabId, {
 			method: "content.cancelSave",

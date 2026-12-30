@@ -1,4 +1,4 @@
-/* global setTimeout, Blob, Response, URL */
+/* global setTimeout, Buffer, Blob, ReadableStream, TextEncoder, Response, URL */
 
 // A page is saved only when the server accepted the file: an upload which is refused has to be an
 // error, never a silent success, and it must not delete the file that is already on the server.
@@ -11,6 +11,7 @@ import { MCP } from "../src/lib/mcp/mcp.js";
 import { GitHub } from "../src/lib/github/github.js";
 import { Dropbox } from "../src/lib/dropbox/dropbox.js";
 import { GDrive } from "../src/lib/gdrive/gdrive.js";
+import { RestFormApi } from "../src/lib/rest-form-api/index.js";
 
 const MAX_REQUESTS = 20;
 let requests;
@@ -359,4 +360,92 @@ test("Google Drive: a folder that is never found is an error", async () => {
 	serve(({ method }) => method == "POST" ? [404] : [200, { files: [] }]);
 	await assert.rejects(new GDrive("id", "key", []).upload("page.html", getPage(), { filenameConflictAction: "uniquify" }), { message: "path_not_found" });
 	assert.equal(requests.length, 4);
+});
+
+test("Google Drive: a number is added to a name with or without an extension", async () => {
+	for (const [name, expectedName] of [["page", "page (1)"], ["page.html", "page (1).html"]]) {
+		let sentName;
+		globalThis.fetch = async (url, { method, body }) => {
+			if (method == "POST") {
+				sentName = JSON.parse(body).name;
+			}
+			return Response.json({ files: url.includes("%281%29") ? [] : [{ id: "id" }] }, { headers: { Location: "https://upload.test/" } });
+		};
+		await new GDrive("id", "key", []).upload(name, getPage(), { filenameConflictAction: "uniquify" });
+		assert.equal(sentName, expectedName);
+	}
+});
+
+test("WebDAV: the user name and the password are sent in UTF-8", async () => {
+	for (const password of ["password", "p\u00e4ss", "p\u20acss", "\u043f\u0430\u0440\u043e\u043b\u044c"]) {
+		let credentials;
+		globalThis.fetch = async (url, { method, headers }) => {
+			credentials = Buffer.from(headers.Authorization.replace("Basic ", ""), "base64").toString("utf8");
+			return new Response(null, { status: method == "HEAD" ? 404 : 201 });
+		};
+		await new WebDAV("https://dav.test/", "us\u00e9r", password).upload("page.html", getPage(), { filenameConflictAction: "uniquify" });
+		assert.equal(credentials, "us\u00e9r:" + password);
+	}
+});
+
+test("WebDAV: a file is found whatever the successful status", async () => {
+	for (const status of [200, 204]) {
+		serve(({ method, path }) => [method == "PUT" ? 201 : path == "/page.html" ? status : 404]);
+		await uploadToWebDAV("page.html", "uniquify");
+		assert.equal(requests.at(-1), "PUT /page%20(1).html");
+	}
+});
+
+test("REST form API: an accepted file is not an error, whatever the answer", async () => {
+	for (const [body, expectedResponse] of [["", {}], ["OK", {}], ["{\"url\":\"https://rest.test/1\"}", { url: "https://rest.test/1" }]]) {
+		globalThis.fetch = async () => new Response(body, { status: 201 });
+		assert.deepEqual(await new RestFormApi("token", "https://rest.test/", "file", "url").upload("page.html", getPage(), "https://example.com/"), expectedResponse);
+	}
+	globalThis.fetch = async () => new Response("refused", { status: 400 });
+	await assert.rejects(new RestFormApi("token", "https://rest.test/", "file", "url").upload("page.html", getPage(), "https://example.com/"), { message: "refused" });
+});
+
+// MCP: the answer can be an event stream, which holds other messages and is not always closed
+function serveMCPEvents(getEvents, { chunkSize = 7, closed = false } = {}) {
+	let cancelledStreams = 0;
+	globalThis.fetch = async (url, { body }) => {
+		const { id, params } = JSON.parse(body);
+		const bytes = new TextEncoder().encode(getEvents(id, params.name == "write_file"));
+		return new Response(new ReadableStream({
+			start(controller) {
+				for (let offset = 0; offset < bytes.length; offset += chunkSize) {
+					controller.enqueue(bytes.slice(offset, offset + chunkSize));
+				}
+				if (closed) {
+					controller.close();
+				}
+			},
+			cancel() {
+				cancelledStreams++;
+			}
+		}), { headers: { "Content-Type": "text/event-stream; charset=utf-8" } });
+	};
+	return () => cancelledStreams;
+}
+
+for (const lineEnd of ["\n", "\r\n"]) {
+	test("MCP: the answer is read in an event stream: " + JSON.stringify(lineEnd), async () => {
+		const getEvents = (id, isWrite) => [
+			": comment", "",
+			"event: message", "data: {\"jsonrpc\":\"2.0\",\"method\":\"notifications/message\",\"params\":{}}", "",
+			"event: message", "data: {\"jsonrpc\":\"2.0\",", "data: \"id\":" + id + ",\"result\":{\"isError\":" + !isWrite + ",\"content\":[]}}", "", ""
+		].join(lineEnd);
+		const getCancelledStreams = serveMCPEvents(getEvents);
+		assert.deepEqual(await uploadToMCP(), { url: "page.html" });
+		assert.equal(getCancelledStreams(), 2);
+		serveMCPEvents(getEvents, { closed: true, chunkSize: 1000 });
+		assert.deepEqual(await uploadToMCP(), { url: "page.html" });
+	});
+}
+
+test("MCP: an error in an event stream is an error", async () => {
+	serveMCPEvents(id => "data: " + JSON.stringify({ id, result: { isError: true, content: [{ type: "text", text: "Acc\u00e8s refus\u00e9" }] } }) + "\n\n", { chunkSize: 1 });
+	await assert.rejects(uploadToMCP(), { message: "Acc\u00e8s refus\u00e9" });
+	serveMCPEvents(() => ": nothing\n\n", { closed: true });
+	await assert.rejects(uploadToMCP(), { message: "MCP server error: no response in the event stream" });
 });

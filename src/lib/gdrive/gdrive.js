@@ -214,9 +214,9 @@ class MediaUploader {
 				const dotIndex = this.metadata.name.lastIndexOf(".");
 				if (dotIndex > -1) {
 					nameWithoutExtension = this.metadata.name.substring(0, dotIndex);
-					extension = this.metadata.name.substring(dotIndex + 1);
+					extension = this.metadata.name.substring(dotIndex);
 				}
-				const name = nameWithoutExtension + " (" + indexFilename + ")." + extension;
+				const name = nameWithoutExtension + " (" + indexFilename + ")" + extension;
 				const httpResponse = getResponse(await fetch(getSearchURL(name, this.metadata.parents[0]), {
 					headers: {
 						"Authorization": "Bearer " + this.token,
