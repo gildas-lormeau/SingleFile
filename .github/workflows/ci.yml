@@ -72,7 +72,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        shard: [1, 2, 3]
+        shard: [1, 2, 3, 4]
     steps:
       -
         name: Checkout sources
@@ -100,4 +100,4 @@ jobs:
       -
         name: Run the functional suite
         working-directory: single-file-tests
-        run: node extension/run.mjs --browser=firefox --shard=${{ matrix.shard }}/3
+        run: node extension/run.mjs --browser=firefox --shard=${{ matrix.shard }}/4
