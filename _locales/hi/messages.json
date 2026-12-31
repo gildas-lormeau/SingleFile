@@ -1,0 +1,1210 @@
+{
+	"extensionDescription": {
+		"message": "पूरे वेब पेज को एक ही HTML फ़ाइल में सेव करें",
+		"description": "Description of the extension."
+	},
+	"commandSaveSelectedTabs": {
+		"message": "चुने हुए टैब या उनमें चुना गया कंटेंट सेव करें",
+		"description": "Command (Ctrl+Shift+Y): 'Save the selected tabs or their selected contents'"
+	},
+	"commandSaveAllTabs": {
+		"message": "सभी टैब सेव करें",
+		"description": "Command (Ctrl+Shift+U): 'Save all tabs'"
+	},
+	"commandSaveEntireTabs": {
+		"message": "चुने हुए टैब सेव करें (पूरे पेज)",
+		"description": "Command (no default shortcut): 'Save the selected tabs (entire pages)'"
+	},
+	"commandCustomShortcut": {
+		"message": "कस्टम शॉर्टकट",
+		"description": "Command label: 'Custom shortcut'"
+	},
+	"commandCustomShortcut0": {
+		"message": "कस्टम शॉर्टकट #1",
+		"description": "Command label: 'Custom shortcut #1'"
+	},
+	"commandCustomShortcut1": {
+		"message": "कस्टम शॉर्टकट #2",
+		"description": "Command label: 'Custom shortcut #2'"
+	},
+	"commandCustomShortcut2": {
+		"message": "कस्टम शॉर्टकट #3",
+		"description": "Command label: 'Custom shortcut #3'"
+	},
+	"commandCustomShortcut3": {
+		"message": "कस्टम शॉर्टकट #4",
+		"description": "Command label: 'Custom shortcut #4'"
+	},
+	"commandCustomShortcut4": {
+		"message": "कस्टम शॉर्टकट #5",
+		"description": "Command label: 'Custom shortcut #5'"
+	},
+	"commandCustomShortcut5": {
+		"message": "कस्टम शॉर्टकट #6",
+		"description": "Command label: 'Custom shortcut #6'"
+	},
+	"commandCustomShortcut6": {
+		"message": "कस्टम शॉर्टकट #7",
+		"description": "Command label: 'Custom shortcut #7'"
+	},
+	"commandCustomShortcut7": {
+		"message": "कस्टम शॉर्टकट #8",
+		"description": "Command label: 'Custom shortcut #8'"
+	},
+	"commandCustomShortcut8": {
+		"message": "कस्टम शॉर्टकट #9",
+		"description": "Command label: 'Custom shortcut #9'"
+	},
+	"commandCustomShortcut9": {
+		"message": "कस्टम शॉर्टकट #10",
+		"description": "Command label: 'Custom shortcut #10'"
+	},
+	"menuSavePage": {
+		"message": "SingleFile से पेज सेव करें",
+		"description": "Menu entry: 'Save page with SingleFile'"
+	},
+	"menuSaveSelectedLinks": {
+		"message": "चुने हुए लिंक सेव करें",
+		"description": "Menu entry: 'Save selected links'"
+	},
+	"menuEditPage": {
+		"message": "पेज पर एनोटेशन करें...",
+		"description": "Menu entry: 'Annotate the page...'"
+	},
+	"menuEditAndSavePage": {
+		"message": "एनोटेशन करके पेज सेव करें...",
+		"description": "Menu entry: 'Annotate and save the page...'"
+	},
+	"menuSaveWithProfile": {
+		"message": "प्रोफ़ाइल के साथ पेज सेव करें",
+		"description": "Menu entry: 'Save with profile'"
+	},
+	"menuViewPendingSaves": {
+		"message": "पेंडिंग सेव देखें...",
+		"description": "Menu entry: 'View pending saves...'"
+	},
+	"menuSelectProfile": {
+		"message": "डिफ़ॉल्ट प्रोफ़ाइल चुनें",
+		"description": "Menu entry: 'Select the default profile'"
+	},
+	"menuUpdateRule": {
+		"message": "मौजूदा नियम की प्रोफ़ाइल चुनें",
+		"description": "Menu entry: 'Select the profile of the current rule'"
+	},
+	"menuCreateDomainRule": {
+		"message": "मौजूदा डोमेन की प्रोफ़ाइल चुनें",
+		"description": "Menu entry: 'Select the profile of the current domain'"
+	},
+	"menuSaveSelection": {
+		"message": "चुना हुआ हिस्सा सेव करें",
+		"description": "Menu entry: 'Save selection'"
+	},
+	"menuEditAndSaveSelection": {
+		"message": "एनोटेशन करके चुना हुआ हिस्सा सेव करें...",
+		"description": "Menu entry: 'Annotate and save the selection...'"
+	},
+	"menuSaveFrame": {
+		"message": "फ़्रेम सेव करें",
+		"description": "Menu entry: 'Save frame'"
+	},
+	"menuSaveTabs": {
+		"message": "टैब सेव करें",
+		"description": "Menu entry (SingleFile button only): 'Save tabs'"
+	},
+	"menuSaveSelectedTabs": {
+		"message": "चुने हुए टैब सेव करें",
+		"description": "Menu entry: 'Save selected tabs'"
+	},
+	"menuSaveUnpinnedTabs": {
+		"message": "बिना पिन वाले टैब सेव करें",
+		"description": "Menu entry: 'Save unpinned tabs'"
+	},
+	"menuSaveAllTabs": {
+		"message": "सभी टैब सेव करें",
+		"description": "Menu entry: 'Save all tabs'"
+	},
+	"menuSaveTabGroup": {
+		"message": "टैब ग्रुप सेव करें",
+		"description": "Menu entry: 'Save tab group'"
+	},
+	"menuSaveSelectedTabsInArchive": {
+		"message": "चुने हुए टैब एक आर्काइव में सेव करें",
+		"description": "Menu entry: 'Save selected tabs in one archive'"
+	},
+	"menuSaveUnpinnedTabsInArchive": {
+		"message": "बिना पिन वाले टैब एक आर्काइव में सेव करें",
+		"description": "Menu entry: 'Save unpinned tabs in one archive'"
+	},
+	"menuSaveAllTabsInArchive": {
+		"message": "सभी टैब एक आर्काइव में सेव करें",
+		"description": "Menu entry: 'Save all tabs in one archive'"
+	},
+	"menuSaveTabGroupInArchive": {
+		"message": "टैब ग्रुप एक आर्काइव में सेव करें",
+		"description": "Menu entry: 'Save tab group in one archive'"
+	},
+	"menuAddTabToArchive": {
+		"message": "टैब को चालू आर्काइव में जोड़ें",
+		"description": "Menu entry: 'Add the tab to the archive in progress'"
+	},
+	"menuAddSelectedTabsToArchive": {
+		"message": "चुने हुए टैब को चालू आर्काइव में जोड़ें",
+		"description": "Menu entry: 'Add the selected tabs to the archive in progress'"
+	},
+	"menuAddTabGroupToArchive": {
+		"message": "टैब ग्रुप को चालू आर्काइव में जोड़ें",
+		"description": "Menu entry: 'Add the tab group to the archive in progress'"
+	},
+	"menuViewArchive": {
+		"message": "चालू आर्काइव देखें...",
+		"description": "Menu entry: 'View the archive in progress...'"
+	},
+	"menuViewProofs": {
+		"message": "अस्तित्व के प्रमाण देखें...",
+		"description": "Menu entry: 'View the proofs of existence...'"
+	},
+	"menuBatchSaveUrls": {
+		"message": "URL एक साथ सेव करें...",
+		"description": "Menu entry: 'Batch save URLs...'"
+	},
+	"menuAutoSave": {
+		"message": "ऑटो-सेव",
+		"description": "Menu entry: 'Auto-save'"
+	},
+	"menuAutoSaveDisabled": {
+		"message": "बंद",
+		"description": "Menu entry: 'Auto-save' > Disabled'"
+	},
+	"menuAutoSaveTab": {
+		"message": "इस टैब को ऑटो-सेव करें",
+		"description": "Menu entry: 'Auto-save' > Auto-save this tab'"
+	},
+	"menuAutoSaveUnpinnedTabs": {
+		"message": "बिना पिन वाले टैब ऑटो-सेव करें",
+		"description": "Menu entry: 'Auto-save' > Auto-save unpinned tabs'"
+	},
+	"menuAutoSaveAllTabs": {
+		"message": "सभी टैब ऑटो-सेव करें",
+		"description": "Menu entry: 'Auto-save' > Auto-save all tabs'"
+	},
+	"buttonDefaultTooltip": {
+		"message": "SingleFile से पेज सेव करें",
+		"description": "Button title: 'Save page with SingleFile'"
+	},
+	"buttonBlockedTooltip": {
+		"message": "इस पेज को SingleFile से सेव नहीं किया जा सकता",
+		"description": "Button title: 'This page cannot be saved with SingleFile'"
+	},
+	"buttonInitializingTooltip": {
+		"message": "SingleFile शुरू हो रहा है",
+		"description": "Button title during initialization: 'Initializing SingleFile (x/2)'"
+	},
+	"buttonSaveProgressTooltip": {
+		"message": "सेव की प्रगति: ",
+		"description": "Button title during save: 'Save progress: xx%'"
+	},
+	"buttonUploadProgressTooltip": {
+		"message": "अपलोड की प्रगति: ",
+		"description": "Button title during save: 'Upload progress: xx%'"
+	},
+	"buttonAutoSaveActiveTooltip": {
+		"message": "ऑटो-सेव चालू है",
+		"description": "Button title: 'Auto-save active'"
+	},
+	"optionsTitle": {
+		"message": "ऑप्शन",
+		"description": "Options page title"
+	},
+	"optionsNewWindowLink": {
+		"message": "ऑप्शन नए टैब में खोलें",
+		"description": "Accessible label of the icon opening the options in a new tab"
+	},
+	"optionsEditorLink": {
+		"message": "ऑप्शन एडिटर खोलें",
+		"description": "Accessible label of the icon opening the options editor"
+	},
+	"optionsUserInterfaceSubTitle": {
+		"message": "यूज़र इंटरफ़ेस",
+		"description": "Options sub-title: 'User interface'"
+	},
+	"optionAddMenuEntry": {
+		"message": "वेबपेज के कॉन्टेक्स्ट मेन्यू में एंट्री जोड़ें",
+		"description": "Options page label: 'add entry in the context menu of the webpage'"
+	},
+	"optionDisplayShadow": {
+		"message": "प्रोसेसिंग के दौरान पेज पर शैडो दिखाएँ",
+		"description": "Options page label: 'overlay a shadow on the page during processing'"
+	},
+	"optionDisplayInfobar": {
+		"message": "सेव किया हुआ पेज देखते समय इन्फ़ोबार दिखाएँ",
+		"description": "Options page label: 'display an infobar when viewing a saved page'"
+	},
+	"optionBlockMixedContent": {
+		"message": "मिक्स्ड कंटेंट ब्लॉक करें",
+		"description": "Options page label: 'block mixed content'"
+	},
+	"optionSaveOriginalURLs": {
+		"message": "एम्बेड किए गए रिसोर्स के मूल URL सेव करें",
+		"description": "Options page label: 'save original URLs of embedded resources'"
+	},
+	"optionIncludeInfobar": {
+		"message": "सेव किए गए पेज में इन्फ़ोबार शामिल करें",
+		"description": "Options page label: 'include the infobar in the saved page'"
+	},
+	"optionOpenInfobar": {
+		"message": "इन्फ़ोबार खुला रखें",
+		"description": "Options page label: 'keep infobar open'"
+	},
+	"optionAnimateInfobar": {
+		"message": "इन्फ़ोबार को एनिमेट करें",
+		"description": "Options page label: 'animate the infobar'"
+	},
+	"optionAutoClose": {
+		"message": "पेज सेव होने के बाद टैब अपने आप बंद करें",
+		"description": "Options page label: 'auto-close the tab after the page is saved'"
+	},
+	"optionButtonSaveSelection": {
+		"message": "SingleFile बटन पर क्लिक करने पर, अगर कुछ चुना गया है तो सिर्फ़ वही सेव करें",
+		"description": "Options page label: 'save the selection, if there is one, when clicking on the SingleFile button'"
+	},
+	"optionCustomShortcut": {
+		"message": "कीबोर्ड शॉर्टकट कमांड",
+		"description": "Options page label: 'keyboard shortcut command'"
+	},
+	"optionCustomShortcutDefault": {
+		"message": "डिफ़ॉल्ट शॉर्टकट",
+		"description": "Options page label: 'default shortcut'"
+	},
+	"optionsFileNameSubTitle": {
+		"message": "फ़ाइल का नाम",
+		"description": "Options sub-title: 'File name'"
+	},
+	"optionFilenameTemplate": {
+		"message": "टेम्पलेट",
+		"description": "Options page label: 'template'"
+	},
+	"optionFilenameMaxLength": {
+		"message": "अधिकतम लंबाई",
+		"description": "Options page label: 'max length'"
+	},
+	"optionFilenameMaxLengthBytesUnit": {
+		"message": "बाइट",
+		"description": "Options page label: 'bytes'"
+	},
+	"optionFilenameMaxLengthCharsUnit": {
+		"message": "अक्षर",
+		"description": "Options page label: 'characters'"
+	},
+	"optionFilenameReplacementCharacter": {
+		"message": "बदलने वाला अक्षर",
+		"description": "Options page label: 'replacement character'"
+	},
+	"optionFilenameReplacements": {
+		"message": "फ़ाइल नाम में बदले जाने वाले अक्षर",
+		"description": "Options page label: 'characters replaced in file names'"
+	},
+	"optionsFilenameReplacedCharacters": {
+		"message": "अक्षर",
+		"description": "Options page column label in the replaced characters table: 'Character(s)'"
+	},
+	"optionsFilenameReplacementCharacters": {
+		"message": "इससे बदलें",
+		"description": "Options page column label in the replaced characters table: 'Replaced with'"
+	},
+	"optionsFilenameReplacementsResetButton": {
+		"message": "डिफ़ॉल्ट अक्षर बहाल करें",
+		"description": "Button label 'Restore default characters' in the options page"
+	},
+	"optionsFilenameReplacementsPreviewResult": {
+		"message": "नतीजा",
+		"description": "Options page column label in the preview table: 'Result'"
+	},
+	"optionsFilenameReplacementsPreviewPlaceholder": {
+		"message": "फ़ाइल का नाम लिखें",
+		"description": "Placeholder in the preview table: 'Type a file name'"
+	},
+	"optionReplaceEmojisInFilename": {
+		"message": "इमोजी को टेक्स्ट से बदलें",
+		"description": "Options page label: 'replace emojis with text'"
+	},
+	"optionConfirmFilename": {
+		"message": "फ़ाइल का नाम पक्का करने के लिए \"इस नाम से सेव करें\" डायलॉग खोलें",
+		"description": "Options page label: 'open the \"Save as\" dialog to confirm the file name'"
+	},
+	"optionFilenameConflictAction": {
+		"message": "फ़ाइल नाम टकराने पर क्या करें",
+		"description": "Options page label: 'filename conflict resolution'"
+	},
+	"optionFilenameConflictActionUniquify": {
+		"message": "अलग नाम बनाएँ",
+		"description": "Value for 'filename conflict resolution' option: 'create a unique name'"
+	},
+	"optionFilenameConflictActionOverwrite": {
+		"message": "मौजूदा फ़ाइल को ओवरराइट करें",
+		"description": "Value for 'filename conflict resolution' option: 'overwrite the existing file'"
+	},
+	"optionFilenameConflictActionPrompt": {
+		"message": "नाम पूछें",
+		"description": "Value for 'name conflict resolution' option: 'prompt for a name'"
+	},
+	"optionFilenameConflictActionSkip": {
+		"message": "डुप्लिकेट फ़ाइलें छोड़ दें",
+		"description": "Value for 'filename conflict resolution' option: 'skip duplicate files'"
+	},
+	"optionsHTMLContentSubTitle": {
+		"message": "HTML कंटेंट",
+		"description": "Options sub-title: 'HTML content'"
+	},
+	"optionCompressHTML": {
+		"message": "HTML कंटेंट कंप्रेस करें",
+		"description": "Options page label: 'compress HTML content'"
+	},
+	"optionRemoveFrames": {
+		"message": "फ़्रेम हटाएँ",
+		"description": "Options page label: 'remove frames'"
+	},
+	"optionRemoveHiddenElements": {
+		"message": "छिपे हुए एलिमेंट हटाएँ",
+		"description": "Options page label: 'remove hidden elements'"
+	},
+	"optionRemovedElementsSelector": {
+		"message": "खास एलिमेंट हटाएँ",
+		"description": "Options page label: 'remove specific elements'"
+	},
+	"optionsFileFormatSubTitle": {
+		"message": "फ़ाइल फ़ॉर्मैट",
+		"description": "Options sub-title: 'File format'"
+	},
+	"optionFileFormat": {
+		"message": "फ़ॉर्मैट",
+		"description": "Options page label: 'format'"
+	},
+	"optionFileFormatSelectSelfExtractingUniversal": {
+		"message": "सेल्फ़-एक्सट्रैक्टिंग ZIP (यूनिवर्सल)",
+		"description": "Options page label: 'self-extracting ZIP (universal)'"
+	},
+	"optionFileFormatSelectSelfExtracting": {
+		"message": "सेल्फ़-एक्सट्रैक्टिंग ZIP",
+		"description": "Options page label: 'self-extracting ZIP'"
+	},
+	"optionPassword": {
+		"message": "पासवर्ड",
+		"description": "Options page label: 'password'"
+	},
+	"optionCreateRootDirectory": {
+		"message": "रूट फ़ोल्डर बनाएँ",
+		"description": "Options page label: 'create a root directory'"
+	},
+	"optionDisableCompression": {
+		"message": "कंप्रेशन बंद करें",
+		"description": "Options page label: 'disable compression'"
+	},
+	"optionInsertTextBody": {
+		"message": "टेक्स्ट को खोजने लायक बनाएँ",
+		"description": "Options page label: 'make text searchable'"
+	},
+	"optionInsertEmbeddedImage": {
+		"message": "इमेज एम्बेड करें",
+		"description": "Options page label: 'embed image'"
+	},
+	"optionInsertEmbeddedScreenshotImage": {
+		"message": "पेज का स्क्रीनशॉट",
+		"description": "Options page label: 'page screenshot'"
+	},
+	"optionInsertEmbeddedCustomImage": {
+		"message": "कस्टम इमेज",
+		"description": "Options page label: 'custom image'"
+	},
+	"optionsInfobarSubTitle": {
+		"message": "इन्फ़ोबार",
+		"description": "Options sub-title: 'Infobar'"
+	},
+	"optionsImagesSubTitle": {
+		"message": "इमेज",
+		"description": "Options sub-title: 'Images'"
+	},
+	"optionsDeferredContentSubTitle": {
+		"message": "डिफ़र्ड कंटेंट",
+		"description": "Options sub-title: 'Deferred content'"
+	},
+	"optionGroupDuplicateImages": {
+		"message": "एक जैसी इमेज को एक साथ ग्रुप करें",
+		"description": "Options page label: 'group duplicate images together'"
+	},
+	"optionImageReductionFactor": {
+		"message": "इमेज घटाने का अनुपात",
+		"description": "Options page label: 'image reduction factor'"
+	},
+	"optionImageQuality": {
+		"message": "छोटी की गई इमेज की क्वालिटी",
+		"description": "Options page label: 'quality of resized images'"
+	},
+	"optionLoadDeferredContent": {
+		"message": "स्क्रोल करने पर लोड होने वाला कंटेंट भी सेव करें",
+		"description": "Options page label: 'save content loaded while scrolling'"
+	},
+	"optionLoadDeferredContentMaxIdleTime": {
+		"message": "अधिकतम निष्क्रिय समय (ms)",
+		"description": "Options page label: 'maximum idle time (ms)'"
+	},
+	"optionLoadDeferredContentKeepZoomLevel": {
+		"message": "कैप्चर के दौरान पेज ज़ूम आउट करें",
+		"description": "Options page label: 'zoom out the page during the capture'"
+	},
+	"optionLoadDeferredContentDispatchScrollEvent": {
+		"message": "स्क्रोलिंग सिम्युलेट करें",
+		"description": "Options page label: 'simulate scrolling'"
+	},
+	"optionsFontsSubTitle": {
+		"message": "फ़ॉन्ट",
+		"description": "Options sub-title: 'Fonts'"
+	},
+	"optionRemoveUnusedFonts": {
+		"message": "इस्तेमाल न होने वाले फ़ॉन्ट हटाएँ",
+		"description": "Options page label: 'remove unused fonts'"
+	},
+	"optionRemoveUnusedGlyphs": {
+		"message": "इस्तेमाल न होने वाले ग्लिफ़ हटाएँ",
+		"description": "Options page label: 'remove unused glyphs'"
+	},
+	"optionRemoveAlternativeFonts": {
+		"message": "वैकल्पिक फ़ॉन्ट हटाएँ",
+		"description": "Options page label: 'remove alternative fonts'"
+	},
+	"optionsStylesheetsSubTitle": {
+		"message": "स्टाइलशीट",
+		"description": "Options sub-title: 'Stylesheets'"
+	},
+	"optionGroupDuplicateStylesheets": {
+		"message": "एक जैसी स्टाइलशीट को एक साथ ग्रुप करें",
+		"description": "Options page label: 'group duplicate stylesheets together'"
+	},
+	"optionCustomStylesheet": {
+		"message": "पेज सेव करने से पहले कस्टम स्टाइलशीट लागू करें",
+		"description": "Options page label: 'apply a custom stylesheet before saving the page'"
+	},
+	"optionRemoveUnusedStyles": {
+		"message": "इस्तेमाल न होने वाली स्टाइल हटाएँ",
+		"description": "Options page label: 'remove unused styles'"
+	},
+	"optionApplyPrintStylesheets": {
+		"message": "प्रिंट स्टाइलशीट लागू करें (पेज वैसा सेव होगा जैसा प्रिंट में दिखता)",
+		"description": "Options page label: 'apply the print stylesheets (save the page as it would be printed)'"
+	},
+	"optionsNetworkSubTitle": {
+		"message": "नेटवर्क",
+		"description": "Options sub-title: 'Network'"
+	},
+	"optionsBlockedResources": {
+		"message": "ब्लॉक किए गए रिसोर्स",
+		"description": "Options page label: 'blocked resources'"
+	},
+	"optionResourceScript": {
+		"message": "स्क्रिप्ट",
+		"description": "Options page label: 'scripts'"
+	},
+	"optionResourceVideo": {
+		"message": "वीडियो",
+		"description": "Options page label: 'videos'"
+	},
+	"optionResourceAudio": {
+		"message": "ऑडियो",
+		"description": "Options page label: 'audios'"
+	},
+	"optionResourceDocument": {
+		"message": "दस्तावेज़",
+		"description": "Options page label: 'documents'"
+	},
+	"optionResourceFont": {
+		"message": "फ़ॉन्ट",
+		"description": "Options page label: 'fonts'"
+	},
+	"optionResourceStylesheet": {
+		"message": "स्टाइलशीट",
+		"description": "Options page label: 'stylesheets'"
+	},
+	"optionResourceImage": {
+		"message": "इमेज",
+		"description": "Options page label: 'images'"
+	},
+	"optionsDestinationSubTitle": {
+		"message": "सेव करने की जगह",
+		"description": "Options sub-title: 'Destination'"
+	},
+	"optionsBookmarkSubTitle": {
+		"message": "बुकमार्क",
+		"description": "Options sub-title: 'Bookmarks'"
+	},
+	"optionsAutoSaveSubTitle": {
+		"message": "ऑटो-सेव",
+		"description": "Options sub-title: 'Auto-save'"
+	},
+	"optionsAutoSettingsSubTitle": {
+		"message": "ऑटो-सेटिंग्स के नियम",
+		"description": "Options sub-title: the table of rules that pick a profile automatically from the URL of the page being saved"
+	},
+	"optionsGlobalSettingsSubTitle": {
+		"message": "सभी प्रोफ़ाइल में साझा सेटिंग्स",
+		"description": "Options title displayed above the sections that do not depend on the selected profile"
+	},
+	"optionsAutoSaveTabsSubTitle": {
+		"message": "ऑटो-सेव होने वाले टैब",
+		"description": "Options sub-title: the tab groups and the containers whose tabs are auto-saved"
+	},
+	"optionAutoSaveTabGroups": {
+		"message": "टैब ग्रुप",
+		"description": "Options page label: title of the list of tab groups whose tabs are auto-saved"
+	},
+	"optionAutoSaveContainers": {
+		"message": "कंटेनर",
+		"description": "Options page label: title of the list of containers (Firefox) whose tabs are auto-saved"
+	},
+	"optionAutoSaveNoContainer": {
+		"message": "बिना कंटेनर वाले टैब",
+		"description": "Options page option: auto-save the tabs that are not in a container (Firefox)"
+	},
+	"optionsDeleteDisplayedRulesConfirm": {
+		"message": "दिख रहे सभी नियम हटाने की पुष्टि करें",
+		"description": "Popup text 'Confirm the deletion of all displayed rules'"
+	},
+	"optionsDeleteRulesTooltip": {
+		"message": "दिख रहे सभी नियम हटाएँ",
+		"description": "Popup text 'Delete all displayed rules'"
+	},
+	"optionsAutoSettingsUrl": {
+		"message": "URL",
+		"description": "Column header in the Auto-settings rules table: the complete or partial URL a rule matches against the page being saved"
+	},
+	"optionsAutoSettingsUrlPlaceholder": {
+		"message": "पूरा या अधूरा URL लिखें (जैसे example.com)",
+		"description": "Placeholder of the URL field in the Auto-settings rules table"
+	},
+	"optionsAutoSettingsProfile": {
+		"message": "प्रोफ़ाइल",
+		"description": "Column header in the Auto-settings rules table, naming the profile of settings used when a page matching the rule is saved manually. It is a noun, the name of a profile, not an instruction to save"
+	},
+	"optionsAutoSettingsAutoSaveProfile": {
+		"message": "ऑटो-सेव प्रोफ़ाइल",
+		"description": "Column header in the Auto-settings rules table, naming the profile of settings used when a page matching the rule is saved automatically. It is a noun phrase, 'the profile used for auto-saving', never 'automatically save the profile'"
+	},
+	"optionsAutoSettingsShowAllProfiles": {
+		"message": "सभी प्रोफ़ाइल दिखाएँ",
+		"description": "Checkbox label under the Auto-settings rules table: list the rules of every profile instead of only those of the profile selected above"
+	},
+	"optionsUpdateRuleTooltip": {
+		"message": "नियम अपडेट करें",
+		"description": "Popup text 'Update the rule' in the options page"
+	},
+	"optionsDeleteRuleTooltip": {
+		"message": "नियम हटाएँ",
+		"description": "Popup text 'Delete the rule' in the options page"
+	},
+	"optionsAddRuleTooltip": {
+		"message": "नियम जोड़ें",
+		"description": "Popup text 'Add the rule' in the options page"
+	},
+	"optionsValidateChangesTooltip": {
+		"message": "बदलाव लागू करें",
+		"description": "Popup text 'Validate changes' in the options page"
+	},
+	"optionsCancelChangesTooltip": {
+		"message": "बदलाव रद्द करें",
+		"description": "Popup text 'Cancel changes' in the options page"
+	},
+	"optionsDeleteRuleConfirm": {
+		"message": "चुना हुआ नियम हटाने की पुष्टि करें",
+		"description": "Popup text 'Confirm the deletion of the selected rule' in the options page"
+	},
+	"optionAutoSaveLoadOrUnload": {
+		"message": "पेज लोड होने के बाद या पेज बंद होने पर ऑटो-सेव करें",
+		"description": "auto-save after page load or on page unload"
+	},
+	"optionAutoSaveLoad": {
+		"message": "पेज लोड होने के बाद ऑटो-सेव करें",
+		"description": "Options page label: 'auto-save after page load'"
+	},
+	"optionAutoSaveUnload": {
+		"message": "पेज बंद होने पर ऑटो-सेव करें",
+		"description": "Options page label: 'auto-save on page unload'"
+	},
+	"optionAutoSaveDiscard": {
+		"message": "टैब डिस्कार्ड होने पर ऑटो-सेव करें",
+		"description": "Options page label: 'auto-save on tab discard'"
+	},
+	"optionAutoSaveRemove": {
+		"message": "टैब बंद होने पर ऑटो-सेव करें",
+		"description": "Options page label: 'auto-save on tab removal'"
+	},
+	"optionAutoSaveDelay": {
+		"message": "पेज लोड होने के बाद ऑटो-सेव से पहले का इंतज़ार (सेकंड)",
+		"description": "Options page label: 'auto-save waiting delay after page load (s)'"
+	},
+	"optionAutoSaveRepeat": {
+		"message": "समय-समय पर ऑटो-सेव करें",
+		"description": "Options page label: 'auto-save periodically'"
+	},
+	"optionAutoSaveRepeatDelay": {
+		"message": "अंतराल (सेकंड)",
+		"description": "Options page label: 'period (s)'"
+	},
+	"optionsEditorSubTitle": {
+		"message": "एनोटेशन एडिटर",
+		"description": "Options sub-title: 'Annotation editor'"
+	},
+	"optionOpenEditor": {
+		"message": "सेव करने से पहले पेज पर एनोटेशन करें",
+		"description": "Options page label: 'annotate the page before saving'"
+	},
+	"optionOpenSavedPage": {
+		"message": "सेव किए गए पेज नए टैब में खोलें",
+		"description": "Options page label: 'open saved pages in a new tab'"
+	},
+	"optionDefaultEditorMode": {
+		"message": "डिफ़ॉल्ट मोड",
+		"description": "Options page label: 'default mode'"
+	},
+	"optionDefaultEditorModeNormal": {
+		"message": "सामान्य",
+		"description": "Options page label: 'default mode > normal'"
+	},
+	"optionDefaultEditorModeEdit": {
+		"message": "पेज एडिट करें",
+		"description": "Options page label: 'default mode > edit the page'"
+	},
+	"optionDefaultEditorModeFormat": {
+		"message": "पेज फ़ॉर्मैट करें",
+		"description": "Options page label: 'default mode > format the page'"
+	},
+	"optionDefaultEditorModeCut": {
+		"message": "एलिमेंट हटाएँ",
+		"description": "Options page label: 'default mode > remove elements'"
+	},
+	"optionDefaultEditorModeCutExternal": {
+		"message": "बाहरी एलिमेंट हटाएँ",
+		"description": "Options page label: 'default mode > remove external elements'"
+	},
+	"optionWarnUnsavedPage": {
+		"message": "बिना सेव किए बदलावों के साथ पेज छोड़ने पर चेतावनी दें",
+		"description": "Title of the button 'warn if leaving page with unsaved changes'"
+	},
+	"optionDisplayInfobarInEditor": {
+		"message": "इन्फ़ोबार दिखाएँ",
+		"description": "Title of the button 'display the infobar'"
+	},
+	"optionsMiscSubTitle": {
+		"message": "अन्य",
+		"description": "Options sub-title: 'Misc.'"
+	},
+	"optionsExternalCaptureApproveButton": {
+		"message": "अनुमति दें",
+		"description": "Options button: 'Allow'"
+	},
+	"optionsExternalCaptureDenyButton": {
+		"message": "मना करें",
+		"description": "Options button: 'Deny'"
+	},
+	"optionBackgroundSave": {
+		"message": "पेज बैकग्राउंड में सेव करें",
+		"description": "Options page label: 'save pages in background'"
+	},
+	"optionDisplayStats": {
+		"message": "प्रोसेसिंग के बाद कंसोल में आँकड़े दिखाएँ",
+		"description": "Options page label: 'display stats in the console after processing'"
+	},
+	"optionSetMaxResourceSize": {
+		"message": "अधिकतम साइज़ तय करें",
+		"description": "Options page label: 'set maximum size'"
+	},
+	"optionMaxResourceSize": {
+		"message": "अधिकतम साइज़ (MB)",
+		"description": "Options page label: 'maximum size (MB)'"
+	},
+	"optionSetMaxResourceDelay": {
+		"message": "अधिकतम डाउनलोड समय तय करें",
+		"description": "Options page label: 'set maximum download time'"
+	},
+	"optionMaxResourceDelay": {
+		"message": "अधिकतम डाउनलोड समय (सेकंड)",
+		"description": "Options page label: 'maximum download time (s)'"
+	},
+	"optionSaveRawPage": {
+		"message": "रॉ पेज सेव करें",
+		"description": "Options page label: 'save raw page'"
+	},
+	"optionSaveToClipboard": {
+		"message": "क्लिपबोर्ड पर कॉपी करें",
+		"description": "Options page label: 'copy to clipboard'"
+	},
+	"optionSaveToFilesystem": {
+		"message": "फ़ाइल सिस्टम में सेव करें",
+		"description": "Options page label: 'save to filesystem'"
+	},
+	"optionSharePage": {
+		"message": "पेज शेयर करें",
+		"description": "Options page label: 'share page'"
+	},
+	"optionAddProof": {
+		"message": "अस्तित्व का प्रमाण जोड़ें",
+		"description": "Options page label: 'add proof of existence'"
+	},
+	"optionSaveToGDrive": {
+		"message": "Google Drive पर अपलोड करें",
+		"description": "Options page label: 'upload to Google Drive'"
+	},
+	"optionSaveToDropbox": {
+		"message": "Dropbox पर अपलोड करें",
+		"description": "Options page label: 'upload to Dropbox'"
+	},
+	"optionSaveToGitHub": {
+		"message": "GitHub पर अपलोड करें",
+		"description": "Options page label: 'upload to GitHub'"
+	},
+	"optionGitHubToken": {
+		"message": "एक्सेस टोकन",
+		"description": "Options page label: 'access token'"
+	},
+	"optionGitHubUser": {
+		"message": "यूज़रनेम",
+		"description": "Options page label: 'user name'"
+	},
+	"optionGitHubRepository": {
+		"message": "रिपॉज़िटरी का नाम",
+		"description": "Options page label: 'repository name'"
+	},
+	"optionGitHubBranch": {
+		"message": "ब्रांच का नाम",
+		"description": "Options page label: 'branch name'"
+	},
+	"optionSaveToS3": {
+		"message": "Amazon S3 पर अपलोड करें",
+		"description": "Options page label: 'upload to Amazon S3'"
+	},
+	"optionSaveWithWebDAV": {
+		"message": "WebDAV सर्वर पर अपलोड करें",
+		"description": "Options page label: 'upload to a WebDAV server'"
+	},
+	"optionWebDAVURL": {
+		"message": "URL",
+		"description": "Options page label: 'URL'"
+	},
+	"optionWebDAVUser": {
+		"message": "यूज़र आईडी",
+		"description": "Options page label: 'user identifier'"
+	},
+	"optionWebDAVPassword": {
+		"message": "पासवर्ड",
+		"description": "Options page label: 'password'"
+	},
+	"optionSaveWithCompanion": {
+		"message": "SingleFile Companion से सेव करें",
+		"description": "Options page label: 'save with SingleFile Companion'"
+	},
+	"optionSaveCreatedBookmarks": {
+		"message": "नया बुकमार्क बनने पर उसका पेज सेव करें",
+		"description": "Options page label: 'save the page of a newly created bookmark'"
+	},
+	"optionReplaceBookmarkURL": {
+		"message": "नए बुकमार्क को सेव किए गए पेज से जोड़ें",
+		"description": "Options page label: 'link the new bookmark to the saved page'"
+	},
+	"optionAllowedBookmarkFolders": {
+		"message": "अनुमत फ़ोल्डर",
+		"description": "Options page label: 'allowed folders'"
+	},
+	"optionIgnoredBookmarkFolders": {
+		"message": "अनदेखे किए गए फ़ोल्डर",
+		"description": "Options page label: 'ignored folders'"
+	},
+	"optionsHelpLink": {
+		"message": "मदद",
+		"description": "Options help link"
+	},
+	"optionSynchronize": {
+		"message": "ऑप्शन सिंक करें",
+		"description": "Options label: 'synchronize options'"
+	},
+	"optionSynchronizeError": {
+		"message": "ऑप्शन सिंक वाली स्टोरेज में कॉपी नहीं हो सके, वे अभी भी लोकल में सेव हैं।",
+		"description": "Options error: 'The options could not be copied to the synchronized storage, they are still stored locally.'"
+	},
+	"optionsResetButton": {
+		"message": "रीसेट",
+		"description": "Options button: 'Reset'"
+	},
+	"optionsResetTooltip": {
+		"message": "सभी ऑप्शन डिफ़ॉल्ट मान पर रीसेट करें",
+		"description": "Options 'Reset' button tooltip"
+	},
+	"optionsResetConfirm": {
+		"message": "सभी ऑप्शन या मौजूदा प्रोफ़ाइल रीसेट करने की पुष्टि करें",
+		"description": "Popup text 'Confirm the reset of all options or the current profile' in the options page"
+	},
+	"optionsResetAllButton": {
+		"message": "सभी ऑप्शन रीसेट करें",
+		"description": "Options confirm button: 'Reset all options'"
+	},
+	"optionsResetCurrentButton": {
+		"message": "मौजूदा प्रोफ़ाइल रीसेट करें",
+		"description": "Options confirm button: 'Reset current profile'"
+	},
+	"optionsOKButton": {
+		"message": "ठीक है",
+		"description": "Options confirm button: 'OK'"
+	},
+	"optionsCancelButton": {
+		"message": "रद्द करें",
+		"description": "Options confirm button: 'Cancel'"
+	},
+	"optionsExportButton": {
+		"message": "एक्सपोर्ट",
+		"description": "Options button: 'Export'"
+	},
+	"optionsImportButton": {
+		"message": "इम्पोर्ट",
+		"description": "Options button: 'Import'"
+	},
+	"optionsImportError": {
+		"message": "सेटिंग्स इम्पोर्ट नहीं हो सकीं, मौजूदा सेटिंग्स जस की तस हैं।",
+		"description": "Options error: 'The settings could not be imported, the current settings are unchanged.'"
+	},
+	"logPanelDeferredContent": {
+		"message": "डिफ़र्ड कंटेंट",
+		"description": "Label 'Deferred content' in the log panel"
+	},
+	"logPanelFrameContents": {
+		"message": "फ़्रेम का कंटेंट",
+		"description": "Label 'Frame contents' in the log panel"
+	},
+	"logPanelEmbeddedImage": {
+		"message": "एम्बेडेड इमेज",
+		"description": "Label 'Embedded image' in the log panel"
+	},
+	"logPanelStep": {
+		"message": "चरण",
+		"description": "Label 'Step' (for 'Step x / 4') in the log panel"
+	},
+	"maskCancelButton": {
+		"message": "रद्द करें (Esc)",
+		"description": "Button 'Cancel (Esc)' in the mask displayed while a page is being saved"
+	},
+	"promptFilename": {
+		"message": "इस नाम से सेव करें",
+		"description": "Text of the prompt asking to confirm the file name before a page is saved"
+	},
+	"promptFilenameConflict": {
+		"message": "फ़ाइल का नाम पहले से मौजूद है, कृपया नया नाम डालें",
+		"description": "Text of the prompt asking for a new file name when a file with the same name exists"
+	},
+	"topPanelError": {
+		"message": "SingleFile त्रुटि: ",
+		"description": "Label 'SingleFile error: ' in the top panel when displaying an error message"
+	},
+	"topPanelCopyDetailsButton": {
+		"message": "ब्यौरा कॉपी करें",
+		"description": "Button label 'Copy details' in the top panel next to an error message"
+	},
+	"topPanelEmbeddedImageButton": {
+		"message": "इमेज खोलें...",
+		"description": "Top panel button 'Open image...' when embedding an image"
+	},
+	"topPanelSharePageButton": {
+		"message": "पेज शेयर करें...",
+		"description": "Top panel button 'Share page...' when sharing a page"
+	},
+	"topPanelShareSelectionButton": {
+		"message": "चुना हुआ हिस्सा शेयर करें...",
+		"description": "Top panel button 'Share selection...' when sharing selected content"
+	},
+	"profileDefaultSettings": {
+		"message": "डिफ़ॉल्ट सेटिंग्स",
+		"description": "Label 'Default settings' of the default settings in the options page"
+	},
+	"profileDisabled": {
+		"message": "बंद",
+		"description": "Label 'Disabled' of the disabled profile name in the options page"
+	},
+	"profileAddButtonTooltip": {
+		"message": "नई प्रोफ़ाइल जोड़ें",
+		"description": "Tooltip 'Add a new profile' in the options page"
+	},
+	"profileRenameButtonTooltip": {
+		"message": "प्रोफ़ाइल का नाम बदलें",
+		"description": "Tooltip 'Rename the profile' in the options page"
+	},
+	"profileDeleteButtonTooltip": {
+		"message": "प्रोफ़ाइल हटाएँ",
+		"description": "Tooltip 'Delete the profile' in the options page"
+	},
+	"profileAddPrompt": {
+		"message": "इस नई प्रोफ़ाइल का नाम डालें",
+		"description": "Popup text 'Enter a name for this new profile' in the options page"
+	},
+	"profileDeleteConfirm": {
+		"message": "चुनी हुई प्रोफ़ाइल हटाने की पुष्टि करें",
+		"description": "Popup text 'Confirm the deletion of the selected profile' in the options page"
+	},
+	"profileRenamePrompt": {
+		"message": "चुनी हुई प्रोफ़ाइल का नया नाम डालें",
+		"description": "Popup text 'Enter a new name for the selected profile' in the options page"
+	},
+	"editorAddYellowNote": {
+		"message": "पीला नोट जोड़ें",
+		"description": "Title of the button 'Add a yellow note' in the editor"
+	},
+	"editorAddPinkNote": {
+		"message": "गुलाबी नोट जोड़ें",
+		"description": "Title of the button 'Add a pink note' in the editor"
+	},
+	"editorAddBlueNote": {
+		"message": "नीला नोट जोड़ें",
+		"description": "Title of the button 'Add a blue note' in the editor"
+	},
+	"editorAddGreenNote": {
+		"message": "हरा नोट जोड़ें",
+		"description": "Title of the button 'Add a green note' in the editor"
+	},
+	"editorHighlightYellow": {
+		"message": "चुने हुए टेक्स्ट को पीले रंग में हाइलाइट करें",
+		"description": "Title of the button 'Highlight selected text in yellow' in the editor"
+	},
+	"editorHighlightPink": {
+		"message": "चुने हुए टेक्स्ट को गुलाबी रंग में हाइलाइट करें",
+		"description": "Title of the button 'Highlight selected text in pink' in the editor"
+	},
+	"editorHighlightBlue": {
+		"message": "चुने हुए टेक्स्ट को नीले रंग में हाइलाइट करें",
+		"description": "Title of the button 'Highlight selected text in blue' in the editor"
+	},
+	"editorHighlightGreen": {
+		"message": "चुने हुए टेक्स्ट को हरे रंग में हाइलाइट करें",
+		"description": "Title of the button 'Highlight selected text in green' in the editor"
+	},
+	"editorToggleNotes": {
+		"message": "नोट दिखाएँ/छिपाएँ",
+		"description": "Title of the button 'Display/hide notes' in the editor"
+	},
+	"editorToggleHighlights": {
+		"message": "हाइलाइट किया हुआ टेक्स्ट दिखाएँ/छिपाएँ",
+		"description": "Title of the button 'Display/hide the highlighted text' in the editor"
+	},
+	"editorRemoveHighlight": {
+		"message": "चुना हुआ हाइलाइट हटाएँ",
+		"description": "Title of the button 'Remove the selected highlighted text' in the editor"
+	},
+	"editorEditPage": {
+		"message": "रीड-ओनली चालू/बंद करें",
+		"description": "Title of the button 'Enable/disable read-only' in the editor"
+	},
+	"editorFormatPage": {
+		"message": "बेहतर पढ़ने के लिए पेज फ़ॉर्मैट करें",
+		"description": "Title of the button 'Format the page for better readability' in the editor"
+	},
+	"editorEditInfobar": {
+		"message": "इन्फ़ोबार का संदेश एडिट करें",
+		"description": "Title of the button 'Edit the infobar message' in the editor, also the text of the prompt asking for the message"
+	},
+	"editorPasswordPrompt": {
+		"message": "पेज देखने के लिए कृपया पासवर्ड डालें",
+		"description": "Text of the prompt asking for the password of a protected page opened in the editor"
+	},
+	"editorCutInnerPage": {
+		"message": "माउस के नीचे वाला एलिमेंट हटाएँ (लाल आउटलाइन)",
+		"description": "Title of the button 'Remove the element under the mouse' in the editor"
+	},
+	"editorCutOuterPage": {
+		"message": "माउस के नीचे वाला एलिमेंट रखें और बाकी सब हटाएँ (हरी आउटलाइन)",
+		"description": "Title of the button 'Keep the element under the mouse and remove everything else' in the editor"
+	},
+	"editorUndoCutPage": {
+		"message": "आख़िरी हटाया गया एलिमेंट वापस लाएँ",
+		"description": "Title of the button 'Restore last removed element' in the editor"
+	},
+	"editorUndoAllCutPage": {
+		"message": "हटाए गए सभी एलिमेंट वापस लाएँ",
+		"description": "Title of the button 'Restore all removed elements' in the editor"
+	},
+	"editorRedoCutPage": {
+		"message": "आख़िरी वापस लाया गया एलिमेंट फिर से हटाएँ",
+		"description": "Title of the button 'Remove last restored element' in the editor"
+	},
+	"editorSavePage": {
+		"message": "पेज सेव करें",
+		"description": "Title of the button 'Save the page' in the editor"
+	},
+	"editorPrintPage": {
+		"message": "पेज प्रिंट करें",
+		"description": "Title of the button 'Print the page' in the editor"
+	},
+	"editorImportMht": {
+		"message": "MHTML फ़ाइल इम्पोर्ट करें",
+		"description": "Title of the button 'Import MHTML file' in the editor"
+	},
+	"editorArchiveToc": {
+		"message": "विषय-सूची",
+		"description": "Title of the table of contents button displayed in the editor when viewing a multi-page archive"
+	},
+	"pendingsTitle": {
+		"message": "पेंडिंग सेव",
+		"description": "Title of the pending save page 'Pending saves' in the editor"
+	},
+	"pendingsCancelAllButton": {
+		"message": "सभी रद्द करें",
+		"description": "Pending saves button 'Cancel all'"
+	},
+	"pendingsPauseButton": {
+		"message": "रोकें",
+		"description": "Pending saves button 'Pause'"
+	},
+	"pendingsResumeButton": {
+		"message": "फिर शुरू करें",
+		"description": "Pending saves button 'Resume'"
+	},
+	"pendingsURLTitle": {
+		"message": "URL",
+		"description": "Title of the first column in the table of the pending saves 'URL'"
+	},
+	"pendingsTitleTitle": {
+		"message": "शीर्षक",
+		"description": "Title of the first column in the table of the pending saves 'Title'"
+	},
+	"pendingsStatusTitle": {
+		"message": "स्थिति",
+		"description": "Title of the second column in the table of the pending saves 'status'"
+	},
+	"pendingsPendingStatus": {
+		"message": "पेंडिंग",
+		"description": "Value of 'status' for pending saves"
+	},
+	"pendingsProcessingStatus": {
+		"message": "प्रोसेस हो रहा है",
+		"description": "Value of 'status' for current saves"
+	},
+	"pendingsCancellingStatus": {
+		"message": "रद्द हो रहा है",
+		"description": "Value of 'status' for cancelled saves"
+	},
+	"pendingsNoPendings": {
+		"message": "कोई पेंडिंग सेव नहीं",
+		"description": "Label displayed when there are no pending saves"
+	},
+	"pendingsAddUrlsButton": {
+		"message": "URL जोड़ें",
+		"description": "button 'Add URLs'"
+	},
+	"pendingsAddUrls": {
+		"message": "URL की सूची डालें, हर URL नई लाइन में",
+		"description": "Label of the add URLs input"
+	},
+	"pendingsAddUrlsOKButton": {
+		"message": "ठीक है",
+		"description": "Add URLs popup confirm button: 'OK'"
+	},
+	"pendingsAddUrlsCancelButton": {
+		"message": "रद्द करें",
+		"description": "Add URLs popup cancel button: 'Cancel'"
+	},
+	"batchSaveUrlsTitle": {
+		"message": "URL एक साथ सेव करें",
+		"description": "Title of the 'batch save URLs' page"
+	},
+	"batchSaveUrlsNoURLs": {
+		"message": "कोई URL नहीं",
+		"description": "Label displayed when there are no URLs"
+	},
+	"batchSaveUrlsAddUrlButton": {
+		"message": "URL जोड़ें",
+		"description": "label of the button 'Add URL'"
+	},
+	"batchSaveUrlsAddUrlsButton": {
+		"message": "URL जोड़ें...",
+		"description": "label of the button 'Add URLs...'"
+	},
+	"batchSaveUrlsRemoveAllButton": {
+		"message": "सभी हटाएँ",
+		"description": "label of the button 'Remove all'"
+	},
+	"batchSaveUrlsSavePagesButton": {
+		"message": "पेज सेव करें",
+		"description": "label of the button 'Save pages'"
+	},
+	"batchSaveUrlsURLTitle": {
+		"message": "URL",
+		"description": "Title of the column in the table of the URLs"
+	},
+	"optionsEditorTitle": {
+		"message": "ऑप्शन एडिटर",
+		"description": "Options title: 'Options editor'"
+	},
+	"optionsEditorSaveButton": {
+		"message": "सेव करें",
+		"description": "Options editor button: 'Save'"
+	},
+	"optionsEditorConfigSaved": {
+		"message": "कॉन्फ़िगरेशन सेव हो गया",
+		"description": "Options editor message: 'Configuration saved'"
+	},
+	"optionsEditorInvalidJSON": {
+		"message": "अमान्य JSON",
+		"description": "Options editor error message: 'Invalid JSON'"
+	},
+	"optionsMenusSubTitle": {
+		"message": "मेन्यू",
+		"description": "Options sub-title: 'Menus'"
+	},
+	"optionMenusEditorLink": {
+		"message": "मेन्यू एडिटर खोलें...",
+		"description": "Options page link: 'Open the menu editor...'"
+	},
+	"menuSubmenu": {
+		"message": "सबमेन्यू",
+		"description": "Menu editor entry: 'Submenu'"
+	},
+	"menuSeparator": {
+		"message": "सेपरेटर",
+		"description": "Menu editor entry: 'Separator'"
+	},
+	"archiveTitle": {
+		"message": "चालू आर्काइव",
+		"description": "Title of the 'Archive in progress' page, which lists the pages added to a multi-page archive before it is saved"
+	},
+	"archiveNoPages": {
+		"message": "कोई पेज नहीं",
+		"description": "Text displayed in the 'Archive in progress' page when no page has been added"
+	},
+	"archiveRemoveAllButton": {
+		"message": "सभी हटाएँ",
+		"description": "Button label in the 'Archive in progress' page: 'Remove all'"
+	},
+	"archiveSaveButton": {
+		"message": "आर्काइव सेव करें",
+		"description": "Button label in the 'Archive in progress' page: 'Save the archive'"
+	},
+	"archiveFilenameLabel": {
+		"message": "फ़ाइल का नाम",
+		"description": "Label of the file name field in the 'Archive in progress' page"
+	},
+	"archiveProfileLabel": {
+		"message": "प्रोफ़ाइल",
+		"description": "Label of the profile dropdown in the 'Archive in progress' page"
+	},
+	"archiveMoveUpButton": {
+		"message": "ऊपर ले जाएँ",
+		"description": "Tooltip of the button moving a page up in the 'Archive in progress' page"
+	},
+	"archiveMoveDownButton": {
+		"message": "नीचे ले जाएँ",
+		"description": "Tooltip of the button moving a page down in the 'Archive in progress' page"
+	},
+	"archiveRemoveButton": {
+		"message": "हटाएँ",
+		"description": "Tooltip of the button removing a page in the 'Archive in progress' page"
+	},
+	"archiveNotSaved": {
+		"message": "सेव नहीं हुआ",
+		"description": "Status displayed in the 'Archive in progress' page for a page that could not be saved"
+	},
+	"archiveFailedPages": {
+		"message": "सेव न हो सके पेज: $1",
+		"description": "Text displayed in the 'Archive in progress' page with the number of pages that could not be saved"
+	}
+}
