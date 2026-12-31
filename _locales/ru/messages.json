@@ -1118,7 +1118,7 @@
 		"description": "Options error: 'The settings could not be imported, the current settings are unchanged.'"
 	},
 	"optionsInvalidRuleError": {
-		"message": "The regular expression of this rule is not valid.",
+		"message": "Регулярное выражение этого правила неправильное.",
 		"description": "Options error: 'The regular expression of this rule is not valid.', followed by the explanation of the browser"
 	},
 	"logPanelDeferredContent": {
@@ -1162,11 +1162,11 @@
 		"description": "Button label 'Copy details' in the top panel next to an error message"
 	},
 	"topPanelPendingResources": {
-		"message": "SingleFile is still waiting for some resources of this page.",
+		"message": "SingleFile ожидает загрузки некоторых ресурсов этой страницы.",
 		"description": "Message in the top panel when the download of some resources of the page does not end"
 	},
 	"topPanelSkipPendingResourcesButton": {
-		"message": "Continue without them",
+		"message": "Продолжить без них",
 		"description": "Top panel button 'Continue without them' next to the message about the resources that are still downloaded"
 	},
 	"topPanelEmbeddedImageButton": {
@@ -1350,11 +1350,11 @@
 		"description": "Value of 'status' for cancelled saves"
 	},
 	"pendingsWaitingStatus": {
-		"message": "waiting for the page",
+		"message": "ожидание страницы",
 		"description": "Value of 'status' for the saves waiting for a page or a resource that does not finish loading, followed by the number of seconds"
 	},
 	"pendingsContinueButton": {
-		"message": "Continue without waiting",
+		"message": "Продолжить без ожидания",
 		"description": "Pending saves button 'Continue without waiting' next to a save waiting for a page or a resource that does not finish loading"
 	},
 	"pendingsNoPendings": {
