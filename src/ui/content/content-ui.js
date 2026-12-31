@@ -677,6 +677,7 @@ function unmarkSelection() {
 function selectArea() {
 	return new Promise(resolve => {
 		let selectedRanges = [];
+		let hoveredElement, expandedElements = [];
 		addEventListener("mousemove", mousemoveListener, true);
 		addEventListener("click", clickListener, true);
 		addEventListener("keydown", keydownListener, true);
@@ -692,9 +693,26 @@ function selectArea() {
 
 		function mousemoveListener(event) {
 			const targetElement = getTarget(event);
-			if (targetElement) {
-				selectedAreaElement = targetElement;
+			if (targetElement && targetElement != hoveredElement) {
+				hoveredElement = selectedAreaElement = targetElement;
+				expandedElements = [];
 				moveAreaSelector(targetElement);
+			}
+		}
+
+		function expandArea() {
+			const enclosingElement = selectedAreaElement && getEnclosingElement(selectedAreaElement);
+			if (enclosingElement) {
+				expandedElements.push(selectedAreaElement);
+				selectedAreaElement = enclosingElement;
+				moveAreaSelector(enclosingElement);
+			}
+		}
+
+		function reduceArea() {
+			if (expandedElements.length) {
+				selectedAreaElement = expandedElements.pop();
+				moveAreaSelector(selectedAreaElement);
 			}
 		}
 
@@ -712,6 +730,15 @@ function selectArea() {
 			if (event.key == "Escape") {
 				event.preventDefault();
 				event.stopPropagation();
+			}
+			if (event.key == "Tab") {
+				event.preventDefault();
+				event.stopPropagation();
+				if (event.shiftKey) {
+					reduceArea();
+				} else {
+					expandArea();
+				}
 			}
 		}
 
@@ -803,6 +830,18 @@ function getTarget(event) {
 		target = target.parentElement;
 	}
 	return target;
+}
+
+function getEnclosingElement(element) {
+	const { width, height } = element.getBoundingClientRect();
+	let parentElement = element.parentElement;
+	while (parentElement && parentElement != document.body && parentElement != document.documentElement) {
+		const boundingRect = parentElement.getBoundingClientRect();
+		if (boundingRect.width > width || boundingRect.height > height) {
+			return parentElement;
+		}
+		parentElement = parentElement.parentElement;
+	}
 }
 
 function moveAreaSelector(target) {
