@@ -1046,6 +1046,18 @@
 							path. Unchecking this option prevent using sub-directories in filename templates.</p>
 						<p class="notice">It is recommended to <u>check</u> this option</p>
 					</li>
+					<li data-options-label="userScriptEnabledLabel"> <span class="option">Option: allow user scripts to
+							run before and after a page is saved</span>
+						<p>Check this option to let the scripts you have installed with a user script manager (e.g.
+							Tampermonkey) prepare a page before it is saved. See <a
+								href="https://github.com/gildas-lormeau/SingleFile/wiki/How-to-execute-a-user-script-before-a-page-is-saved"
+								target="_blank">How to execute a user script before a page is saved</a> for more
+							information. SingleFile cannot tell a user script from the scripts of the page. When this
+							option is checked, a page can also change the name of its saved file, leave out some of its
+							contents, or delay the save.</p>
+						<p class="notice">It is recommended to <u>uncheck</u> this option if you do not use such scripts
+						</p>
+					</li>
 					<li data-options-label="displayStatsLabel"> <span class="option">Option: display stats in the
 							console after processing</span>
 						<p>Check this option to display stats about processing in the JavaScript developer tools of your

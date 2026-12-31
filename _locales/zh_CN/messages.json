@@ -893,6 +893,10 @@
 		"message": "在后台保存页面",
 		"description": "Options page label: 'save pages in background'"
 	},
+	"optionUserScriptEnabled": {
+		"message": "allow user scripts to run before and after a page is saved",
+		"description": "Options page label: 'allow user scripts to run before and after a page is saved'"
+	},
 	"optionDisplayStats": {
 		"message": "处理完成后在控制台中显示统计数据",
 		"description": "Options page label: 'display stats in the console after processing'"

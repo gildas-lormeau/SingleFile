@@ -893,6 +893,10 @@
 		"message": "сохранять страницы в фоновом режиме",
 		"description": "Options page label: 'save pages in background'"
 	},
+	"optionUserScriptEnabled": {
+		"message": "allow user scripts to run before and after a page is saved",
+		"description": "Options page label: 'allow user scripts to run before and after a page is saved'"
+	},
 	"optionDisplayStats": {
 		"message": "показывать статистику в консоли после обработки",
 		"description": "Options page label: 'display stats in the console after processing'"
