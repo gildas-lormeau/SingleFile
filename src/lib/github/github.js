@@ -156,8 +156,9 @@ async function upload(userName, repositoryName, branch, path, content, options) 
 	function splitFilename(filename) {
 		let filenameWithoutExtension = filename;
 		let extension = EMPTY_STRING;
+		const indexPathSeparator = filename.lastIndexOf("/");
 		const indexExtensionSeparator = filename.lastIndexOf(EXTENSION_SEPARATOR);
-		if (indexExtensionSeparator > -1) {
+		if (indexExtensionSeparator > indexPathSeparator + 1) {
 			filenameWithoutExtension = filename.substring(0, indexExtensionSeparator);
 			extension = filename.substring(indexExtensionSeparator + 1);
 		}
