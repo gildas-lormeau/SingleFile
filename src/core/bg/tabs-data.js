@@ -102,7 +102,7 @@ async function setPersistent(tabsData) {
 async function cleanup() {
 	if (!cleanedUp) {
 		cleanedUp = true;
-		const tabs = await browser.tabs.query({ currentWindow: true, highlighted: true });
+		const tabs = await browser.tabs.query({});
 		Object.keys(persistentData).filter(key => {
 			if (key != "autoSaveAll" && key != "autoSaveUnpinned" && key != "profileName") {
 				return !tabs.find(tab => tab.id == key);
